@@ -81,16 +81,16 @@
 
   <!-- VAADE 1: ÕPPEMATERJALIDE RAAMATUKOGU -->
   <main id="tab-library">
-    <div class="filters">
-      <button class="filter-btn active" onclick="filterTopics('all', this)">Kõik materjalid</button>
-      <button class="filter-btn" onclick="filterTopics('keemia-8', this)">🧪 Keemia 8. kl</button>
-      <button class="filter-btn" onclick="filterTopics('keemia-9', this)">🧪 Keemia 9. kl</button>
-      <button class="filter-btn" onclick="filterTopics('fuusika-8', this)">⚡ Füüsika 8. kl</button>
-      <button class="filter-btn" onclick="filterTopics('fuusika-9', this)">⚡ Füüsika 9. kl</button>
-      <button class="filter-btn" onclick="filterTopics('loovtood', this)">🔬 Loov- ja uurimistööd</button>
-      <button class="filter-btn" onclick="filterTopics('hev', this)">🧩 HEV tugi</button>
-      <button class="filter-btn" onclick="filterTopics('sonastik', this)">📖 Sõnastik (LAK)</button>
-    </div>
+   <div class="filters">
+  <button class="filter-btn active" data-filter="all">Kõik materjalid</button>
+  <button class="filter-btn" data-filter="keemia-8">🧪 Keemia 8. kl</button>
+  <button class="filter-btn" data-filter="keemia-9">🧪 Keemia 9. kl</button>
+  <button class="filter-btn" data-filter="fuusika-8">⚡ Füüsika 8. kl</button>
+  <button class="filter-btn" data-filter="fuusika-9">⚡ Füüsika 9. kl</button>
+  <button class="filter-btn" data-filter="uurimistood">🔬 Loov- ja uurimistööd</button>
+  <button class="filter-btn" data-filter="hev">🧩 HEV tugi</button>
+  <button class="filter-btn" data-filter="sonastik">📖 Sõnastik (LAK)</button>
+</div>
 
     <div class="library-grid">
       <!-- 1. KEEMIA 8. KLASS -->
@@ -274,33 +274,31 @@
     </div>
   </footer>
 
-  <script>
-    function switchTab(tabName, btn) {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+ <script>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.topic-card');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Убираем активный класс со всех кнопок и ставим на нажатую
+      filterButtons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      if (tabName === 'library') {
-        document.getElementById('tab-library').style.display = 'block';
-        document.getElementById('tab-about').style.display = 'none';
-      } else {
-        document.getElementById('tab-library').style.display = 'none';
-        document.getElementById('tab-about').style.display = 'block';
-      }
-    }
+      const filterValue = btn.getAttribute('data-filter');
 
-    function filterTopics(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      cards.forEach(card => {
+        // Разбиваем категории карточки по пробелу, чтобы 'keemia-8' не путалось с 'fuusika-8'
+        const cardCategories = (card.getAttribute('data-category') || '').split(/\s+/);
 
-      document.querySelectorAll('.filter-item').forEach(item => {
-        if (category === 'all' || item.dataset.category === category) {
-          item.style.display = 'flex';
+        if (filterValue === 'all' || cardCategories.includes(filterValue)) {
+          card.style.display = '';
         } else {
-          item.style.display = 'none';
+          card.style.display = 'none';
         }
       });
-    }
-  </script>
+    });
+  });
+</script>
 
 </body>
 </html>
