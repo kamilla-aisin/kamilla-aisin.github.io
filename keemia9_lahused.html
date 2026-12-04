@@ -3,68 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lahused ja lahustuvus — Keemia 9. klass</title>
+  <title>2. Lahused ja lahustuvus — Keemia 9. klass</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 960px; margin: 0 auto; padding: 20px; color: #222; background-color: #f5f7fa; }
-    .top-bar { margin-bottom: 18px; }
-    .btn-back { display: inline-block; text-decoration: none; background: #fff; color: #0072ce; border: 2px solid #0072ce; padding: 7px 14px; border-radius: 8px; font-weight: 700; transition: 0.2s; }
-    .btn-back:hover { background: #0072ce; color: #fff; }
-    
-    header { background: #fff; border-bottom: 4px solid #10b981; padding: 25px; border-radius: 10px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .badge-top { display: inline-block; background: #d1fae5; color: #065f46; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 8px; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .btn-back { text-decoration: none; color: #0072ce; font-weight: 600; background: #eef6fc; padding: 8px 14px; border-radius: 6px; transition: 0.2s; }
+    .btn-back:hover { background: #dbeafe; }
+
+    header { background: #fff; border-left: 5px solid #10b981; padding: 25px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     header h1 { margin: 0 0 8px 0; color: #065f46; font-size: 1.7rem; }
     header p { margin: 0; color: #555; }
 
-    h2 { color: #065f46; font-size: 1.25rem; margin: 28px 0 14px 0; border-left: 4px solid #10b981; padding-left: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-    .card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-top: 4px solid #0072ce; display: flex; flex-direction: column; justify-content: space-between; }
-    .tag { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 10px; background: #e0f2fe; color: #0369a1; width: fit-content; }
-    .card h3 { margin: 0 0 8px 0; font-size: 1.1rem; }
-    .card p { margin: 0 0 15px 0; font-size: 0.93rem; color: #555; }
-    .btn { display: inline-block; text-align: center; text-decoration: none; background: #0072ce; color: #fff; padding: 9px 14px; border-radius: 6px; font-weight: 600; transition: 0.2s; }
-    .btn:hover { background: #005bb5; }
+    .section-box { background: #fff; padding: 25px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .section-box h2 { margin-top: 0; color: #111; font-size: 1.3rem; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+    .sim-toolbar { margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-fullscreen { display: inline-block; background: #68b88e; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; transition: 0.2s; }
+    .btn-fullscreen:hover { background: #529e76; }
+    iframe { width: 100%; height: 700px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
   </style>
 </head>
 <body>
 
-  <div class="top-bar">
+  <div class="nav-bar">
     <a href="index.html" class="btn-back">← Tagasi avalehele</a>
+    <span style="color: #666; font-weight: 600;">Keemia • 9. klass</span>
   </div>
 
   <header>
-    <span class="badge-top">💧 Keemia • 9. klass</span>
     <h1>2. Lahused ja lahustuvus</h1>
     <p>Lahuse massiprotsent, tihedus, lahustuvuskõverad ja praktilised arvutusülesanded samm-sammult.</p>
   </header>
 
-  <h2>🎮 Interaktiivsed treeningud ja simulatsioonid</h2>
-  <div class="grid">
-    <div class="card">
-      <div>
-        <span class="tag">🎯 Harjutus (9 taset)</span>
-        <h3>1. Massiprotsent samm-sammult</h3>
-        <p>Samm-sammuline arvutustreening koos jooniste, vihjete, vastavuse ja tiheduskolmnurgaga.</p>
-      </div>
-      <a href="sim_massiprotsent.html" class="btn">Alusta harjutamist →</a>
+  <!-- SIMULATSIOON 1 -->
+  <div class="section-box">
+    <h2>🎯 Interaktiivne õpirakendus 1: Massiprotsent samm-sammult (9 taset)</h2>
+    <p>Harjuta lahuse massiprotsendi, aine massi, vee massi ja tiheduse arvutamist koos piltide ja vihjetega.</p>
+    <div class="sim-toolbar">
+      <a href="sim_massiprotsent.html" target="_blank" class="btn-fullscreen">↗ Ava täisekraanil</a>
     </div>
+    <iframe src="sim_massiprotsent.html" title="Massiprotsent samm-sammult"></iframe>
+  </div>
 
-    <div class="card">
-      <div>
-        <span class="tag">🎮 Simulatsioon</span>
-        <h3>2. Lahustuvus ja lahustuvuskõverad</h3>
-        <p>Küllastunud ja küllastumata lahus, lahuse jahutamine, kristallide teke ja graafiku lugemine.</p>
-      </div>
-      <a href="sim_lahustuvus.html" class="btn">Ava simulatsioon →</a>
+  <!-- SIMULATSIOON 2 -->
+  <div class="section-box">
+    <h2>💧 Interaktiivne õpirakendus 2: Lahustuvus ja lahustuvuskõverad</h2>
+    <p>Uuri küllastunud ja küllastumata lahuseid, lahuse jahutamist ning kristallide teket graafikul.</p>
+    <div class="sim-toolbar">
+      <a href="sim_lahustuvus.html" target="_blank" class="btn-fullscreen">↗ Ava täisekraanil</a>
     </div>
+    <iframe src="sim_lahustuvus.html" title="Lahustuvus ja lahustuvuskõverad"></iframe>
+  </div>
 
-    <div class="card">
-      <div>
-        <span class="tag">🔐 Kvest / Ülesanded</span>
-        <h3>3. Professor Lahuse labor</h3>
-        <p>6-etapiline põgenemistoa stiilis ülesannete lahendamine: lahuse mass, massiprotsent, tihedus ja lahustuvus.</p>
-      </div>
-      <a href="sim_professor.html" class="btn">Ava kvest →</a>
+  <!-- SIMULATSIOON 3 -->
+  <div class="section-box">
+    <h2>🔐 Interaktiivne õpirakendus 3: Kvest — Professor Lahuse labor</h2>
+    <p>Lahenda 6-etapiline põgenemistoa stiilis ülesannete jada ja pääse Professor Lahuse laborist välja.</p>
+    <div class="sim-toolbar">
+      <a href="sim_professor.html" target="_blank" class="btn-fullscreen">↗ Ava täisekraanil</a>
     </div>
+    <iframe src="sim_professor.html" title="Professor Lahuse labor"></iframe>
   </div>
 
 </body>
