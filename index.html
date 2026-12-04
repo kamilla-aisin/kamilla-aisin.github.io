@@ -5,64 +5,142 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kamilla Aisin — Füüsika ja keemia õpikeskkond</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 960px; margin: 0 auto; padding: 20px; color: #222; background-color: #f5f7fa; }
-    
-    /* Päis ja peamenüü */
-    header { background: #fff; border-bottom: 3px solid #0072ce; padding: 25px; border-radius: 10px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-    .header-info h1 { margin: 0 0 6px 0; color: #0072ce; font-size: 1.7rem; }
-    .author-tag { display: inline-block; background: #eef6fc; color: #005bb5; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px; }
-    .header-info p { margin: 0; color: #555; }
-    
-    .main-nav { display: flex; gap: 10px; }
-    .nav-btn { border: none; background: #eef6fc; color: #0072ce; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
-    .nav-btn:hover, .nav-btn.active { background: #0072ce; color: #fff; }
-    
-    /* Filtri nupud */
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 25px; }
-    .filter-btn { border: 2px solid #0072ce; background: #fff; color: #0072ce; padding: 7px 14px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
-    .filter-btn:hover, .filter-btn.active { background: #0072ce; color: #fff; }
-    
-    /* Teemade kaardid ja alajaotused */
-    .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-bottom: 35px; }
-    
-    .section-divider { grid-column: 1 / -1; background: #eef6fc; border-left: 5px solid #10b981; padding: 12px 18px; border-radius: 8px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .section-divider h2 { margin: 0; font-size: 1.2rem; color: #065f46; }
-    .section-divider span { font-size: 0.85rem; font-weight: 700; color: #047857; background: #d1fae5; padding: 3px 10px; border-radius: 12px; }
+  :root {
+    --bg-page: #faf8f5;
+    --text-main: #1e293b;
+    --text-muted: #555e6d;
+    /* Цвета разделов */
+    --c-k8: #0d9488;   --bg-k8: #ccfbf1;   /* Keemia 8 - бирюзовый */
+    --c-k9: #0284c7;   --bg-k9: #e0f2fe;   /* Keemia 9 - лазурный */
+    --c-f8: #6d28d9;   --bg-f8: #ede9fe;   /* Füüsika 8 - индиго/фиолетовый */
+    --c-f9: #d97706;   --bg-f9: #fef3c7;   /* Füüsika 9 - янтарный */
+    --c-uur: #e11d48;  --bg-uur: #ffe4e6;  /* Uurimistööd - коралловый */
+    --c-hev: #ea580c;  --bg-hev: #ffedd5;  /* HEV - персиковый */
+    --c-lak: #9333ea;  --bg-lak: #f3e8ff;  /* Sõnastik LAK - сливовый */
+  }
 
-    .topic-card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-top: 4px solid #0072ce; display: flex; flex-direction: column; justify-content: space-between; }
-    .topic-card.keemia { border-top-color: #10b981; }
-    .topic-card.fuusika { border-top-color: #3b82f6; }
-    .topic-card.special { border-top-color: #8b5cf6; }
-    .topic-card.wip { border: 2px dashed #cbd5e1; border-top: 4px solid #94a3b8; background: #f8fafc; box-shadow: none; }
-    
-    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.78rem; font-weight: 700; }
-    .badge { padding: 3px 8px; border-radius: 4px; }
-    .badge-keemia { background: #d1fae5; color: #065f46; }
-    .badge-fuusika { background: #dbeafe; color: #1e40af; }
-    .badge-special { background: #ede9fe; color: #5b21b6; }
-    .badge-klass { background: #f3f4f6; color: #374151; }
-    .badge-sim { background: #e0f2fe; color: #0369a1; }
-    .badge-wip { background: #fef3c7; color: #92400e; }
-    
-    .topic-card h3 { margin: 0 0 10px 0; font-size: 1.15rem; }
-    .topic-card p { margin: 0 0 15px 0; font-size: 0.95rem; color: #555; }
-    .btn-open { display: inline-block; text-align: center; text-decoration: none; background: #f3f4f6; color: #111; padding: 8px 12px; border-radius: 6px; font-weight: 600; transition: 0.2s; }
-    .btn-open:hover { background: #e5e7eb; }
-    .btn-sim { background: #eef6fc; color: #005bb5; }
-    .btn-sim:hover { background: #dbeafe; }
-    .btn-disabled { display: inline-block; text-align: center; background: #e2e8f0; color: #64748b; padding: 8px 12px; border-radius: 6px; font-weight: 600; cursor: default; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px;
+    background: var(--bg-page);
+    color: var(--text-main);
+  }
 
-    /* Autorist sektsioon */
-    .about-section { display: none; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 35px; }
-    .about-lead { font-size: 1.1rem; color: #333; border-left: 4px solid #0072ce; padding-left: 16px; margin-bottom: 25px; }
-    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 25px; }
-    .about-card { background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .about-card h3 { margin-top: 0; color: #0072ce; font-size: 1.1rem; }
-    .about-card ul { padding-left: 18px; margin-bottom: 0; color: #444; }
-    .about-card li { margin-bottom: 8px; }
-    .contact-box { background: #eef6fc; padding: 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-    .btn-mail { background: #0072ce; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; }
-    .btn-mail:hover { background: #005bb5; }
+  /* Цветная авторская шапка вместо серой рамки */
+  header {
+    background: linear-gradient(135deg, #4f46e5 0%, #0d9488 60%, #f59e0b 100%);
+    color: #fff;
+    padding: 32px 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.15);
+    margin-bottom: 26px;
+  }
+  header h1 { margin: 0 0 8px 0; font-size: 1.9rem; color: #fff; }
+  header p { margin: 0; opacity: 0.95; font-size: 1.05rem; color: #f8fafc; }
+
+  /* Кнопки фильтров */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .filter-btn {
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    color: #334155;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .filter-btn:hover { transform: translateY(-1px); border-color: #cbd5e1; }
+
+  /* Индивидуальные цвета активных кнопок */
+  .filter-btn[data-filter="all"].active { background: #1e293b; border-color: #1e293b; color: #fff; }
+  .filter-btn[data-filter="keemia-8"].active, .filter-btn[data-filter="keemia-8"]:hover { background: var(--c-k8); border-color: var(--c-k8); color: #fff; }
+  .filter-btn[data-filter="keemia-9"].active, .filter-btn[data-filter="keemia-9"]:hover { background: var(--c-k9); border-color: var(--c-k9); color: #fff; }
+  .filter-btn[data-filter="fuusika-8"].active, .filter-btn[data-filter="fuusika-8"]:hover { background: var(--c-f8); border-color: var(--c-f8); color: #fff; }
+  .filter-btn[data-filter="fuusika-9"].active, .filter-btn[data-filter="fuusika-9"]:hover { background: var(--c-f9); border-color: var(--c-f9); color: #fff; }
+  .filter-btn[data-filter="uurimistood"].active, .filter-btn[data-filter="uurimistood"]:hover { background: var(--c-uur); border-color: var(--c-uur); color: #fff; }
+  .filter-btn[data-filter="hev"].active, .filter-btn[data-filter="hev"]:hover { background: var(--c-hev); border-color: var(--c-hev); color: #fff; }
+  .filter-btn[data-filter="sonastik"].active, .filter-btn[data-filter="sonastik"]:hover { background: var(--c-lak); border-color: var(--c-lak); color: #fff; }
+
+  /* Сетка карточек */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 20px;
+  }
+  .topic-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    border-top: 5px solid #cbd5e1;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+  }
+  .topic-card h3 { margin: 12px 0 8px 0; font-size: 1.2rem; color: #0f172a; }
+  .topic-card p { margin: 0 0 18px 0; font-size: 0.95rem; color: var(--text-muted); }
+
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+  .badge-klass { background: #f1f5f9; color: #475569; }
+
+  .btn-open {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #f8fafc;
+    color: #1e293b;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+  }
+
+  /* Цветовое кодирование каждой категории карточек */
+  .topic-card[data-category*="keemia-8"] { border-top-color: var(--c-k8); }
+  .topic-card[data-category*="keemia-8"] .badge:first-child { background: var(--bg-k8); color: var(--c-k8); }
+  .topic-card[data-category*="keemia-8"] .btn-open:hover { background: var(--c-k8); color: #fff; border-color: var(--c-k8); }
+
+  .topic-card[data-category*="keemia-9"] { border-top-color: var(--c-k9); }
+  .topic-card[data-category*="keemia-9"] .badge:first-child { background: var(--bg-k9); color: var(--c-k9); }
+  .topic-card[data-category*="keemia-9"] .btn-open:hover { background: var(--c-k9); color: #fff; border-color: var(--c-k9); }
+
+  .topic-card[data-category*="fuusika-8"] { border-top-color: var(--c-f8); }
+  .topic-card[data-category*="fuusika-8"] .badge:first-child { background: var(--bg-f8); color: var(--c-f8); }
+  .topic-card[data-category*="fuusika-8"] .btn-open:hover { background: var(--c-f8); color: #fff; border-color: var(--c-f8); }
+
+  .topic-card[data-category*="fuusika-9"] { border-top-color: var(--c-f9); }
+  .topic-card[data-category*="fuusika-9"] .badge:first-child { background: var(--bg-f9); color: var(--c-f9); }
+  .topic-card[data-category*="fuusika-9"] .btn-open:hover { background: var(--c-f9); color: #fff; border-color: var(--c-f9); }
+
+  .topic-card[data-category*="uurimistood"] { border-top-color: var(--c-uur); }
+  .topic-card[data-category*="uurimistood"] .badge:first-child { background: var(--bg-uur); color: var(--c-uur); }
+  .topic-card[data-category*="uurimistood"] .btn-open:hover { background: var(--c-uur); color: #fff; border-color: var(--c-uur); }
+
+  .topic-card[data-category*="hev"] { border-top-color: var(--c-hev); }
+  .topic-card[data-category*="hev"] .badge:first-child { background: var(--bg-hev); color: var(--c-hev); }
+  .topic-card[data-category*="hev"] .btn-open:hover { background: var(--c-hev); color: #fff; border-color: var(--c-hev); }
+
+  .topic-card[data-category*="sonastik"] { border-top-color: var(--c-lak); }
+  .topic-card[data-category*="sonastik"] .badge:first-child { background: var(--bg-lak); color: var(--c-lak); }
+  .topic-card[data-category*="sonastik"] .btn-open:hover { background: var(--c-lak); color: #fff; border-color: var(--c-lak); }
+</style>
   </style>
 </head>
 <body>
