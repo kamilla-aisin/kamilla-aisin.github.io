@@ -247,4 +247,245 @@
     </div>
     <nav class="main-nav">
       <button class="nav-btn active" onclick="switchTab('library', this)">📚 Õppematerjalid</button>
-      <button class="nav-btn" onclick="switchTab('about', this)">👩‍🏫 Autor
+      <button class="nav-btn" onclick="switchTab('about', this)">👩‍🏫 Autorist</button>
+    </nav>
+  </header>
+
+  <!-- VAADE 1: ÕPPEMATERJALIDE RAAMATUKOGU -->
+  <main id="tab-library">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Kõik materjalid</button>
+      <button class="filter-btn" data-filter="keemia-8">🧪 Keemia 8. kl</button>
+      <button class="filter-btn" data-filter="keemia-9">🧪 Keemia 9. kl</button>
+      <button class="filter-btn" data-filter="fuusika-8">⚡ Füüsika 8. kl</button>
+      <button class="filter-btn" data-filter="fuusika-9">⚡ Füüsika 9. kl</button>
+      <button class="filter-btn" data-filter="uurimistood">🔬 Loov- ja uurimistööd</button>
+      <button class="filter-btn" data-filter="hev">🧩 HEV tugi</button>
+      <button class="filter-btn" data-filter="sonastik">📖 Sõnastik (LAK)</button>
+    </div>
+
+    <div class="library-grid">
+      <!-- 1. KEEMIA 8. KLASS -->
+      <div class="topic-card" data-category="keemia-8">
+        <div>
+          <div class="badges"><span class="badge">Keemia</span><span class="badge badge-klass">8. klass</span></div>
+          <h3>1. Millega tegeleb keemia? Labor, reaktsioonid ja lahused</h3>
+          <p>Segude lahutamine, laborivahendid ja ohutusnõuded, reaktsiooni tunnused ning lahused ja pihused.</p>
+        </div>
+        <a href="keemia8_sissejuhatus.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <div class="topic-card" data-category="keemia-8">
+        <div>
+          <div class="badges"><span class="badge">Keemia</span><span class="badge badge-klass">8. klass</span></div>
+          <h3>2. Aatomi ehitus ja perioodilisustabel</h3>
+          <p>Prootonid, neutronid, elektronkihid, elementide tähised ja keemiliste elementide omadused.</p>
+        </div>
+        <a href="keemia8_aatom.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <div class="topic-card" data-category="keemia-8">
+        <div>
+          <div class="badges"><span class="badge">Keemia</span><span class="badge badge-klass">8. klass</span></div>
+          <h3>3. Lihtained, liitained ja segud. Metallid ja mittemetallid</h3>
+          <p>Puhas aine ja segu, molekulid, indeksid, metallide ja mittemetallide omadused.</p>
+        </div>
+        <a href="keemia8_ained.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <div class="topic-card" data-category="keemia-8">
+        <div>
+          <div class="badges"><span class="badge">Keemia</span><span class="badge badge-klass">8. klass</span></div>
+          <h3>4. Keemiline side (kovalentne, iooniline ja metalliline)</h3>
+          <p>Ühised elektronipaarid, ioonide teke, metalli omadused, interaktiivne labor ja mäng.</p>
+        </div>
+        <a href="keemia8_side.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <!-- 2. KEEMIA 9. KLASS -->
+      <div class="topic-card" data-category="keemia-9">
+        <div>
+          <div class="badges"><span class="badge">Keemia</span><span class="badge badge-klass">9. klass</span></div>
+          <h3>1. Anorgaaniliste ainete põhiklassid</h3>
+          <p>Oksiidid, happed, alused ja soolad: esitlused (PDF), tunnikontroll ja interaktiivne simulatsioon.</p>
+        </div>
+        <a href="keemia9_klassid.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <div class="topic-card" data-category="keemia-9">
+        <div>
+          <div class="badges"><span class="badge">Keemia</span><span class="badge badge-klass">9. klass</span></div>
+          <h3>2. Lahused ja lahustuvus</h3>
+          <p>Massiprotsent samm-sammult, lahustuvuskõverate simulatsioon ja Professor Lahuse labori kvest.</p>
+        </div>
+        <a href="keemia9_lahused.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <!-- 3. FÜÜSIKA 8. KLASS -->
+      <div class="topic-card" data-category="fuusika-8">
+        <div>
+          <div class="badges"><span class="badge">Füüsika</span><span class="badge badge-klass">8. klass</span></div>
+          <h3>1. Valgus ja valguse sirgjooniline levimine</h3>
+          <p>Valgusallikad ja Päike, nähtav ja nähtamatu valgus, valguse kiirus ning Päikese- ja Kuuvarjutused.</p>
+        </div>
+        <a href="fuusika8_valgus.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <div class="topic-card" data-category="fuusika-8">
+        <div>
+          <div class="badges"><span class="badge">Füüsika</span><span class="badge badge-klass">8. klass</span></div>
+          <h3>2. Valguse peegeldumine ja neeldumine</h3>
+          <p>Peegeldumisseadus, tasapeegel, sfäärilised peeglid, valguse dispersioon, vikerkaar ja kehade värvused.</p>
+        </div>
+        <a href="fuusika8_peegeldumine.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <div class="topic-card" data-category="fuusika-8">
+        <div>
+          <div class="badges"><span class="badge">Füüsika</span><span class="badge badge-klass">8. klass</span></div>
+          <h3>3. Valguse murdumine ja läätsed</h3>
+          <p>Valguse murdumine, täielik sisepeegeldumine, koondav ja hajutav lääts, kujutise konstrueerimine ning silm.</p>
+        </div>
+        <a href="fuusika8_murdumine.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <div class="topic-card" data-category="fuusika-8">
+        <div>
+          <div class="badges"><span class="badge">Füüsika</span><span class="badge badge-klass">8. klass</span></div>
+          <h3>4. Liikumine ja jõud</h3>
+          <p>Mehaaniline liikumine, kiirus ja selle teisendamine (km/h ↔ m/s), teepikkuse ja kiiruse graafikud ning inertsus.</p>
+        </div>
+        <a href="fuusika8_liikumine_joud.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <!-- 4. FÜÜSIKA 9. KLASS -->
+      <div class="topic-card" data-category="fuusika-9">
+        <div>
+          <div class="badges"><span class="badge">Füüsika</span><span class="badge badge-klass">9. klass</span></div>
+          <h3>Elektriõpetus</h3>
+          <p>Elektrivool, pinge, takistus, Ohmi seadus ja vooluringid.</p>
+        </div>
+        <a href="fuusika9_elekter.html" class="btn-open">Ava materjalid →</a>
+      </div>
+
+      <!-- 5. LOOV- JA UURIMISTÖÖD -->
+      <div class="topic-card" data-category="uurimistood">
+        <div>
+          <div class="badges"><span class="badge">Loov- ja uurimistööd</span><span class="badge badge-wip">⏳ Koostamisel</span></div>
+          <h3>Loov- ja uurimistööde teemad õpilastele</h3>
+          <p>Praktilised ideed, kodused katsed, juhendid ja uurimisküsimused keemias ning füüsikas.</p>
+        </div>
+        <span class="btn-disabled">Väljatöötamisel...</span>
+      </div>
+
+      <!-- 6. HEV TUGI -->
+      <div class="topic-card" data-category="hev">
+        <div>
+          <div class="badges"><span class="badge">HEV tugi</span><span class="badge badge-wip">⏳ Koostamisel</span></div>
+          <h3>Kohandatud materjalid ja tugikaardid</h3>
+          <p>Samm-sammulised juhendid, visuaalsed abivahendid ja lihtsustatud töölehed individuaalseks toeks.</p>
+        </div>
+        <span class="btn-disabled">Väljatöötamisel...</span>
+      </div>
+
+      <!-- 7. SÕNASTIK / LAK -->
+      <div class="topic-card" data-category="sonastik">
+        <div>
+          <div class="badges"><span class="badge">Keeletundlik õpe</span><span class="badge badge-wip">⏳ Koostamisel</span></div>
+          <h3>Keemia ja füüsika terminite sõnastik</h3>
+          <p>Põhimõisted selgete selgituste, näidete ja tõlgetega (eesti–vene) keeletundlikuks õppeks.</p>
+        </div>
+        <span class="btn-disabled">Väljatöötamisel...</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- VAADE 2: AUTORIST -->
+  <section id="tab-about" class="about-section">
+    <h2>Tere tulemast minu õpikeskkonda!</h2>
+    <p class="about-lead">
+      Olen <strong>Kamilla Aisin</strong> — pühendunud keemia- ja füüsikaõpetaja, kes usub, et loodusteadused ei pea olema kuiv valemite päheõppimine. Minu eesmärk on muuta keerulised nähtused visuaalseks, loogiliseks ja jõukohaseks igale õpilasele.
+    </p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>🏫 Kogemus ja igapäevatöö</h3>
+        <ul>
+          <li><strong>Tabasalu Kool (alates 2025):</strong> põhikooli füüsika- ja keemiaõpetaja.</li>
+          <li><strong>Õpetamiskogemus alates 2019. aastast:</strong> töötanud nii põhikooli (7.–9. klass) kui ka gümnaasiumiklassidega.</li>
+          <li><strong>Keeletundlik õpe (LAK-õpe):</strong> loon materjale, mis toetavad loodusteadusliku sõnavara ja arusaamise kujunemist vastavalt õpilase keeleoskusele.</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>🎓 Haridus ja enesetäiendus</h3>
+        <ul>
+          <li><strong>Tallinna Ülikool (2024):</strong> magistrikraad mitme aine õpetamises (magistritöö fookuses olid keeletundlikud õppematerjalid keemias).</li>
+          <li><strong>Tallinna Ülikool (2019):</strong> bakalaureusekraad pedagoogikas ja keemias.</li>
+          <li><strong>Tartu Ülikool (2026–2027):</strong> mikrokraadiprogramm <em>„Füüsika õpetamine põhikoolis: 9. klassi kursused“</em> ning TÜ teaduskooli kursus <em>„Andeka õpilase toetamine füüsikas“</em>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <div>
+        <strong>Soovid küsida nõu, teha koostööd või uurida eratundide kohta?</strong><br>
+        <span>Kirjuta julgelt: <strong>kamilla.aisin@gmail.com</strong></span>
+      </div>
+      <a href="mailto:kamilla.aisin@gmail.com" class="btn-mail">✉️ Saada e-kiri</a>
+    </div>
+  </section>
+
+  <footer style="margin-top: 40px; padding: 20px; background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.9rem; color: #555;">
+    <div>
+      <strong>© 2026 Kamilla Aisin</strong> • Keemia ja füüsika õppematerjalide kogu
+    </div>
+    <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+      <a href="mailto:kamilla.aisin@gmail.com" style="color: #4f46e5; text-decoration: none; font-weight: 600;">✉️ kamilla.aisin@gmail.com</a>
+      <a href="#" onclick="switchTab('about', document.querySelectorAll('.nav-btn')[1]); window.scrollTo({top: 0, behavior: 'smooth'}); return false;" style="color: #0d9488; text-decoration: none; font-weight: 600;">👩‍🏫 Autorist →</a>
+    </div>
+  </footer>
+
+  <script>
+    // Переключение между "Õppematerjalid" и "Autorist"
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const libraryView = document.getElementById('tab-library');
+      const aboutView = document.getElementById('tab-about');
+
+      if (tabName === 'about') {
+        libraryView.style.display = 'none';
+        aboutView.classList.add('active');
+      } else {
+        libraryView.style.display = 'block';
+        aboutView.classList.remove('active');
+      }
+    }
+
+    // Фильтрация карточек по предметам и классам
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.topic-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          const cardCategories = (card.getAttribute('data-category') || '').split(/\s+/);
+          if (filterValue === 'all' || cardCategories.includes(filterValue)) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
