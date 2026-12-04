@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segude lahutamine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: mänguline, aga täpne – „keemiku ülesanne“
+   IDEA: keemiku töölaud: segu keeduklaasis, all vahendite riiul, paremal purgid eraldatud ainetega
+   PICTURE: suur keeduklaas, kus magnet tõmbab raua, filter püüab liiva, vesi aurustub
+   COLOUR+TYPE: roheline #0F7480 + kuld #D99A1E; ainete värvid (raud hall, liiv kollakaspruun, õli kollane, vesi sinine); Rubik
+   LAYOUT: tasemete rida üleval; töölaud + purgid; vahendid all; telefonis üksteise all */
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F1,#141d28);--ink:light-dark(#1B2A3A,#e8edf2);--mut:light-dark(#5b6675,#a9b4c0);--g:light-dark(#0F7480,#5fc0c8);--gd:#1B2A3A;--gold:#D99A1E;--sl:light-dark(#2B5FB8,#86a9e6);--red:light-dark(#C0392B,#e8796c);--pan:light-dark(#E9EEF1,#1c2836);--card:light-dark(#FDFDFB,#22303f);--line:light-dark(#D5DCE2,#33465a);--ok:light-dark(#e3f1f2,#173a3f);--bad:light-dark(#f8e3e0,#3e2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* keemia 8 sari: tumesinine päis, hele taust, kaardid värvilise ülaservaga */
+body{font-family:Nunito,system-ui,sans-serif}
+h1,h2,h3,.tab,.btn,.lv{font-family:Nunito,system-ui,sans-serif;letter-spacing:.01em}
+h1,h2{font-weight:800}
+header{max-width:none!important;background:#1B2A3A;color:#fff;padding:34px max(4vw,calc((100% - 1200px)/2)) 0!important}
+header h1{color:#fff;font-size:clamp(28px,4.2vw,42px)!important}
+header .sub{color:#C8D1DA!important}
+.eye{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin:0 0 6px}
+header .eye{color:#7FC7D0}
+.byline{color:#8A9BB0;font-size:13px;margin:-8px 0 18px}
+header .tabs{border-bottom:0!important;gap:6px!important}
+header .tab{color:#C8D1DA!important;border-bottom:4px solid transparent!important;padding:12px 14px!important}
+header .tab[aria-selected=true]{color:#fff!important;border-color:#7FC7D0!important}
+header .tab b{background:rgba(255,255,255,.12)!important;color:#fff}
+header .levels{padding-bottom:20px}
+header .lv{background:#22374C!important;border-color:#3A5068!important;color:#fff!important}
+header .lv small{color:#C8D1DA!important}
+header .lv[aria-pressed=true]{border-color:#7FC7D0!important;background:#2b4560!important}
+.btn{background:#1B2A3A}
+.btn.alt{background:var(--pan)}
+.msg{border-radius:10px}
+.msg.ok{border-left:5px solid var(--g)!important}
+.msg.bad{border-left:5px solid var(--red)!important}
+.topc{border-top:4px solid var(--g)!important}
+
+.jars,.log,.tool,.why{border-top:4px solid var(--g)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:22px max(4vw,16px) 0;max-width:1200px;margin:auto}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 14px}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.lv{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;min-height:44px;text-align:left;line-height:1.2}
+.lv small{display:block;color:var(--mut);font-size:12px}
+.lv[aria-pressed=true]{border-color:var(--g);background:var(--ok)}
+.lv .st{color:var(--gold);letter-spacing:1px}
+main{max-width:1200px;margin:auto;padding:18px max(4vw,16px) 48px}
+</style>
+<header>
+  <p class="eye">Keemia · 8. klass · simulatsioon</p>
+  <h1>Keemiku ülesanne: lahuta segu</h1>
+  <p class="sub">Vali õige vahend õiges järjekorras. Meetodi valid ainete erinevate omaduste järgi.</p>
+  <p class="byline">Kamilla Aisin • Tabasalu kool</p>
+  <nav class="levels" id="levels" aria-label="Tasemed"></nav>
+</header>
+<main>
+<style>
+.goal{background:var(--gd);color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.goal strong{font-size:20px;display:block}.goal span{color:#d8e4dc}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:rgba(255,255,255,.14);border-radius:20px;padding:3px 10px;font-size:14px}
+.desk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.bench{background:#f7f6f1;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.bench svg{display:block;width:100%;height:auto}
+.jars{background:var(--pan);border-radius:16px;padding:14px}
+.jars h2,.log h2{font-size:17px;margin:0 0 10px}
+.jar{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:8px 10px;margin-bottom:8px;animation:pop .4s}
+.jar i{width:34px;height:40px;border-radius:4px 4px 8px 8px;border:2px solid #9aa3a8;flex:none;background:#fff;position:relative;overflow:hidden}
+.jar i b{position:absolute;left:0;right:0;bottom:0;height:60%}
+.jar small{display:block;color:var(--mut);font-size:13px;line-height:1.25}
+.empty{color:var(--mut);font-size:14px;margin:0}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.log{margin-top:12px;background:var(--pan);border-radius:16px;padding:14px}
+.log ol{margin:0;padding-left:20px;font-size:14px}.log li{margin-bottom:4px}
+.log li.x{color:var(--red)}
+@media(max-width:800px){.desk{grid-template-columns:1fr}}
+</style>
+<div class="goal"><div><p class="eye" style="color:#7FC7D0;margin:0 0 2px">Keemiku ülesanne</p><strong id="gname"></strong><span id="gdesc"></span></div><div class="tags" id="gtags"></div></div>
+<div class="desk">
+  <div>
+    <div class="bench"><svg id="sv" viewBox="0 0 640 420" role="img" aria-label="Segu keeduklaasis ja lahutamise vahendid"></svg></div>
+  </div>
+  <div>
+    <div class="jars"><h2>Eraldatud ained</h2><div id="jars"><p class="empty">Siia tulevad puhtad ained.</p></div></div>
+    <div class="log"><h2>Sinu sammud</h2><ol id="log"></ol></div>
+  </div>
+</div>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.tool{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px;min-height:118px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.tool svg{width:56px;height:56px}
+.tool strong{font-size:15px;line-height:1.15}
+.tool small{color:var(--mut);font-size:12.5px;line-height:1.2}
+.tool:disabled{opacity:.5;cursor:default}
+.tool:not(:disabled):hover{border-color:var(--gold)}
+.msg{min-height:54px;border-radius:12px;padding:10px 14px;margin-top:14px;background:var(--card);border:1px solid var(--line)}
+.msg.ok{background:var(--ok);border-color:transparent}.msg.bad{background:var(--bad);border-color:transparent}
+.btn{border:0;background:var(--gd);color:#fff;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:500}
+.btn.alt{background:var(--pan);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.why{margin-top:22px;background:var(--pan);border-radius:16px;padding:16px}
+.why h2{font-size:18px;margin:0 0 8px}
+.why table{width:100%;border-collapse:collapse;font-size:15px}
+.why th,.why td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.why table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:500}}
+</style>
+<div class="tools" id="tools"></div>
+<div class="msg" id="msg" aria-live="polite">Vali vahend.</div>
+<div class="row"><button class="btn alt" id="hint">Vihje</button><button class="btn alt" id="restart">Alusta taset uuesti</button><button class="btn" id="next" hidden>Järgmine tase →</button></div>
+
+<div class="why">
+  <h2>Meelespea: millise omaduse järgi lahutame?</h2>
+  <table class="stack"><thead><tr><th>Segu</th><th>Meetod</th><th>Erinev omadus</th></tr></thead><tbody>
+    <tr><td data-l="Segu">liiv + vesi</td><td data-l="Meetod">filtrimine</td><td data-l="Omadus">lahustuvus, osakeste suurus</td></tr>
+    <tr><td data-l="Segu">raud + liiv</td><td data-l="Meetod">magnetiga eraldamine</td><td data-l="Omadus">magnetilised omadused</td></tr>
+    <tr><td data-l="Segu">õli + vesi</td><td data-l="Meetod">jaotuslehtriga eraldamine</td><td data-l="Omadus">tihedus, ei segune</td></tr>
+    <tr><td data-l="Segu">sool + vesi</td><td data-l="Meetod">aurustamine</td><td data-l="Omadus">lenduvus (vesi aurustub, sool mitte)</td></tr>
+  </tbody></table>
+</div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sv=$('#sv');
+const C={raud:{n:'Raud',c:'#5b6166',d:'raudviilid'},liiv:{n:'Liiv',c:'#d4a85a',d:'ei lahustu vees'},sool:{n:'Sool',c:'#ffffff',d:'lahustub vees'},vesi:{n:'Vesi',c:'#8fc8e3',d:'vedelik'},oli:{n:'Õli',c:'#f2cf4a',d:'kergem kui vesi'}};
+const LV=[
+ {n:'Liiv + vesi',t:'tahke + vedel',d:'Liiv ei lahustu vees. Saa liiv ja vesi eraldi.',c:['liiv','vesi'],h:'Liivaterad on suuremad kui filterpaberi poorid.'},
+ {n:'Raud + liiv',t:'kaks tahket',d:'Raudviilid on liivaga segunenud. Kuidas need eraldada?',c:['raud','liiv'],h:'Milline neist ainetest on magnetiline?'},
+ {n:'Õli + vesi',t:'kaks vedelikku',d:'Õli ja vesi ei segune. Õli on kergem ja jääb peale.',c:['oli','vesi'],h:'Vahend, mille alumisest kraanist saab lasta välja alumise kihi.'},
+ {n:'Sool + vesi',t:'lahus',d:'Sool on vees lahustunud. Kuidas saada sool tagasi?',c:['vesi','sool'],h:'Vesi on lenduv, sool mitte.'},
+ {n:'Raud + liiv + soolvesi',t:'tahke + tahke + lahus',d:'Soolases vees on raudviilud ja liiv. Eralda kõik kolm ainet.',c:['raud','liiv','vesi','sool'],h:'Alusta ainest, mis eraldub kõige lihtsamalt. Mõtle järjekorrale!'},
+ {n:'Raud + liiv + sool',t:'suur ülesanne',d:'Kuiv segu: raud, liiv ja sool. Saa kõik kolm puhtana kätte.',c:['raud','liiv','sool'],h:'Magnet → lisa vett → filtri → aurusta.'}];
+const TOOLS=[
+ {k:'magnet',n:'Magnet',s:'tõmbab rauda',ic:'<path d="M14 10v22a14 14 0 0 0 28 0V10h-9v22a5 5 0 0 1-10 0V10z" fill="#b5483b"/><rect x="14" y="8" width="9" height="8" fill="#c7cdd1"/><rect x="33" y="8" width="9" height="8" fill="#c7cdd1"/>'},
+ {k:'vesi',n:'Lisa vett',s:'lahustamine',ic:'<path d="M28 6C20 20 14 28 14 36a14 14 0 0 0 28 0c0-8-6-16-14-30z" fill="#8fc8e3"/>'},
+ {k:'filter',n:'Filtrimine',s:'lehter + filterpaber',ic:'<path d="M8 10h40L32 32v16h-8V32z" fill="#e8eef0" stroke="#6a8e9c" stroke-width="3"/><path d="M14 13h28L28 28z" fill="#fff" stroke="#c9c2b0" stroke-width="2"/>'},
+ {k:'jaotus',n:'Jaotuslehter',s:'eraldab kihte',ic:'<path d="M28 4c-12 8-16 20-16 26 0 6 6 10 16 10s16-4 16-10C44 24 40 12 28 4z" fill="#e8eef0" stroke="#6a8e9c" stroke-width="3"/><path d="M13 28h30c-1 6-6 10-15 10s-14-4-15-10z" fill="#8fc8e3"/><path d="M15 22h26l2 6H13z" fill="#f2cf4a"/><path d="M28 40v12" stroke="#6a8e9c" stroke-width="3"/><rect x="22" y="44" width="12" height="4" fill="#0F7480"/>'},
+ {k:'aur',n:'Aurustamine',s:'portselankauss + põleti',ic:'<path d="M8 24h40a20 14 0 0 1-40 0z" fill="#fff" stroke="#9aa3a8" stroke-width="3"/><path d="M28 54c-6-6-6-10 0-16 6 6 6 10 0 16z" fill="#f2b84b"/><path d="M20 18c-3-4 3-6 0-10M28 18c-3-4 3-6 0-10M36 18c-3-4 3-6 0-10" stroke="#9aa3a8" stroke-width="2" fill="none"/>'},
+ {k:'uhmer',n:'Uhmer ja nui',s:'peenestab',ic:'<path d="M8 22h40a20 18 0 0 1-40 0z" fill="#f1f1ee" stroke="#9aa3a8" stroke-width="3"/><rect x="30" y="4" width="10" height="26" rx="5" transform="rotate(30 35 17)" fill="#e2dfd6" stroke="#9aa3a8" stroke-width="2"/>'}];
+$('#tools').innerHTML=TOOLS.map(t=>`<button class="tool" data-k="${t.k}"><svg viewBox="0 0 56 56" aria-hidden="true">${t.ic}</svg><strong>${t.n}</strong><small>${t.s}</small></button>`).join('');
+
+let L=0,S=null,busy=false,stars=JSON.parse((()=>{try{return localStorage.getItem('segud-tahed')}catch(e){return null}})()||'[0,0,0,0,0,0]');
+function renderLevels(){$('#levels').innerHTML=LV.map((l,i)=>`<button class="lv" data-i="${i}" aria-pressed="${i===L}">${i+1}. ${l.n}<small>${l.t} <span class="st">${'★'.repeat(stars[i])}${'☆'.repeat(3-stars[i])}</span></small></button>`).join('');
+  document.querySelectorAll('.lv').forEach(b=>b.addEventListener('click',()=>{if(!busy){L=+b.dataset.i;start()}}))}
+
+// random particle positions (stable per level)
+function rnd(n,seed){let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;return Array.from({length:n},()=>({x:138+r()*144,y:322+r()*32,r:r()}))}
+function start(){
+  const l=LV[L];S={m:new Set(l.c),salt:l.c.includes('vesi')?'lah':'tahke',got:[],steps:[],err:0,done:false,
+    P:{raud:rnd(34,7),liiv:rnd(70,13),sool:rnd(18,29)}};
+  $('#gname').textContent=`Tase ${L+1}: ${l.n}`;$('#gdesc').textContent=' '+l.d;
+  $('#gtags').innerHTML=l.c.map(k=>`<span class="tag">${C[k].n}</span>`).join('');
+  $('#jars').innerHTML='<p class="empty">Siia tulevad puhtad ained.</p>';$('#log').innerHTML='';$('#next').hidden=true;
+  msg('Vali vahend.');renderLevels();draw();lockTools(false);
+}
+function msg(h,c){const m=$('#msg');m.innerHTML=h;m.className='msg '+(c||'')}
+function lockTools(v){document.querySelectorAll('.tool').forEach(b=>b.disabled=v)}
+function el(tag,at,p){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);(p||sv).append(e);return e}
+
+// ---------- drawing ----------
+const BX=130,BW=160,BB=360,BT=180;
+function draw(a){ // a = {type,p}
+  sv.innerHTML='';const p=a?a.p:0,ty=a?a.type:'';
+  el('rect',{x:0,y:370,width:640,height:50,fill:'#d9d4c7'});
+  const has=k=>S.m.has(k);
+  // liquid
+  let wl=has('vesi')?110:0,ol=has('oli')?40:0;
+  if(ty==='vesi')wl=110*p;
+  if(ty==='filter')wl=110*(1-p);
+  if(ty==='aur'||ty==='jaotus')wl=110*Math.max(0,1-p*4),ol=ol*Math.max(0,1-p*4);
+  if(wl>3)el('rect',{x:BX+3,y:BB-wl,width:BW-6,height:wl-2,rx:6,fill:C.vesi.c,opacity:.75});
+  if(ol>0)el('rect',{x:BX+3,y:BB-wl-ol,width:BW-6,height:ol,fill:C.oli.c,opacity:.9});
+  if(has('sool')&&S.salt==='lah'&&wl>10)for(let i=0;i<14;i++)el('circle',{cx:BX+12+(i*37)%(BW-24),cy:BB-8-((i*29)%Math.max(8,wl-14)),r:1.6,fill:'#fff'});
+  // solids
+  const pts=(k,col,sq)=>S.P[k].forEach((q,i)=>{let x=q.x,y=q.y,o=1;
+    if(ty==='magnet'&&k==='raud'){const t=Math.min(1,Math.max(0,(p-.25)/.35)),u=Math.max(0,(p-.65)/.35);x=x+(192+(i%9)*4.5-x)*t+260*u;y=y+(172+(i%4)*4-y)*t}
+    if(ty==='filter'&&k==='liiv'){const t=Math.min(1,p*1.2),ty2=228+((i*7)%24),hw=(256-ty2)*0.85,tx=470+(((i*13)%37)/18-1)*hw;x=x+(tx-x)*t;y=y+(ty2-y)*t}
+    if(ty==='aur'&&k==='sool'){return}
+    if(k==='sool'&&S.salt==='lah'&&ty!=='vesi')return;
+    if(k==='sool'&&ty==='vesi')o=1-p;
+    if(sq)el('rect',{x:x-3,y:y-3,width:6,height:6,fill:col,stroke:'#b9b4a6','stroke-width':1,opacity:o});
+    else el('circle',{cx:x,cy:y,r:k==='raud'?2.6:2.4,fill:col,opacity:o})});
+  if(has('liiv'))pts('liiv',C.liiv.c);
+  if(has('raud'))pts('raud',C.raud.c);
+  if(has('sool'))pts('sool','#fff',1);
+  // beaker glass
+  el('path',{d:`M${BX-8} ${BT} L${BX} ${BT+8} L${BX} ${BB-8} Q${BX} ${BB} ${BX+8} ${BB} L${BX+BW-8} ${BB} Q${BX+BW} ${BB} ${BX+BW} ${BB-8} L${BX+BW} ${BT}`,fill:'none',stroke:'#6a8e9c','stroke-width':5,'stroke-linejoin':'round'});
+  el('text',{x:BX+BW/2,y:BB+38,'text-anchor':'middle','font-size':15,'font-family':'Nunito',fill:'#62696a'}).textContent=S.done?'tühi':'segu';
+  // tool animations
+  if(ty==='magnet'){const y=p<.25?40+p/.25*130:170,x=p<.65?210:210+(p-.65)/.35*260;
+    const g=el('g',{transform:`translate(${x-22} ${y-60})`});el('path',{d:'M0 0v40a22 22 0 0 0 44 0V0h-14v40a8 8 0 0 1-16 0V0z',fill:'#b5483b'},g);el('rect',{x:0,y:44,width:14,height:12,fill:'#c7cdd1'},g);el('rect',{x:30,y:44,width:14,height:12,fill:'#c7cdd1'},g)}
+  if(ty==='vesi'){el('path',{d:'M300 90 l40 -10 l10 30 l-40 14z',fill:'#e8eef0',stroke:'#6a8e9c','stroke-width':3});if(p<.9)el('path',{d:`M302 104 Q260 120 ${BX+BW/2} ${BB-wl}`,stroke:C.vesi.c,'stroke-width':6,fill:'none'})}
+  if(ty==='filter'){ // funnel + flask
+    el('path',{d:'M420 210 L520 210 L478 262 L478 296 L462 296 L462 262Z',fill:'#eef6f9',stroke:'#6a8e9c','stroke-width':3});
+    el('path',{d:'M428 213 L512 213 L470 256Z',fill:'#fff',stroke:'#c9c2b0','stroke-width':2});
+    el('path',{d:'M440 300 h60 v20 l26 44 q4 8 -6 8 h-100 q-10 0 -6 -8 l26 -44z',fill:'none',stroke:'#6a8e9c','stroke-width':3});
+    const fh=44*p,y0=366-fh,hw=30+26*Math.max(0,(y0-320))/44;if(fh>1)el('path',{d:`M${470-hw} ${y0} L${470+hw} ${y0} L524 366 L416 366Z`,fill:C.vesi.c,opacity:.75});
+    pts('liiv',C.liiv.c);
+    if(p<.95){el('path',{d:`M${BX+BW+4} ${BT+4} Q380 170 440 214`,stroke:C.vesi.c,'stroke-width':5,fill:'none'});el('line',{x1:470,y1:296,x2:470,y2:368-fh,stroke:C.vesi.c,'stroke-width':3})}}
+  if(ty==='jaotus'){const cx=480;
+    el('path',{d:`M${cx} 90 c-46 30 -60 80 -50 110 c8 24 92 24 100 0 c10 -30 -4 -80 -50 -110z`,fill:'#eef6f9',stroke:'#6a8e9c','stroke-width':3});
+    const wH=60*(1-Math.max(0,(p-.3)/.7));el('rect',{x:cx-46,y:210-wH-6,width:92,height:wH+6,rx:20,fill:C.vesi.c,opacity:.8});
+    el('rect',{x:cx-46,y:210-wH-6-30,width:92,height:30,rx:8,fill:C.oli.c});
+    el('line',{x1:cx,y1:226,x2:cx,y2:262,stroke:'#6a8e9c','stroke-width':4});el('rect',{x:cx-12,y:240,width:24,height:7,fill:'#0F7480'});
+    el('path',{d:`M${cx-36} 300 h72 v62 q0 8 -8 8 h-56 q-8 0 -8 -8z`,fill:'none',stroke:'#6a8e9c','stroke-width':3});
+    const bh=60*Math.max(0,(p-.3)/.7);if(bh>1){el('rect',{x:cx-33,y:368-bh,width:66,height:bh,fill:C.vesi.c,opacity:.75});el('line',{x1:cx,y1:262,x2:cx,y2:368-bh,stroke:C.vesi.c,'stroke-width':3})}}
+  if(ty==='aur'){const cx=480;
+    el('rect',{x:cx-50,y:270,width:100,height:10,fill:'#4a6378'});el('rect',{x:cx-6,y:280,width:12,height:90,fill:'#4a6378'});el('rect',{x:cx-40,y:362,width:80,height:10,rx:3,fill:'#4a6378'});
+    el('path',{d:`M${cx} 266 Q${cx-16} 246 ${cx} ${222+Math.sin(p*60)*4} Q${cx+16} 246 ${cx} 266Z`,fill:'#f2b84b'});
+    el('path',{d:`M${cx-60} 200 h120 a60 34 0 0 1 -120 0z`,fill:'#fff',stroke:'#9aa3a8','stroke-width':3});
+    const lh=Math.max(0,1-Math.max(0,(p-.25)/.75));if(lh>0)el('path',{d:`M${cx-56} 204 h112 a56 ${30*lh} 0 0 1 -112 0z`,fill:C.vesi.c,opacity:.8});
+    if(p>.25&&p<.98)for(let i=0;i<4;i++){const y=190-((p*400+i*30)%70);el('path',{d:`M${cx-30+i*20} ${y} q-6 -8 0 -16 q6 -8 0 -16`,stroke:'#b8c0c4','stroke-width':3,fill:'none',opacity:.8})}
+    if(p>.6)for(let i=0;i<Math.floor((p-.6)*40);i++)el('rect',{x:cx-40+(i*23)%80,y:214+(i*7)%10,width:6,height:6,fill:'#fff',stroke:'#b9b4a6'});
+    if(p<.25)el('path',{d:`M${BX+BW+4} ${BT+4} Q380 150 ${cx-56} 198`,stroke:C.vesi.c,'stroke-width':5,fill:'none'})}
+}
+function animate(type,ms,cb){busy=true;lockTools(true);const t0=performance.now(),D=RM?10:ms;
+  const f=now=>{const p=Math.min(1,(now-t0)/D);draw({type,p});if(p<1)requestAnimationFrame(f);else{busy=false;lockTools(false);cb()}};requestAnimationFrame(f)}
+
+// ---------- logic ----------
+function addJar(k,note){const j=$('#jars');if(j.querySelector('.empty'))j.innerHTML='';
+  const d=document.createElement('div');d.className='jar';d.innerHTML=`<i><b style="background:${C[k].c}"></b></i><div><strong></strong><small></small></div>`;
+  d.querySelector('strong').textContent=C[k].n;d.querySelector('small').textContent=note;j.append(d);S.got.push(k)}
+function log(t,bad){const li=document.createElement('li');li.textContent=t;if(bad)li.className='x';$('#log').append(li)}
+function wrong(t){S.err++;log('✕ '+t.replace(/<[^>]+>/g,''),1);msg('<strong>Ei sobi.</strong> '+t,'bad')}
+function finishIfDone(){
+  const left=[...S.m];
+  if(left.length===1){const k=left[0];if(k==='vesi'&&S.got.includes('liiv'))addJar('vesi','filtraat kolvis');else if(k!=='vesi')addJar(k,'jäi keeduklaasi');S.m.clear()}
+  if(S.m.size===0){S.done=true;draw();const st=S.err===0?3:S.err<=2?2:1;stars[L]=Math.max(stars[L],st);try{localStorage.setItem('segud-tahed',JSON.stringify(stars))}catch(e){}
+    renderLevels();msg(`<strong>Tase läbitud! ${'★'.repeat(st)}${'☆'.repeat(3-st)}</strong> ${S.err?`Vigu: ${S.err}. `:'Ilma ühegi veata! '}${L<LV.length-1?'Proovi järgmist taset.':'Oled tõeline keemik – kõik tasemed läbitud!'}`,'ok');
+    lockTools(true);$('#next').hidden=L>=LV.length-1;return true}
+  return false}
+function use(k){
+  if(busy||S.done)return;const m=S.m,has=x=>m.has(x);const tn=TOOLS.find(t=>t.k===k).n;
+  if(k==='uhmer')return wrong('Uhmer peenestab aineid, aga ei lahuta neid. Pärast peenestamist on segu ikka segu.');
+  if(k==='magnet'){if(!has('raud'))return wrong('Magnet ei tõmba ühtegi ainet selles segus – liiv, sool, vesi ja õli ei ole magnetilised.');
+    msg('Magnet tõmbab raudviilud välja…');animate('magnet',2200,()=>{m.delete('raud');addJar('raud','magnetiga');log('Magnet – eraldasime raua (magnetilised omadused)');
+      if(!finishIfDone())msg('<strong>Õige!</strong> Raud on magnetiline, teised ained mitte. Mis järgmiseks?','ok')});return}
+  if(k==='vesi'){if(has('vesi'))return wrong('Vett on segus juba olemas.');if(!has('sool'))return wrong('Vee lisamine ei aita – raud ja liiv ei lahustu vees.');
+    msg('Lisame vett ja segame…');animate('vesi',1800,()=>{m.add('vesi');S.salt='lah';log('Lisasime vett – sool lahustus');msg('<strong>Õige!</strong> Sool lahustus vees, liiv ei lahustunud. Nüüd on segus tahke aine ja lahus.','ok')});return}
+  if(k==='filter'){if(!has('vesi')&&!has('oli'))return wrong('Filtrida saab ainult segu, milles on vedelik.');
+    if(has('oli'))return wrong('Õli ja vesi läbivad mõlemad filterpaberi – filter neid ei lahuta.');
+    if(!has('liiv')&&!has('raud'))return wrong('Filtrile ei jääks midagi: sool on lahustunud ja läbib filterpaberi koos veega.');
+    if(has('raud')&&has('liiv'))return wrong('Filtrile jääksid raud ja liiv <em>koos</em> – need oleks ikka segu. Eralda enne raud.');
+    msg('Filtrime…');animate('filter',2600,()=>{m.delete('liiv');addJar('liiv','jäi filterpaberile');log('Filtrimine – liiv jäi filtrile (ei lahustu)');
+      if(!finishIfDone())msg('<strong>Õige!</strong> Liiv jäi filterpaberile, vedelik (filtraat) läks läbi. '+(has('sool')?'Filtraadis on veel lahustunud sool.':''),'ok')});return}
+  if(k==='jaotus'){if(!(has('oli')&&has('vesi')))return wrong('Jaotuslehtriga lahutatakse kahte vedelikku, mis ei segune (nt õli ja vesi). Selles segus seda pole.');
+    msg('Valame jaotuslehtrisse ja avame kraani…');animate('jaotus',2800,()=>{m.delete('vesi');m.delete('oli');addJar('vesi','alumine kiht – tihedam');addJar('oli','ülemine kiht – kergem');log('Jaotuslehter – vesi alt, õli jäi lehtrisse (erinev tihedus)');finishIfDone()});return}
+  if(k==='aur'){if(!has('vesi'))return wrong('Aurustada saab vedelikku. Selles segus vedelikku pole.');
+    if(has('oli'))return wrong('Õli ei aurustu nii kergesti – kausi põhja jääks õli. Kasuta teist vahendit.');
+    if(!has('sool'))return wrong('Kui aurustada, kaoks vesi õhku ja liiv jääks kausi põhja – vett me kätte ei saaks. Kas on parem viis?');
+    if(has('liiv')||has('raud'))return wrong('Sool jääks kausis kokku '+(has('raud')?'raua':'liivaga')+' – need oleks ikka segu. Eralda enne tahked ained.');
+    msg('Aurustame portselankausis…');animate('aur',3200,()=>{m.delete('vesi');m.delete('sool');addJar('sool','kristallid kausis');log('Aurustamine – vesi aurustus, sool jäi kaussi (vesi on lenduv)');finishIfDone();
+      if(S.done)$('#msg').innerHTML+=' <br>NB! Vesi aurustus õhku. Kui tahame ka vee kätte saada, kasutatakse destilleerimist.'});return}
+}
+document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>use(b.dataset.k)));
+$('#hint').addEventListener('click',()=>msg('<strong>Vihje:</strong> '+LV[L].h));
+$('#restart').addEventListener('click',()=>{if(!busy)start()});
+$('#next').addEventListener('click',()=>{L=Math.min(LV.length-1,L+1);start()});
+start();
+}
+</script>
+</body>
+</html>

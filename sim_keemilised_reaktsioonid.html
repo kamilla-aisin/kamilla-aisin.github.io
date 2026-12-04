@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keemilised reaktsioonid</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: sõbralik, uudishimulik, 8. klass
+   IDEA: katselaud – iga vaheleht on üks katse, mida õpilane ise teeb
+   PICTURE: suur keeduklaas, milles reaktsioon päriselt toimub (mullid, sade, värv, leek)
+   COLOUR+TYPE: roheline #0F7480 + kuld #D99A1E, füüsikaline = sinakashall, keemiline = kuld; Rubik
+   LAYOUT: vahelehed üleval; katse pilt vasakul, juhtnupud ja küsimused paremal; telefonis üksteise all */
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F1,#141d28);--ink:light-dark(#1B2A3A,#e8edf2);--mut:light-dark(#5b6675,#a9b4c0);--g:light-dark(#0F7480,#5fc0c8);--gd:#1B2A3A;--gold:#D99A1E;--sl:light-dark(#2B5FB8,#86a9e6);--red:light-dark(#C0392B,#e8796c);--pan:light-dark(#E9EEF1,#1c2836);--card:light-dark(#FDFDFB,#22303f);--line:light-dark(#D5DCE2,#33465a);--ok:light-dark(#e3f1f2,#173a3f);--bad:light-dark(#f8e3e0,#3e2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* keemia 8 sari: tumesinine päis, hele taust, kaardid värvilise ülaservaga */
+body{font-family:Nunito,system-ui,sans-serif}
+h1,h2,h3,.tab,.btn,.lv{font-family:Nunito,system-ui,sans-serif;letter-spacing:.01em}
+h1,h2{font-weight:800}
+header{max-width:none!important;background:#1B2A3A;color:#fff;padding:34px max(4vw,calc((100% - 1200px)/2)) 0!important}
+header h1{color:#fff;font-size:clamp(28px,4.2vw,42px)!important}
+header .sub{color:#C8D1DA!important}
+.eye{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin:0 0 6px}
+header .eye{color:#7FC7D0}
+.byline{color:#8A9BB0;font-size:13px;margin:-8px 0 18px}
+header .tabs{border-bottom:0!important;gap:6px!important}
+header .tab{color:#C8D1DA!important;border-bottom:4px solid transparent!important;padding:12px 14px!important}
+header .tab[aria-selected=true]{color:#fff!important;border-color:#7FC7D0!important}
+header .tab b{background:rgba(255,255,255,.12)!important;color:#fff}
+header .levels{padding-bottom:20px}
+header .lv{background:#22374C!important;border-color:#3A5068!important;color:#fff!important}
+header .lv small{color:#C8D1DA!important}
+header .lv[aria-pressed=true]{border-color:#7FC7D0!important;background:#2b4560!important}
+.btn{background:#1B2A3A}
+.btn.alt{background:var(--pan)}
+.msg{border-radius:10px}
+.msg.ok{border-left:5px solid var(--g)!important}
+.msg.bad{border-left:5px solid var(--red)!important}
+.topc{border-top:4px solid var(--g)!important}
+
+.cardq,.what,.ctrl,.qs{border-top:4px solid var(--g)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:22px max(4vw,16px) 0;max-width:1200px;margin:auto}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tab{border:0;background:none;padding:12px 16px;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:44px;color:var(--mut)}
+.tab[aria-selected=true]{color:var(--g);border-color:var(--g)}
+.tab b{display:inline-block;padding:0 7px;margin-left:6px;border-radius:12px;background:var(--pan);font-size:13px}
+main{max-width:1200px;margin:auto;padding:20px max(4vw,16px) 48px}
+section[hidden]{display:none}
+h2{font-size:22px;margin:0 0 4px}.lead{color:var(--mut);margin:0 0 16px}
+.btn{border:0;background:var(--gd);color:#fff;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:500}
+.btn.alt{background:var(--pan);color:var(--ink)}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{min-height:52px;border-radius:12px;padding:10px 14px;background:var(--card);border:1px solid var(--line)}
+.msg.ok{background:var(--ok);border-color:transparent}.msg.bad{background:var(--bad);border-color:transparent}
+.lab{background:#f7f6f1;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lab svg{display:block;width:100%;height:auto}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+</style>
+<header>
+  <p class="eye">Keemia · 8. klass · simulatsioon</p>
+  <h1>Keemilised reaktsioonid: märka, sorteeri, kiirenda</h1>
+  <p class="sub">Kas tekkis uus aine? See on kõige tähtsam küsimus.</p>
+  <p class="byline">Kamilla Aisin • Tabasalu kool</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="sort" aria-selected="true">Füüsikaline või keemiline? <b id="sc-sort">0/14</b></button>
+    <button class="tab" role="tab" data-t="katse" aria-selected="false">Reaktsiooni tunnused <b id="sc-katse">0/6</b></button>
+    <button class="tab" role="tab" data-t="kiirus" aria-selected="false">Kuidas kiirendada?</button>
+  </nav>
+</header>
+<main>
+
+<style>
+.sortq{background:var(--pan);border-radius:18px;padding:22px;display:grid;gap:16px}
+.cardq{background:var(--card);border-radius:16px;padding:22px;text-align:center;border:1px solid var(--line)}
+.cardq .big{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.15}
+.cardq .hint{color:var(--mut);margin-top:6px}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:2px solid transparent;border-radius:16px;padding:16px;min-height:92px;text-align:left;font-weight:700;font-size:18px;color:#fff}
+.bin small{display:block;font-weight:400;font-size:14px;opacity:.9}
+.bin.f{background:#4a6378}.bin.k{background:#a88552}
+.piles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pile{border:2px dashed var(--line);border-radius:14px;padding:12px;min-height:80px}
+.pile h3{margin:0 0 8px;font-size:15px}
+.chip{display:inline-block;padding:4px 10px;border-radius:20px;margin:0 6px 6px 0;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.chip.x{border-color:var(--red);color:var(--red)}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+</style>
+<section id="sort" role="tabpanel">
+  <p class="eye">Ülesanne 1 · nähtused</p><h2>Sorteeri nähtused</h2>
+  <p class="lead">Loe nähtust ja otsusta: kas aine jääb samaks (füüsikaline) või tekib uus aine (keemiline)?</p>
+  <div class="sortq">
+    <div class="prog"><i id="sprog" style="width:0"></i></div>
+    <div class="cardq" aria-live="polite"><div class="big" id="sbig"></div><div class="hint" id="shint"></div></div>
+    <div class="bins">
+      <button class="bin f" data-a="0">Füüsikaline<small>muutub olek või kuju, aine jääb samaks</small></button>
+      <button class="bin k" data-a="1">Keemiline<small>tekib uus aine</small></button>
+    </div>
+    <div class="msg" id="smsg" aria-live="polite">Vali üks kahest.</div>
+  </div>
+  <div class="piles">
+    <div class="pile"><h3 style="color:var(--sl)">Füüsikalised nähtused</h3><div id="pf"></div></div>
+    <div class="pile"><h3 style="color:var(--gold)">Keemilised nähtused</h3><div id="pk"></div></div>
+  </div>
+</section>
+
+<style>
+.exlist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.exbtn{border:2px solid var(--line);background:var(--card);border-radius:24px;padding:8px 14px;min-height:44px;font-size:15px}
+.exbtn[aria-pressed=true]{border-color:var(--g);color:var(--g);font-weight:500}
+.exbtn.done::after{content:" ✓";color:var(--g)}
+.signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.sign{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px;min-height:64px;display:flex;align-items:center;gap:8px;text-align:left;font-size:15px;font-weight:500}
+.sign i{font-style:normal;font-size:22px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--pan);flex:none}
+.sign.ok{border-color:var(--g);background:var(--ok)}.sign.bad{border-color:var(--red);background:var(--bad)}
+.sign:disabled{cursor:default}
+.what{background:var(--pan);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.what strong{display:block;font-size:19px}
+.eq{font-weight:500;color:var(--g);margin-top:6px}
+@media(max-width:600px){.signs{grid-template-columns:1fr 1fr}}
+</style>
+<section id="katse" role="tabpanel" hidden>
+  <p class="eye">Ülesanne 2 · tunnused</p><h2>Tee katse ja märka tunnust</h2>
+  <p class="lead">Vali katse, vajuta „Tee katse“ ja vaatle. Seejärel vali, millise tunnuse järgi tead, et toimus keemiline reaktsioon.</p>
+  <div class="exlist" id="exlist"></div>
+  <div class="split">
+    <div class="lab"><svg id="exsvg" viewBox="0 0 520 440" role="img" aria-label="Katse keeduklaasis"></svg></div>
+    <div>
+      <div class="what"><strong id="extitle"></strong><span id="exdesc"></span><div class="eq" id="exeq" hidden></div></div>
+      <div class="row"><button class="btn" id="exrun">Tee katse</button><button class="btn alt" id="exreset">Algusesse</button></div>
+      <p style="margin:14px 0 0;font-weight:500">Mida märkasid?</p>
+      <div class="signs" id="signs"></div>
+      <div class="msg" id="exmsg" aria-live="polite">Kõigepealt tee katse.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ctrl{background:var(--pan);border-radius:16px;padding:16px;display:grid;gap:14px}
+.ctrl label{font-weight:500;display:block;margin-bottom:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:44px}
+.seg button[aria-pressed=true]{border-color:var(--g);background:var(--ok);font-weight:500}
+input[type=range]{width:100%;accent-color:#0F7480;height:30px}
+.tval{font-size:22px;font-weight:700;color:var(--g)}
+.clock{display:flex;justify-content:space-between;align-items:baseline;background:var(--card);border-radius:12px;padding:10px 14px;border:1px solid var(--line)}
+.clock b{font-size:32px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.best td{background:var(--ok)}
+.zoom{display:flex;gap:12px;align-items:center;margin-top:10px}
+.zoom canvas{width:120px;height:120px;border-radius:50%;background:#fff;border:3px solid #6a8e9c;flex:none}
+.zoom p{margin:0;font-size:14px;color:var(--mut)}
+.qs{background:var(--pan);border-radius:16px;padding:16px;margin-top:18px}
+.qs h3{margin:0 0 8px;font-size:18px}
+</style>
+<section id="kiirus" role="tabpanel" hidden>
+  <p class="eye">Ülesanne 3 · reaktsiooni kiirus</p><h2>Kihisev tablett: kuidas reaktsiooni kiirendada?</h2>
+  <p class="lead">Tablett reageerib veega ja eraldub süsihappegaas (mullid) – see on keemiline reaktsioon. Muuda üht tingimust korraga ja mõõda, kui kaua tableti kadumine aega võtab.</p>
+  <div class="split">
+    <div class="lab"><svg id="rsvg" viewBox="0 0 520 440" role="img" aria-label="Kihisev tablett vees"></svg></div>
+    <div class="ctrl">
+      <div><label for="temp">Vee temperatuur: <span class="tval" id="tv">20 °C</span></label><input id="temp" type="range" min="5" max="80" step="5" value="20"></div>
+      <div><label>Tablett</label><div class="seg" id="size"><button data-v="1" aria-pressed="true">terve</button><button data-v="2" aria-pressed="false">tükkideks</button><button data-v="4" aria-pressed="false">peeneks pulbriks</button></div></div>
+      <div><label>Segamine</label><div class="seg" id="stir"><button data-v="0" aria-pressed="true">ei sega</button><button data-v="1" aria-pressed="false">segan klaaspulgaga</button></div></div>
+      <div class="row"><button class="btn" id="rgo">Pane tablett vette</button><button class="btn alt" id="rclear">Tühjenda tabel</button></div>
+      <div class="clock"><span>Kulunud aeg</span><b id="rclock">0 s</b></div>
+      <div class="zoom"><canvas id="zc" width="240" height="240" aria-label="Vee osakesed suurendatult"></canvas><p>Suurendus: veeosakesed. Mida soojem vesi, seda kiiremini osakesed liiguvad ja seda sagedamini nad tabletti tabavad.</p></div>
+    </div>
+  </div>
+  <table class="stack"><thead><tr><th>Katse</th><th>Temperatuur</th><th>Tablett</th><th>Segamine</th><th class="n">Aeg</th></tr></thead><tbody id="rtab"><tr><td colspan="5" style="color:var(--mut)">Siia tulevad sinu katsete tulemused.</td></tr></tbody></table>
+  <div class="qs">
+    <h3>Mõtle ja vasta</h3>
+    <p style="margin:0 0 10px">Tee vähemalt 4 katset. Mis kiirendab reaktsiooni? Vali kõik õiged.</p>
+    <div class="seg" id="concl"><button data-v="t" aria-pressed="false">soojem vesi</button><button data-v="s" aria-pressed="false">peenestamine</button><button data-v="m" aria-pressed="false">segamine</button><button data-v="c" aria-pressed="false">külmem vesi</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="cchk">Kontrolli</button></div>
+    <div class="msg" id="cmsg" style="margin-top:10px" aria-live="polite">Vali vastused ja vajuta „Kontrolli“.</div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==b.dataset.t);
+}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- SORTEERI ----------
+const PH=[
+ ['Jää sulab',0,'Vesi muutub tahkest vedelaks, aga jääb veeks.'],
+ ['Raudnael roostetab',1,'Raud reageerib hapniku ja veega – tekib rooste, uus aine.'],
+ ['Puit põleb',1,'Tekivad tuhk, süsihappegaas ja veeaur. Eraldub soojus ja valgus.'],
+ ['Suhkur lahustub tees',0,'Suhkur ei muutu teiseks aineks – tee on magus, suhkur on alles.'],
+ ['Piim hapneb',1,'Tekivad uued ained, piima moodustuvad helbed ja hapu maitse.'],
+ ['Klaas puruneb',0,'Muutub ainult kuju – kildudes on sama klaas.'],
+ ['Poolitatud õun pruunistub',1,'Õuna ained reageerivad õhuhapnikuga, värvus muutub.'],
+ ['Vesi aurustub',0,'Vesi muutub veeauruks – molekulid jäävad samaks.'],
+ ['Küpsetuspulber kihiseb taignas',1,'Eraldub süsihappegaas – uus aine.'],
+ ['Šokolaad sulab peos',0,'Šokolaad muutub vedelaks, aga jääb šokolaadiks.'],
+ ['Muna praadimine',1,'Munavalge muutub kuumutamisel pöördumatult – tekivad uued ained.'],
+ ['Paber rebitakse tükkideks',0,'Paber jääb paberiks, muutub ainult kuju.'],
+ ['Küünla parafiin sulab',0,'Sulamine on füüsikaline nähtus.'],
+ ['Ilutulestik plahvatab',1,'Ained põlevad: eraldub valgus, soojus ja gaasid.']];
+let sq=[],si=0,ssc=0;
+function newS(){sq=shuffle(PH);si=0;ssc=0;$('#pf').innerHTML='';$('#pk').innerHTML='';showS()}
+function showS(){
+  $('#sprog').style.width=(si/sq.length*100)+'%';$('#sc-sort').textContent=ssc+'/14';
+  document.querySelectorAll('.bin').forEach(b=>b.disabled=si>=sq.length);
+  if(si>=sq.length){$('#sbig').textContent=`${ssc} / 14 õigesti!`;$('#shint').textContent=ssc>=12?'Väga hea – tunned nähtused hästi ära.':'Vaata alla, millised said valesti (punase äärega), ja proovi uuesti.';
+    $('#smsg').innerHTML='<button class="btn" id="sagain">Proovi uuesti</button>';$('#sagain').onclick=newS;return}
+  $('#sbig').textContent=sq[si][0];$('#shint').textContent=`Nähtus ${si+1} / ${sq.length}`;
+}
+document.querySelectorAll('.bin').forEach(b=>b.addEventListener('click',()=>{
+  if(si>=sq.length)return;const q=sq[si],ok=+b.dataset.a===q[1];if(ok)ssc++;
+  const c=document.createElement('span');c.className='chip'+(ok?'':' x');c.textContent=q[0];(q[1]?$('#pk'):$('#pf')).append(c);
+  const m=$('#smsg');m.className='msg '+(ok?'ok':'bad');m.innerHTML=`<strong>${ok?'Õige!':'Vale.'}</strong> ${esc(q[0])} – ${q[1]?'keemiline':'füüsikaline'}. ${esc(q[2])}`;
+  si++;showS();
+}));
+newS();
+
+// ---------- KATSED ----------
+const SIGNS=[['sade','Sade','▼'],['gaas','Gaas','◦'],['lohn','Lõhn','≈'],['varv','Värvus','◐'],['valgus','Valgus / soojus','✹'],['pole','Reaktsiooni ei toimunud','–']];
+const EX=[
+ {k:'sooda',n:'Söögisooda + äädikas',d:'Valame söögisooda peale äädikat.',a:'gaas',e:'Mullid näitavad, et eraldub gaas – süsihappegaas. See on uus aine.',eq:'söögisooda + äädikhape → naatriumatsetaat + vesi + süsihappegaas'},
+ {k:'lubi',n:'Lubivesi + väljahingatav õhk',d:'Puhume kõrrega selgesse lubivette.',a:'sade',e:'Selge lahus muutub häguseks – tekib valge lahustumatu aine ehk sade (kaltsiumkarbonaat).',eq:'kaltsiumhüdroksiid + süsihappegaas → kaltsiumkarbonaat + vesi'},
+ {k:'nael',n:'Raudnael vasksulfaadi lahuses',d:'Paneme puhta raudnaela sinisesse vasksulfaadi lahusesse.',a:'varv',e:'Nael kattub punakaspruuni vasega ja lahuse sinine värv muutub heledamaks – värvuse muutus.',eq:'raud + vasksulfaat → raudsulfaat + vask'},
+ {k:'mg',n:'Magneesiumi põletamine',d:'Hoiame magneesiumilinti tiiglitangidega põleti leegis.',a:'valgus',e:'Magneesium põleb pimestavalt ereda leegiga, eraldub palju valgust ja soojust. Tekib valge pulber – magneesiumoksiid.',eq:'magneesium + hapnik → magneesiumoksiid'},
+ {k:'muna',n:'Muna riknemine',d:'Jätame keedetud muna nädalaks sooja (kiirendatud aeg).',a:'lohn',e:'Valkude lagunemisel tekib vesiniksulfiid – halb „mädamuna“ lõhn on uue aine tunnus.',eq:'valgud → … → vesiniksulfiid (H₂S) jt'},
+ {k:'jaa',n:'Jäätükk soojas vees',d:'Paneme jäätüki sooja vette.',a:'pole',e:'Jää sulab ja muutub veeks, aga uut ainet ei teki. See on füüsikaline nähtus – keemilise reaktsiooni tunnust pole.',eq:'jää (tahke vesi) → vedel vesi'}];
+let cur=0,ran=false,answered={},exsc=0,anim=null;
+$('#exlist').innerHTML=EX.map((e,i)=>`<button class="exbtn" data-i="${i}" aria-pressed="${i===0}">${i+1}. ${e.n}</button>`).join('');
+$('#signs').innerHTML=SIGNS.map(s=>`<button class="sign" data-k="${s[0]}"><i aria-hidden="true">${s[2]}</i>${s[1]}</button>`).join('');
+document.querySelectorAll('.exbtn').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;document.querySelectorAll('.exbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));setupEx()}));
+const ex=$('#exsvg');
+function el(tag,at,parent){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);(parent||ex).append(e);return e}
+const BX=170,BW=180,BT=150,BB=400; // keeduklaas
+function beaker(color,level){
+  ex.innerHTML='';
+  el('rect',{x:0,y:400,width:520,height:40,fill:'#d9d4c7'});
+  el('path',{d:`M${BX} ${BB-level} L${BX+BW} ${BB-level} L${BX+BW} ${BB-10} Q${BX+BW} ${BB} ${BX+BW-10} ${BB} L${BX+10} ${BB} Q${BX} ${BB} ${BX} ${BB-10}Z`,fill:color,id:'liq'});
+  return el('g',{id:'fx'});
+}
+function glass(){el('path',{d:`M${BX-8} ${BT} L${BX} ${BT+8} L${BX} ${BB-10} Q${BX} ${BB} ${BX+10} ${BB} L${BX+BW-10} ${BB} Q${BX+BW} ${BB} ${BX+BW} ${BB-10} L${BX+BW} ${BT}`,fill:'none',stroke:'#6a8e9c','stroke-width':5,'stroke-linejoin':'round'});
+  for(let i=1;i<5;i++)el('line',{x1:BX+BW-30,x2:BX+BW-8,y1:BB-i*45,y2:BB-i*45,stroke:'#6a8e9c','stroke-width':2})}
+function setupEx(){
+  cancelAnimationFrame(anim);ran=false;const e=EX[cur];
+  $('#extitle').textContent=e.n;$('#exdesc').textContent=e.d;$('#exeq').hidden=true;$('#exeq').textContent=e.eq;
+  const m=$('#exmsg');m.className='msg';m.textContent='Vajuta „Tee katse“ ja vaatle hoolega.';
+  document.querySelectorAll('.sign').forEach(b=>{b.className='sign';b.disabled=true});$('#exrun').disabled=false;
+  const fx=beaker({sooda:'#e8f2f5',lubi:'#eaf4f7',nael:'#3f8fd1',mg:'#f7f6f1',muna:'#f7f6f1',jaa:'#dcecf3'}[e.k],{mg:0,muna:0}[e.k]??150);
+  if(e.k==='sooda'){el('ellipse',{cx:260,cy:392,rx:60,ry:8,fill:'#fff'},fx);el('text',{x:430,y:110,'font-size':15,'text-anchor':'middle',fill:'#62696a','font-family':'Nunito'}).textContent='äädikas';
+    el('path',{d:'M400 120 l30 0 l0 60 l-30 0z',fill:'#f3e6c4',stroke:'#a38b6b','stroke-width':2,id:'bottle'})}
+  if(e.k==='lubi'){el('path',{d:'M300 60 L262 360',stroke:'#D99A1E','stroke-width':8,'stroke-linecap':'round'})}
+  if(e.k==='nael'){const n=el('g',{id:'nail'});el('rect',{x:252,y:120,width:14,height:250,rx:3,fill:'#9aa3a8'},n);el('rect',{x:244,y:116,width:30,height:10,rx:3,fill:'#9aa3a8'},n);el('path',{d:'M252 370 L259 392 L266 370Z',fill:'#9aa3a8'},n)}
+  if(e.k==='mg'){el('rect',{x:120,y:330,width:280,height:14,rx:4,fill:'#4a6378'});el('rect',{x:235,y:250,width:50,height:80,fill:'#8a96a0'});
+    el('path',{d:'M260 250 Q236 214 260 170 Q284 214 260 250Z',fill:'#f2b84b',id:'flame'});
+    el('path',{d:'M330 130 L270 190',stroke:'#7a6552','stroke-width':7,'stroke-linecap':'round'});el('path',{d:'M270 190 L250 214',stroke:'#c7cdd1','stroke-width':5,id:'rib'})}
+  if(e.k==='muna'){el('rect',{x:120,y:380,width:280,height:20,rx:6,fill:'#e2dfd6'});const g=el('g',{id:'egg'});el('ellipse',{cx:260,cy:330,rx:46,ry:58,fill:'#fbf3e4',stroke:'#d9c79b','stroke-width':3},g);
+    el('text',{x:260,y:120,'text-anchor':'middle','font-size':22,'font-family':'Nunito',fill:'#62696a',id:'day'}).textContent='päev 0'}
+  if(e.k==='jaa'){el('rect',{x:225,y:240,width:70,height:60,rx:10,fill:'#f4fbff',stroke:'#9ccbe0','stroke-width':3,id:'ice'})}
+  glass();
+  if(e.k==='mg'||e.k==='muna')ex.querySelector('path[stroke="#6a8e9c"]').remove(),ex.querySelectorAll('line[stroke="#6a8e9c"]').forEach(l=>l.remove());
+}
+function run(){
+  if(ran)return;ran=true;$('#exrun').disabled=true;const e=EX[cur],fx=$('#fx');let t0=performance.now();const D=RM?1:4200;
+  const parts=[];
+  const step=now=>{const p=Math.min(1,(now-t0)/D);
+    if(e.k==='sooda'){if(Math.random()<.6){const c=el('circle',{cx:200+Math.random()*120,cy:390,r:3+Math.random()*6,fill:'none',stroke:'#7aa9bd','stroke-width':2},fx);parts.push(c)}
+      parts.forEach(c=>{c.setAttribute('cy',+c.getAttribute('cy')-4-Math.random()*3);if(+c.getAttribute('cy')<BB-160)c.remove()});
+      const lq=$('#liq');lq.setAttribute('d',`M${BX} ${BB-150-p*40} L${BX+BW} ${BB-150-p*40} L${BX+BW} ${BB-10} Q${BX+BW} ${BB} ${BX+BW-10} ${BB} L${BX+10} ${BB} Q${BX} ${BB} ${BX} ${BB-10}Z`)}
+    if(e.k==='lubi'){if(Math.random()<.4){const c=el('circle',{cx:262+Math.random()*10,cy:360,r:5,fill:'none',stroke:'#7aa9bd','stroke-width':2},fx);parts.push(c)}
+      parts.forEach(c=>{c.setAttribute('cy',+c.getAttribute('cy')-5);if(+c.getAttribute('cy')<BB-150)c.remove()});
+      const v=Math.round(234-p*20);$('#liq').setAttribute('fill',`rgb(${v+10},${v+14},${v+16})`);$('#liq').setAttribute('opacity',1);
+      if(p>.3&&Math.random()<.5)el('circle',{cx:BX+10+Math.random()*(BW-20),cy:BB-140+Math.random()*130,r:1.6,fill:'#fff'},fx)}
+    if(e.k==='nael'){const b=Math.round(209+p*30),g=Math.round(143+p*70);$('#liq').setAttribute('fill',`rgb(${63+p*120|0},${g},${b})`);
+      $('#nail').querySelectorAll('rect,path').forEach((r,i)=>{if(i!==1)r.setAttribute('fill',p>.2?`rgb(${154+p*30|0},${163-p*80|0},${168-p*120|0})`:'#9aa3a8')})}
+    if(e.k==='mg'){const r=$('#rib');if(p>.15){r.setAttribute('stroke','#fff');r.setAttribute('stroke-width',8+Math.sin(now/40)*3);
+      ex.style.background=`radial-gradient(circle at 50% 45%, rgba(255,255,255,${.9*Math.sin(p*Math.PI)}), rgba(255,240,200,${.4*Math.sin(p*Math.PI)}) 40%, transparent 70%)`;
+      if(!$('#glow'))el('circle',{cx:258,cy:206,r:40,fill:'#fff',id:'glow',opacity:.9});$('#glow').setAttribute('r',30+20*Math.sin(p*Math.PI)+Math.random()*6)}
+      if(p>=1){ex.style.background='';$('#glow')?.remove();r.setAttribute('stroke','#f1f1ee')}}
+    if(e.k==='muna'){$('#day').textContent='päev '+Math.round(p*7);const eg=ex.querySelector('#egg ellipse');eg.setAttribute('fill',p>.5?'#eef0d8':'#fbf3e4');
+      if(p>.5&&Math.random()<.12){const w=el('path',{d:'M0 0 q8 -10 0 -20 q-8 -10 0 -20',fill:'none',stroke:'#8fa35a','stroke-width':3,transform:`translate(${230+Math.random()*60} 270)`},fx);parts.push(w)}
+      parts.forEach(w=>{const tr=w.getAttribute('transform').match(/[\d.]+/g);const y=+tr[1]-2;w.setAttribute('transform',`translate(${tr[0]} ${y})`);w.setAttribute('opacity',Math.max(0,(y-140)/130));if(y<140)w.remove()})}
+    if(e.k==='jaa'){const ic=$('#ice');const s=1-p;ic.setAttribute('width',70*s+2);ic.setAttribute('height',60*s+2);ic.setAttribute('x',260-35*s);ic.setAttribute('y',260-30*s)}
+    if(p<1)anim=requestAnimationFrame(step);else done();
+  };
+  anim=requestAnimationFrame(step);
+}
+function done(){
+  document.querySelectorAll('.sign').forEach(b=>b.disabled=false);
+  const m=$('#exmsg');m.className='msg';m.textContent='Katse on tehtud. Mida märkasid? Vali tunnus.';
+}
+document.querySelectorAll('.sign').forEach(b=>b.addEventListener('click',()=>{
+  const e=EX[cur],ok=b.dataset.k===e.a,m=$('#exmsg');
+  if(ok){b.classList.add('ok');document.querySelectorAll('.sign').forEach(x=>x.disabled=true);
+    if(!answered[cur]){answered[cur]=1;exsc++;$('#sc-katse').textContent=exsc+'/6'}
+    document.querySelectorAll('.exbtn')[cur].classList.add('done');
+    m.className='msg ok';m.innerHTML=`<strong>Õige!</strong> ${esc(e.e)}`;$('#exeq').hidden=false;
+    if(exsc===6)m.innerHTML+=' <br><strong>Kõik 6 katset tehtud!</strong>';
+    else{const nb=document.createElement('button');nb.className='btn';nb.style.marginTop='8px';nb.textContent='Järgmine katse →';nb.onclick=()=>{const nx=EX.findIndex((x,i)=>!answered[i]);document.querySelectorAll('.exbtn')[nx].click()};m.append(document.createElement('br'),nb)}}
+  else{b.classList.add('bad');answered[cur]=answered[cur]||0;m.className='msg bad';m.innerHTML='<strong>Vaata uuesti.</strong> '+(b.dataset.k==='pole'?'Midagi siiski muutus – tekkis uus aine.':'Seda siin ei näinud. Mõtle, mis muutus kõige rohkem.')}
+}));
+$('#exrun').addEventListener('click',run);$('#exreset').addEventListener('click',setupEx);
+setupEx();
+
+// ---------- KIIRUS ----------
+const rs=$('#rsvg');let T=20,SZ=1,ST=0,running=false,trial=0,rows=[];
+function rel(tag,at,p){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);(p||rs).append(e);return e}
+function waterCol(t){return '#bfe0ee'}
+function drawR(left){
+  rs.innerHTML='';rel('rect',{x:0,y:400,width:520,height:40,fill:'#d9d4c7'});
+  rel('path',{d:`M170 250 L350 250 L350 390 Q350 400 340 400 L180 400 Q170 400 170 390Z`,fill:waterCol(T),opacity:.8});
+  rel('g',{id:'tab'});rel('g',{id:'bub'});
+  rel('path',{d:'M162 150 L170 158 L170 390 Q170 400 180 400 L340 400 Q350 400 350 390 L350 150',fill:'none',stroke:'#6a8e9c','stroke-width':5});
+  rel('text',{x:260,y:120,'text-anchor':'middle','font-size':18,'font-family':'Nunito',fill:'#0F7480','font-weight':700}).textContent=T+' °C';
+  if(ST)rel('line',{x1:300,y1:130,x2:250,y2:395,stroke:'#b8c9d1','stroke-width':6,'stroke-linecap':'round',id:'rod'});
+  drawTab(left??1);
+}
+function drawTab(left){const g=$('#tab');g.innerHTML='';if(left<=0)return;
+  if(SZ===1){const r=26*Math.sqrt(left);rel('ellipse',{cx:260,cy:395-r*0.35,rx:r,ry:r*0.35+2,fill:'#fff',stroke:'#c8c2b4','stroke-width':2},g)}
+  else{const n=SZ===2?6:26;for(let i=0;i<n;i++){const r=(SZ===2?11:4)*Math.sqrt(left);const x=200+((i*53)%120),y=394-((i*17)%6);rel('ellipse',{cx:x,cy:y-r*0.3,rx:r,ry:r*0.45+1,fill:'#fff',stroke:'#c8c2b4','stroke-width':1.5},g)}}}
+const simTime=()=>120/(Math.pow(2,(T-20)/15)*(ST?1.6:1)*SZ);
+$('#temp').addEventListener('input',e=>{T=+e.target.value;$('#tv').textContent=T+' °C';if(!running)drawR()});
+function seg(id,fn){document.querySelectorAll(id+' button').forEach(b=>b.addEventListener('click',()=>{if(running)return;document.querySelectorAll(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(+b.dataset.v);drawR()}))}
+seg('#size',v=>SZ=v);seg('#stir',v=>ST=v);
+$('#rgo').addEventListener('click',()=>{
+  if(running)return;running=true;['#rgo','#temp'].forEach(s=>$(s).disabled=true);drawR(1);
+  const tot=simTime(),real=Math.max(1500,tot*60),t0=performance.now(),bub=$('#bub'),bs=[];
+  const f=now=>{const p=Math.min(1,(now-t0)/real);$('#rclock').textContent=Math.round(p*tot)+' s';drawTab(1-p);
+    const rate=(1-p)*Math.min(1,0.3*SZ*Math.pow(2,(T-20)/15)*(ST?1.6:1));
+    if(Math.random()<rate*1.2)bs.push(rel('circle',{cx:205+Math.random()*110,cy:392,r:2+Math.random()*4,fill:'none',stroke:'#fff','stroke-width':2},bub));
+    for(let i=bs.length-1;i>=0;i--){const c=bs[i],y=+c.getAttribute('cy')-3-T/20;c.setAttribute('cy',y);if(ST)c.setAttribute('cx',+c.getAttribute('cx')+Math.sin(now/80+i)*1.5);if(y<255){c.remove();bs.splice(i,1)}}
+    if(ST){const r=$('#rod');if(r)r.setAttribute('x2',250+Math.sin(now/150)*30)}
+    if(p<1)requestAnimationFrame(f);else{bs.forEach(c=>c.remove());running=false;['#rgo','#temp'].forEach(s=>$(s).disabled=false);addRow(Math.round(tot))}};
+  requestAnimationFrame(f);
+});
+function addRow(t){trial++;rows.push({n:trial,T,SZ,ST,t});renderRows()}
+function renderRows(){
+  if(!rows.length){$('#rtab').innerHTML='<tr><td colspan="5" style="color:var(--mut)">Siia tulevad sinu katsete tulemused.</td></tr>';return}
+  const best=Math.min(...rows.map(r=>r.t));
+  $('#rtab').innerHTML=rows.map(r=>`<tr class="${r.t===best?'best':''}"><td>${r.n}</td><td>${r.T} °C</td><td>${{1:'terve',2:'tükkideks',4:'pulber'}[r.SZ]}</td><td>${r.ST?'jah':'ei'}</td><td class="n">${r.t} s</td></tr>`).join('');
+}
+$('#rclear').addEventListener('click',()=>{rows=[];trial=0;renderRows()});
+document.querySelectorAll('#concl button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+$('#cchk').addEventListener('click',()=>{
+  const m=$('#cmsg');if(rows.length<4){m.className='msg bad';m.textContent=`Tee enne vähemalt 4 katset (praegu ${rows.length}). Muuda iga kord ainult üht tingimust!`;return}
+  const sel=[...document.querySelectorAll('#concl button[aria-pressed=true]')].map(b=>b.dataset.v).sort().join('');
+  if(sel==='mst'){m.className='msg ok';m.innerHTML='<strong>Õige!</strong> Kuumutamine (osakesed liiguvad kiiremini ja põrkuvad sagedamini), peenestamine (suurem pind) ja segamine (parem kokkupuude) kiirendavad reaktsiooni.'}
+  else{m.className='msg bad';m.textContent=sel.includes('c')?'Võrdle oma tabelis külma ja sooja vee katseid – kumb oli kiirem?':'Peaaegu! Üks kiirendaja on veel puudu – vaata oma tabelit.'}
+});
+drawR();
+
+// osakeste suurendus
+const zc=$('#zc'),zx=zc.getContext('2d');const P=Array.from({length:26},()=>({x:Math.random()*240,y:Math.random()*240,a:Math.random()*6.28}));
+function zoom(){const v=0.5+(T/80)*3.2;zx.clearRect(0,0,240,240);
+  for(const p of P){p.x+=Math.cos(p.a)*v;p.y+=Math.sin(p.a)*v;if(p.x<10||p.x>230)p.a=Math.PI-p.a;if(p.y<10||p.y>230)p.a=-p.a;p.x=Math.max(10,Math.min(230,p.x));p.y=Math.max(10,Math.min(230,p.y));
+    zx.beginPath();zx.fillStyle='#3f8fd1';zx.arc(p.x,p.y,11,0,7);zx.fill()}
+  if(!RM)requestAnimationFrame(zoom)}
+zoom();
+}
+</script>
+</body>
+</html>
