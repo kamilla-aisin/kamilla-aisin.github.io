@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahused ja lahustuvus — Keemia 9. klass</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 960px; margin: 0 auto; padding: 20px; color: #222; background-color: #f5f7fa; }
+    .top-bar { margin-bottom: 18px; }
+    .btn-back { display: inline-block; text-decoration: none; background: #fff; color: #0072ce; border: 2px solid #0072ce; padding: 7px 14px; border-radius: 8px; font-weight: 700; transition: 0.2s; }
+    .btn-back:hover { background: #0072ce; color: #fff; }
+    
+    header { background: #fff; border-bottom: 4px solid #10b981; padding: 25px; border-radius: 10px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .badge-top { display: inline-block; background: #d1fae5; color: #065f46; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 8px; }
+    header h1 { margin: 0 0 8px 0; color: #065f46; font-size: 1.7rem; }
+    header p { margin: 0; color: #555; }
+
+    h2 { color: #065f46; font-size: 1.25rem; margin: 28px 0 14px 0; border-left: 4px solid #10b981; padding-left: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-top: 4px solid #0072ce; display: flex; flex-direction: column; justify-content: space-between; }
+    .tag { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 10px; background: #e0f2fe; color: #0369a1; width: fit-content; }
+    .card h3 { margin: 0 0 8px 0; font-size: 1.1rem; }
+    .card p { margin: 0 0 15px 0; font-size: 0.93rem; color: #555; }
+    .btn { display: inline-block; text-align: center; text-decoration: none; background: #0072ce; color: #fff; padding: 9px 14px; border-radius: 6px; font-weight: 600; transition: 0.2s; }
+    .btn:hover { background: #005bb5; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="index.html" class="btn-back">← Tagasi avalehele</a>
+  </div>
+
+  <header>
+    <span class="badge-top">💧 Keemia • 9. klass</span>
+    <h1>2. Lahused ja lahustuvus</h1>
+    <p>Lahuse massiprotsent, tihedus, lahustuvuskõverad ja praktilised arvutusülesanded samm-sammult.</p>
+  </header>
+
+  <h2>🎮 Interaktiivsed treeningud ja simulatsioonid</h2>
+  <div class="grid">
+    <div class="card">
+      <div>
+        <span class="tag">🎯 Harjutus (9 taset)</span>
+        <h3>1. Massiprotsent samm-sammult</h3>
+        <p>Samm-sammuline arvutustreening koos jooniste, vihjete, vastavuse ja tiheduskolmnurgaga.</p>
+      </div>
+      <a href="sim_massiprotsent.html" class="btn">Alusta harjutamist →</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="tag">🎮 Simulatsioon</span>
+        <h3>2. Lahustuvus ja lahustuvuskõverad</h3>
+        <p>Küllastunud ja küllastumata lahus, lahuse jahutamine, kristallide teke ja graafiku lugemine.</p>
+      </div>
+      <a href="sim_lahustuvus.html" class="btn">Ava simulatsioon →</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="tag">🔐 Kvest / Ülesanded</span>
+        <h3>3. Professor Lahuse labor</h3>
+        <p>6-etapiline põgenemistoa stiilis ülesannete lahendamine: lahuse mass, massiprotsent, tihedus ja lahustuvus.</p>
+      </div>
+      <a href="sim_professor.html" class="btn">Ava kvest →</a>
+    </div>
+  </div>
+
+</body>
+</html>
