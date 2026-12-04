@@ -3,102 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anorgaaniliste ainete põhiklassid — Keemia 9. klass</title>
+  <title>1. Anorgaaniliste ainete põhiklassid — Keemia 9. klass</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 960px; margin: 0 auto; padding: 20px; color: #222; background-color: #f5f7fa; }
-    .top-bar { margin-bottom: 18px; }
-    .btn-back { display: inline-block; text-decoration: none; background: #fff; color: #0072ce; border: 2px solid #0072ce; padding: 7px 14px; border-radius: 8px; font-weight: 700; transition: 0.2s; }
-    .btn-back:hover { background: #0072ce; color: #fff; }
-    
-    header { background: #fff; border-bottom: 4px solid #10b981; padding: 25px; border-radius: 10px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .badge-top { display: inline-block; background: #d1fae5; color: #065f46; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 8px; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .btn-back { text-decoration: none; color: #0072ce; font-weight: 600; background: #eef6fc; padding: 8px 14px; border-radius: 6px; transition: 0.2s; }
+    .btn-back:hover { background: #dbeafe; }
+
+    header { background: #fff; border-left: 5px solid #10b981; padding: 25px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     header h1 { margin: 0 0 8px 0; color: #065f46; font-size: 1.7rem; }
     header p { margin: 0; color: #555; }
 
-    h2 { color: #065f46; font-size: 1.25rem; margin: 28px 0 14px 0; border-left: 4px solid #10b981; padding-left: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-    .card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-top: 4px solid #10b981; display: flex; flex-direction: column; justify-content: space-between; }
-    .card.sim { border-top-color: #0072ce; }
-    .tag { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 10px; background: #f3f4f6; color: #374151; width: fit-content; }
-    .tag.sim { background: #e0f2fe; color: #0369a1; }
-    .card h3 { margin: 0 0 8px 0; font-size: 1.1rem; }
-    .card p { margin: 0 0 15px 0; font-size: 0.93rem; color: #555; }
-    .btn { display: inline-block; text-align: center; text-decoration: none; background: #f3f4f6; color: #111; padding: 9px 14px; border-radius: 6px; font-weight: 600; transition: 0.2s; }
-    .btn:hover { background: #e5e7eb; }
-    .btn.sim { background: #0072ce; color: #fff; }
-    .btn.sim:hover { background: #005bb5; }
+    .section-box { background: #fff; padding: 25px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .section-box h2 { margin-top: 0; color: #111; font-size: 1.3rem; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+    .pdf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 15px; }
+    .pdf-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .pdf-card h3 { margin: 0 0 8px 0; font-size: 1.05rem; color: #1e293b; }
+    .pdf-card p { margin: 0 0 15px 0; font-size: 0.9rem; color: #64748b; }
+    .btn-pdf { display: inline-block; text-align: center; background: #2b6cb0; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 6px; font-weight: 600; transition: 0.2s; }
+    .btn-pdf:hover { background: #1e4e8c; }
+
+    .sim-toolbar { margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-fullscreen { display: inline-block; background: #68b88e; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; transition: 0.2s; }
+    .btn-fullscreen:hover { background: #529e76; }
+    iframe { width: 100%; height: 680px; border: 1px solid #cbd5e1; border-radius: 8px; background: #0f172a; }
   </style>
 </head>
 <body>
 
-  <div class="top-bar">
+  <div class="nav-bar">
     <a href="index.html" class="btn-back">← Tagasi avalehele</a>
+    <span style="color: #666; font-weight: 600;">Keemia • 9. klass</span>
   </div>
 
   <header>
-    <span class="badge-top">🧪 Keemia • 9. klass</span>
     <h1>1. Anorgaaniliste ainete põhiklassid</h1>
-    <p>Oksiidid, happed, alused ja soolad: teooriaesitlused, reaktsioonivõrrandid, enesekontroll ja interaktiivne labor.</p>
+    <p>Oksiidid, happed, alused ja soolad: esitlused, reaktsioonivõrrandid, tunnikontroll ja interaktiivne labor.</p>
   </header>
 
-  <h2>🎮 Interaktiivsed simulatsioonid ja harjutused</h2>
-  <div class="grid">
-    <div class="card sim">
-      <div>
-        <span class="tag sim">🎮 Simulatsioon ja harjutused</span>
-        <h3>Anorgaaniliste ainete põhiklassid ja soolad</h3>
-        <p>Ainete äratundmine valemi järgi, nimetamine, indikaatorid, soolade saamise 6 viisi ja ülesanded.</p>
+  <!-- ESITLUSED -->
+  <div class="section-box">
+    <h2>📄 Esitlused ja konspektid</h2>
+    <div class="pdf-grid">
+      <div class="pdf-card">
+        <div>
+          <h3>1. Oksiidid: nimetamine, valemid ja tüüpreaktsioonid</h3>
+          <p>Aluselised ja happelised oksiidid, rist-rästi meetod, kreeka eesliited ja reaktsioonivõrrandid.</p>
+        </div>
+        <a href="keemia9_oksiidid_keemia.pdf" target="_blank" class="btn-pdf">Ava esitlus (PDF)</a>
       </div>
-      <a href="sim_anorgaaniline_sool.html" class="btn sim">Ava simulatsioon →</a>
-    </div>
 
-    <div class="card sim">
-      <div>
-        <span class="tag sim">📝 Interaktiivne tunnikontroll</span>
-        <h3>Tunnikontroll: Hapete keemilised omadused</h3>
-        <p>Enesekontrolli ülesanded ja reaktsioonivõrrandid hapete teema kinnistamiseks.</p>
+      <div class="pdf-card">
+        <div>
+          <h3>2. Hapete keemilised omadused</h3>
+          <p>Tugevad ja nõrgad happed, pH ning reaktsioonid aluste, metallide ja aluseliste oksiididega.</p>
+        </div>
+        <a href="keemia9_happed_keemia.pdf" target="_blank" class="btn-pdf">Ava esitlus (PDF)</a>
       </div>
-      <a href="sim_tunnikontroll_haped.html" class="btn sim">Alusta tunnikontrolli →</a>
+
+      <div class="pdf-card">
+        <div>
+          <h3>3. Aluste liigitamine ja keemilised omadused</h3>
+          <p>Tugevad alused ehk leelised ja rasklahustuvad hüdroksiidid, ohutus ning reaktsioonid.</p>
+        </div>
+        <a href="keemia9_alused_keemia.pdf" target="_blank" class="btn-pdf">Ava esitlus (PDF)</a>
+      </div>
+
+      <div class="pdf-card">
+        <div>
+          <h3>4. Kordamine: Anorgaanilised ained ja soolade saamine</h3>
+          <p>Seosed aineklasside vahel, soola valemi koostamine, võrrandite tasakaalustamine ja harjutused.</p>
+        </div>
+        <a href="keemia9_kordamine_soolad_keemia.pdf" target="_blank" class="btn-pdf">Ava esitlus (PDF)</a>
+      </div>
     </div>
   </div>
 
-  <h2>📄 Teooria ja esitlused (PDF)</h2>
-  <div class="grid">
-    <div class="card">
-      <div>
-        <span class="tag">📄 Esitlus (PDF)</span>
-        <h3>1. Oksiidid: nimetamine, valemid ja tüüpreaktsioonid</h3>
-        <p>Aluselised ja happelised oksiidid, rist-rästi meetod, kreeka eesliited ja reaktsioonivõrrandid.</p>
-      </div>
-      <a href="keemia9_oksiidid_keemia.pdf" target="_blank" class="btn">Ava PDF-esitlus →</a>
+  <!-- SIMULATSIOON 1 -->
+  <div class="section-box">
+    <h2>🧪 Interaktiivne õpirakendus 1: Anorgaaniliste ainete põhiklassid ja soolad</h2>
+    <p>Õpi aineid valemi järgi ära tundma, neid nimetama ning vaata, kuidas tekib sool (6 viisi + harjutused).</p>
+    <div class="sim-toolbar">
+      <a href="sim_anorgaaniline_sool.html" target="_blank" class="btn-fullscreen">↗ Ava täisekraanil</a>
     </div>
+    <iframe src="sim_anorgaaniline_sool.html" title="Anorgaaniliste ainete põhiklassid ja soolad"></iframe>
+  </div>
 
-    <div class="card">
-      <div>
-        <span class="tag">📄 Esitlus (PDF)</span>
-        <h3>2. Hapete keemilised omadused</h3>
-        <p>Tugevad ja nõrgad happed, pH ning reaktsioonid aluste, metallide ja aluseliste oksiididega.</p>
-      </div>
-      <a href="keemia9_happed_keemia.pdf" target="_blank" class="btn">Ava PDF-esitlus →</a>
+  <!-- SIMULATSIOON 2 -->
+  <div class="section-box">
+    <h2>📝 Interaktiivne õpirakendus 2: Tunnikontroll — hapete keemilised omadused</h2>
+    <p>Kontrolli oma teadmisi hapete omaduste ja reaktsioonivõrrandite koostamise kohta.</p>
+    <div class="sim-toolbar">
+      <a href="sim_tunnikontroll_haped.html" target="_blank" class="btn-fullscreen">↗ Ava täisekraanil</a>
     </div>
-
-    <div class="card">
-      <div>
-        <span class="tag">📄 Esitlus (PDF)</span>
-        <h3>3. Aluste liigitamine ja keemilised omadused</h3>
-        <p>Tugevad alused ehk leelised ja rasklahustuvad hüdroksiidid, ohutus ning reaktsioonid.</p>
-      </div>
-      <a href="keemia9_alused_keemia.pdf" target="_blank" class="btn">Ava PDF-esitlus →</a>
-    </div>
-
-    <div class="card">
-      <div>
-        <span class="tag">📄 Esitlus (PDF)</span>
-        <h3>4. Kordamine: Anorgaanilised ained ja soolade saamine</h3>
-        <p>Seosed aineklasside vahel, soola valemi koostamine, võrrandite tasakaalustamine ja harjutused.</p>
-      </div>
-      <a href="keemia9_kordamine_soolad_keemia.pdf" target="_blank" class="btn">Ava PDF-esitlus →</a>
-    </div>
+    <iframe src="sim_tunnikontroll_haped.html" title="Tunnikontroll: hapete keemilised omadused"></iframe>
   </div>
 
 </body>
