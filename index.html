@@ -18,8 +18,8 @@
     .nav-btn:hover, .nav-btn.active { background: #0072ce; color: #fff; }
     
     /* Filtri nupud */
-    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
-    .filter-btn { border: 2px solid #0072ce; background: #fff; color: #0072ce; padding: 8px 16px; border-radius: 20px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 25px; }
+    .filter-btn { border: 2px solid #0072ce; background: #fff; color: #0072ce; padding: 7px 14px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
     .filter-btn:hover, .filter-btn.active { background: #0072ce; color: #fff; }
     
     /* Teemade kaardid */
@@ -27,17 +27,22 @@
     .topic-card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-top: 4px solid #0072ce; display: flex; flex-direction: column; justify-content: space-between; }
     .topic-card.keemia { border-top-color: #10b981; }
     .topic-card.fuusika { border-top-color: #3b82f6; }
+    .topic-card.special { border-top-color: #8b5cf6; }
+    .topic-card.wip { border: 2px dashed #cbd5e1; border-top: 4px solid #94a3b8; background: #f8fafc; box-shadow: none; }
     
-    .badges { display: flex; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; font-weight: 700; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.78rem; font-weight: 700; }
     .badge { padding: 3px 8px; border-radius: 4px; }
     .badge-keemia { background: #d1fae5; color: #065f46; }
     .badge-fuusika { background: #dbeafe; color: #1e40af; }
+    .badge-special { background: #ede9fe; color: #5b21b6; }
     .badge-klass { background: #f3f4f6; color: #374151; }
+    .badge-wip { background: #fef3c7; color: #92400e; }
     
     .topic-card h3 { margin: 0 0 10px 0; font-size: 1.15rem; }
     .topic-card p { margin: 0 0 15px 0; font-size: 0.95rem; color: #555; }
     .btn-open { display: inline-block; text-align: center; text-decoration: none; background: #f3f4f6; color: #111; padding: 8px 12px; border-radius: 6px; font-weight: 600; transition: 0.2s; }
     .btn-open:hover { background: #e5e7eb; }
+    .btn-disabled { display: inline-block; text-align: center; background: #e2e8f0; color: #64748b; padding: 8px 12px; border-radius: 6px; font-weight: 600; cursor: default; }
 
     /* Autorist sektsioon */
     .about-section { display: none; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 35px; }
@@ -52,139 +57,4 @@
     .btn-mail:hover { background: #005bb5; }
 
     /* Jalus */
-    footer { text-align: center; color: #666; font-size: 0.9rem; padding: 15px 0; }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="header-info">
-      <span class="author-tag">👩‍🏫 Kamilla Aisin • Tabasalu Kool</span>
-      <h1>Füüsika ja Keemia Õpikeskkond</h1>
-      <p>Selged selgitused, interaktiivsed simulatsioonid ja ülesanded põhikoolile.</p>
-    </div>
-    <nav class="main-nav">
-      <button class="nav-btn active" onclick="switchTab('library', this)">📚 Õppematerjalid</button>
-      <button class="nav-btn" onclick="switchTab('about', this)">👩‍🏫 Autorist</button>
-    </nav>
-  </header>
-
-  <!-- VAADE 1: ÕPPEMATERJALIDE RAAMATUKOGU -->
-  <main id="tab-library">
-    <div class="filters">
-      <button class="filter-btn active" onclick="filterTopics('all', this)">Kõik teemad</button>
-      <button class="filter-btn" onclick="filterTopics('keemia-8', this)">🧪 Keemia 8. klass</button>
-      <button class="filter-btn" onclick="filterTopics('keemia-9', this)">🧪 Keemia 9. klass</button>
-      <button class="filter-btn" onclick="filterTopics('fuusika-8', this)">⚡ Füüsika 8. klass</button>
-      <button class="filter-btn" onclick="filterTopics('fuusika-9', this)">⚡ Füüsika 9. klass</button>
-    </div>
-
-    <div class="library-grid">
-      <div class="topic-card keemia" data-category="keemia-8">
-        <div>
-          <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">8. klass</span></div>
-          <h3>Aatomi ehitus ja perioodilisustabel</h3>
-          <p>Prootonid, neutronid, elektronkihid ja keemiliste elementide omadused.</p>
-        </div>
-        <a href="keemia8_aatom.html" class="btn-open">Ava materjalid →</a>
-      </div>
-
-      <div class="topic-card keemia" data-category="keemia-9">
-        <div>
-          <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">9. klass</span></div>
-          <h3>Anorgaaniliste ainete põhiklassid</h3>
-          <p>Oksiidid, happed, alused ja soolad ning nendevahelised seosed.</p>
-        </div>
-        <a href="keemia9_klassid.html" class="btn-open">Ava materjalid →</a>
-      </div>
-
-      <div class="topic-card fuusika" data-category="fuusika-8">
-        <div>
-          <div class="badges"><span class="badge badge-fuusika">Füüsika</span><span class="badge badge-klass">8. klass</span></div>
-          <h3>Valgusõpetus (Optika)</h3>
-          <p>Valguse levimine, peegeldumine, murdumine ja läätsed.</p>
-        </div>
-        <a href="fuusika8_optika.html" class="btn-open">Ava materjalid →</a>
-      </div>
-
-      <div class="topic-card fuusika" data-category="fuusika-9">
-        <div>
-          <div class="badges"><span class="badge badge-fuusika">Füüsika</span><span class="badge badge-klass">9. klass</span></div>
-          <h3>Elektriõpetus</h3>
-          <p>Elektrivool, pinge, takistus, Ohmi seadus ja vooluringid.</p>
-        </div>
-        <a href="fuusika9_elekter.html" class="btn-open">Ava materjalid →</a>
-      </div>
-    </div>
-  </main>
-
-  <!-- VAADE 2: AUTORIST -->
-  <section id="tab-about" class="about-section">
-    <h2>Tere tulemast minu õpikeskkonda!</h2>
-    <p class="about-lead">
-      Olen <strong>Kamilla Aisin</strong> — pühendunud keemia- ja füüsikaõpetaja, kes usub, et loodusteadused ei pea olema kuiv valemite päheõppimine. Minu eesmärk on muuta keerulised nähtused visuaalseks, loogiliseks ja jõukohaseks igale õpilasele.
-    </p>
-
-    <div class="about-grid">
-      <div class="about-card">
-        <h3>🏫 Kogemus ja igapäevatöö</h3>
-        <ul>
-          <li><strong>Tabasalu Kool (alates 2025):</strong> põhikooli füüsika- ja keemiaõpetaja.</li>
-          <li><strong>Õpetamiskogemus alates 2019. aastast:</strong> töötanud nii põhikooli (7.–9. klass) kui ka gümnaasiumiklassidega.</li>
-          <li><strong>Keeletundlik õpe (LAK-õpe):</strong> loon materjale, mis toetavad loodusteadusliku sõnavara ja arusaamise kujunemist vastavalt õpilase keeleoskusele.</li>
-        </ul>
-      </div>
-
-      <div class="about-card">
-        <h3>🎓 Haridus ja enesetäiendus</h3>
-        <ul>
-          <li><strong>Tallinna Ülikool (2024):</strong> magistrikraad mitme aine õpetamises (magistritöö fookuses olid keeletundlikud õppematerjalid keemias).</li>
-          <li><strong>Tallinna Ülikool (2019):</strong> bakalaureusekraad pedagoogikas ja keemias.</li>
-          <li><strong>Tartu Ülikool (2026–2027):</strong> mikrokraadiprogramm <em>„Füüsika õpetamine põhikoolis: 9. klassi kursused“</em> ning TÜ teaduskooli kursus <em>„Andeka õpilase toetamine füüsikas“</em>.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="contact-box">
-      <div>
-        <strong>Soovid küsida nõu, teha koostööd või uurida eratundide kohta?</strong><br>
-        <span>Kirjuta julgelt: <strong>kamilla.aisin@gmail.com</strong></span>
-      </div>
-      <a href="mailto:kamilla.aisin@gmail.com" class="btn-mail">✉️ Saada e-kiri</a>
-    </div>
-  </section>
-
-  <footer>
-    © 2026 Kamilla Aisin • Keemia ja füüsika õppematerjalid
-  </footer>
-
-  <script>
-    function switchTab(tabName, btn) {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      if (tabName === 'library') {
-        document.getElementById('tab-library').style.display = 'block';
-        document.getElementById('tab-about').style.display = 'none';
-      } else {
-        document.getElementById('tab-library').style.display = 'none';
-        document.getElementById('tab-about').style.display = 'block';
-      }
-    }
-
-    function filterTopics(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      document.querySelectorAll('.topic-card').forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
-
-</body>
-</html>
+    footer { text-align: center; color: #666; font-size: 0.9rem; padding
