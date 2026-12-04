@@ -1,1 +1,110 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Valguse murdumine ja läätsed — Kamilla Aisin</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 1050px; margin: 0 auto; padding: 20px; background: #f4f7f9; color: #222; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+    .back-link { text-decoration: none; color: #0072ce; font-weight: 700; background: #fff; padding: 8px 14px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .back-link:hover { background: #eef6fc; }
+    .author-badge { font-size: 0.9rem; color: #555; font-weight: 600; }
+    header { background: #fff; border-top: 4px solid #3b82f6; padding: 24px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-bottom: 24px; }
+    header h1 { margin: 0 0 8px 0; color: #1e40af; font-size: 1.65rem; }
+    header p { margin: 0; color: #555; }
+    .section-box { background: #fff; padding: 24px; border-radius: 10px; margin-bottom: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .section-box h2 { margin-top: 0; color: #111; font-size: 1.3rem; border-bottom: 2px solid #f0f4f8; padding-bottom: 10px; }
+    .pdf-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .pdf-item { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }
+    .pdf-item h3 { margin: 0 0 8px 0; font-size: 1.05rem; color: #1e293b; }
+    .pdf-item p { margin: 0 0 14px 0; font-size: 0.9rem; color: #555; }
+    .btn-link { display: inline-block; text-align: center; text-decoration: none; background: #2b6cb0; color: #fff; padding: 9px 14px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }
+    .btn-link:hover { background: #1e4e8c; }
+    .btn-green { background: #68b88e; }
+    .btn-green:hover { background: #529e76; }
+    .sim-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .sim-header h3 { margin: 0; color: #1e293b; font-size: 1.15rem; }
+    iframe { width: 100%; height: 740px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; margin-bottom: 24px; }
+    iframe:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
 
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← Tagasi õpikeskkonda</a>
+    <span class="author-badge">👩‍🏫 Kamilla Aisin • Füüsika 8. klass</span>
+  </div>
+
+  <header>
+    <h1>3. Valguse murdumine ja läätsed</h1>
+    <p>Uuri valguse murdumist erinevates keskkondades, täielikku sisepeegeldumist, läätsesid ja kujutise konstrueerimist ning inimese silma ehitust.</p>
+  </header>
+
+  <div class="section-box">
+    <h2>📄 Esitlused ja töölehed (PDF)</h2>
+    <div class="pdf-list">
+      <div class="pdf-item">
+        <div>
+          <h3>1. Valguse murdumine</h3>
+          <p>Optiline tihedus, murdumise seaduspärasused, täielik sisepeegeldumine, miraažid ja optikariistad.</p>
+        </div>
+        <a href="fuusika8_valguse_murdumine.pdf" target="_blank" class="btn-link">Ava esitlus (PDF)</a>
+      </div>
+
+      <div class="pdf-item">
+        <div>
+          <h3>2. Läätsed ja kujutised</h3>
+          <p>Koondav ja hajutav lääts, fookuskaugus, optiline tugevus (D = 1/f) ning kujutise konstrueerimine.</p>
+        </div>
+        <a href="fuusika8_laats_kujutis.pdf" target="_blank" class="btn-link">Ava esitlus (PDF)</a>
+      </div>
+
+      <div class="pdf-item">
+        <div>
+          <h3>3. Silm ja nägemine</h3>
+          <p>Silma ehitus, akommodatsioon, kepikesed ja kolvikesed, pimetähn, lühinägelikkus ja kaugnägelikkus.</p>
+        </div>
+        <a href="fuusika8_silm_nagemine.pdf" target="_blank" class="btn-link">Ava esitlus (PDF)</a>
+      </div>
+
+      <div class="pdf-item">
+        <div>
+          <h3>4. Tööleht: Kujutis läätses</h3>
+          <p>Harjutusülesanded ja lahendused kujutise konstrueerimiseks koondavas ja hajutavas läätses.</p>
+        </div>
+        <a href="tooleht.pdf" target="_blank" class="btn-link">Ava tööleht (PDF)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <h2>🔬 Interaktiivsed simulatsioonid</h2>
+
+    <div class="sim-header">
+      <h3>1. Valguse murdumine (laserikatse ja kalapüük)</h3>
+      <a href="sim_valguse_murdumine.html" target="_blank" class="btn-link btn-green">Ava täisekraanil ↗</a>
+    </div>
+    <iframe src="sim_valguse_murdumine.html" title="Valguse murdumine"></iframe>
+
+    <div class="sim-header">
+      <h3>2. Lääts ja kujutis: optiline pink</h3>
+      <a href="sim_laats_ja_kujutis.html" target="_blank" class="btn-link btn-green">Ava täisekraanil ↗</a>
+    </div>
+    <iframe src="sim_laats_ja_kujutis.html" title="Lääts ja kujutis"></iframe>
+
+    <div class="sim-header">
+      <h3>3. Kujutis läätses samm-sammult (töölehe lahendused 1–7)</h3>
+      <a href="sim_kujutis_laats.html" target="_blank" class="btn-link btn-green">Ava täisekraanil ↗</a>
+    </div>
+    <iframe src="sim_kujutis_laats.html" title="Kujutis läätses samm-sammult"></iframe>
+
+    <div class="sim-header">
+      <h3>4. Silm ja nägemine</h3>
+      <a href="sim_silm_ja_nagemine.html" target="_blank" class="btn-link btn-green">Ava täisekraanil ↗</a>
+    </div>
+    <iframe src="sim_silm_ja_nagemine.html" title="Silm ja nägemine"></iframe>
+  </div>
+
+</body>
+</html>
