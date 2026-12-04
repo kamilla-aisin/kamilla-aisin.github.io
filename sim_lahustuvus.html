@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lahustuvus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rahulik, lühike, julgustav – üks mõte korraga (HEV)
+   IDEA: lahustuvuskõver kui kaart – punkt näitab, mis klaasis toimub
+   PICTURE: suur graafik + keeduklaas termomeetriga, sade põhjas
+   COLOUR and TYPE: vesi sinine, iga aine oma värvi joon; Atkinson Hyperlegible
+   LAYOUT: 3 sakki (Kõver, Jahutamine, Ülesanded), graafik ja klaas kõrvuti, kitsal ekraanil üksteise all */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1622);--ink:light-dark(#142033,#e9eef6);--soft:light-dark(#5f6b7d,#9fb0c6);
+--card:light-dark(#f1f5fb,#18233a);--line:light-dark(#d5deea,#2b3a55);--grid:light-dark(#e3e9f2,#223049);
+--water:light-dark(#cfe6ff,#1d3b63);--under:light-dark(#e6f2ff,#16294a);
+--ok:light-dark(#1d8a4e,#4fd18a);--bad:light-dark(#c0392b,#ff7b6b);--warn:light-dark(#b35c00,#ffb057)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:clamp(23px,3.2vw,30px);line-height:1.15;margin:0 0 12px}
+p{margin:0 0 12px;max-width:68ch}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+nav a{flex:1 1 150px;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid transparent;border-radius:16px;padding:12px 14px;font-weight:700;font-size:20px}
+nav a[aria-current=page]{border-color:var(--ink)}
+nav a span{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+button{font:inherit;font-weight:700;min-height:48px;border-radius:14px;border:3px solid var(--ink);background:var(--bg);color:var(--ink);padding:6px 16px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #f5c518;outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+button.main{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+.say{border-width:2px;min-height:44px;font-size:16px;font-weight:400}
+section[hidden]{display:none}
+.def{background:var(--card);border-radius:16px;padding:14px 18px;margin:0 0 18px;font-size:19px}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.subs button{border-width:2px;border-color:var(--line);font-size:20px;display:flex;align-items:center;gap:8px}
+.subs button i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.subs sub,.fx sub{font-size:.62em}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--card);border-radius:22px;padding:14px}
+.fig{position:relative;height:380px;touch-action:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.beaker svg{display:block;width:100%;max-width:300px;margin:0 auto;height:auto}
+.ctl{display:grid;gap:10px;margin-top:12px}
+.ctl label{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;align-items:center;gap:10px;font-size:17px}
+.ctl output{font-weight:700;text-align:right;white-space:nowrap}
+input[type=range]{width:100%;height:36px;accent-color:var(--ink)}
+.status{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.2;margin:4px 0 8px}
+.status.u{color:var(--ok)}.status.s{color:var(--warn)}
+.calc{font-size:18px;line-height:1.7}
+.calc b{white-space:nowrap}
+.steps{margin:8px 0 0;padding-left:1.4em;font-size:18px}
+.steps li{margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{color:var(--soft);font-size:15px;margin-top:10px}
+.quiz{background:var(--card);border-radius:22px;padding:clamp(16px,3vw,28px)}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:17px}
+.qtext{font-size:clamp(20px,2.6vw,25px);font-weight:700;margin:10px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:10px}
+.opts button{min-height:64px;font-size:20px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opts button.wrong{border-color:var(--bad);opacity:.6}
+.fb{min-height:70px;margin-top:14px;font-size:19px}
+.fb .t{font-weight:700;font-size:24px}
+.fb .t.ok{color:var(--ok)}.fb .t.no{color:var(--bad)}
+.stars{font-size:22px;letter-spacing:2px;color:#f5c518}
+.end{text-align:center;padding:20px 0}
+.end .big{font-size:clamp(48px,10vw,80px);font-weight:700}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.fig{height:320px}}
+@media(max-width:600px){body{font-size:17px}.ctl label{grid-template-columns:minmax(0,1fr) 5em}.ctl label input{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Lahustuvus ja lahustuvuskõverad</h1>
+  <nav>
+    <a href="#kover" data-t="kover">1. Kõver<span>küllastunud või mitte?</span></a>
+    <a href="#jahutamine" data-t="jahutamine">2. Jahutamine<span>kristallid tekivad</span></a>
+    <a href="#ulesanded" data-t="ulesanded">3. Ülesanded<span>harjuta ise</span></a>
+  </nav>
+</div>
+
+<section id="kover" class="band">
+  <div class="def"><b>Lahustuvus</b> näitab, mitu grammi ainet lahustub <b>100 g vees</b> antud temperatuuril. Punkt <b>kõvera all</b> = küllastumata lahus. Punkt <b>kõveral</b> = küllastunud lahus. <b>Kõvera kohal</b> = kõik ei lahustu, põhja jääb sade.</div>
+  <div class="subs" id="subs1"></div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="fig" id="fig1"><svg id="ch1" role="img" aria-label="Lahustuvuskõver"></svg></div>
+      <div class="ctl">
+        <label>Temperatuur <input type="range" id="t1" min="0" max="100" step="1" value="40"><output id="t1o"></output></label>
+        <label>Lisatud ainet (100 g vette) <input type="range" id="m1" min="0" max="300" step="1" value="40"><output id="m1o"></output></label>
+      </div>
+      <p class="note">Võid ka graafikul punkti lohistada.</p>
+    </div>
+    <div class="panel">
+      <div class="beaker"><svg viewBox="0 0 260 250" id="bk1" aria-label="Keeduklaas"></svg></div>
+      <div class="status" id="st1"></div>
+      <div class="calc" id="calc1"></div>
+      <button class="say" id="say1">🔊 Loe ette</button>
+    </div>
+  </div>
+</section>
+
+<section id="jahutamine" class="band" hidden>
+  <div class="def">Teeme <b>kuuma küllastunud lahuse</b> ja jahutame seda. Külmas vees lahustub vähem ainet – üleliigne aine eraldub <b>kristallidena</b>.</div>
+  <div class="subs" id="subs2"></div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="fig" id="fig2"><svg id="ch2" role="img" aria-label="Jahutamine lahustuvuskõveral"></svg></div>
+      <div class="ctl">
+        <label>Algtemperatuur <input type="range" id="ta" min="30" max="100" step="10" value="80"><output id="tao"></output></label>
+        <label>Jahutame kuni <input type="range" id="tb" min="0" max="90" step="10" value="20"><output id="tbo"></output></label>
+      </div>
+      <div class="row" style="margin-top:10px"><span>Vett:</span><span id="wbtn" class="row"></span></div>
+    </div>
+    <div class="panel">
+      <div class="beaker"><svg viewBox="0 0 260 250" id="bk2"></svg></div>
+      <div class="row"><button class="main" id="cool">❄ Jahuta</button><button id="reset2">↺ Algusest</button><button class="say" id="say2">🔊 Loe ette</button></div>
+      <ol class="steps" id="steps2"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="ulesanded" class="band" hidden>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<script>
+{
+/* lahustuvus g / 100 g vees, 0…100 °C iga 10 °C järel (ligikaudsed käsiraamatu väärtused) */
+const SUB={
+ KNO3:{n:'kaaliumnitraat',c:'#e8590c',d:[13.3,20.9,31.6,45.8,63.9,85.5,110,138,169,202,246]},
+ NaNO3:{n:'naatriumnitraat',c:'#c2255c',d:[73,80,88,96,104,114,124,136,148,161,180]},
+ NH4Cl:{n:'ammooniumkloriid',c:'#2b8a3e',d:[29.4,33.3,37.2,41.4,45.8,50.4,55.2,60.2,65.6,71.3,77.3]},
+ KCl:{n:'kaaliumkloriid',c:'#1971c2',d:[28,31.2,34.2,37.2,40.1,42.6,45.8,48.8,51.3,53.9,56.3]},
+ NaCl:{n:'naatriumkloriid (keedusool)',c:'light-dark(#3d4651,#cfd6df)',d:[35.7,35.8,36,36.3,36.6,37,37.3,37.8,38.4,39,39.8]},
+ KClO3:{n:'kaaliumkloraat',c:'#9c36b5',d:[3.3,5.2,7.3,10.1,13.9,18.5,23.8,30.2,37.5,46,56.3]}
+};
+const KEYS=Object.keys(SUB);
+const S=(k,T)=>{const d=SUB[k].d,i=Math.min(9,Math.floor(T/10)),f=T/10-i;return d[i]+(d[i+1]-d[i])*f};
+const fx=k=>k.replace(/(\d+)/g,'<sub>$1</sub>');
+const fxT=k=>k.replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c]);
+const fm=(x,n=1)=>(+x.toFixed(n)).toLocaleString('et-EE',{maximumFractionDigits:n});
+const ymaxOf=k=>{const v=SUB[k].d[10]*1.1;return [60,80,100,150,200,300].find(s=>s>=v)};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='et-EE';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* sakid */
+const tabs=['kover','jahutamine','ulesanded'];
+const route=()=>{const h=location.hash.slice(1),t=tabs.includes(h)?h:'kover';
+ tabs.forEach(x=>document.getElementById(x).hidden=x!==t);
+ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.t===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ try{speechSynthesis.cancel()}catch(e){}};
+addEventListener('hashchange',route);route();
+
+/* graafik */
+function makeChart(svg){
+ let o={k:'KNO3'},geo=null;
+ const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const L=58,R=16,Tp=16,B=48,ym=o.ymax||ymaxOf(o.k);
+  const x=T=>L+T/100*(W-L-R),y=m=>H-B-Math.min(m,ym)/ym*(H-Tp-B);
+  geo={L,R,Tp,B,W,H,ym,x,y};
+  const gs=ym<=100?10:ym<=200?20:25,narrow=W<480;
+  let h='';
+  const yr=m=>H-B-m/ym*(H-Tp-B);const pts=k=>{let p=[];for(let T=0;T<=100;T+=2)p.push(`${x(T).toFixed(1)},${yr(S(k,T)).toFixed(1)}`);return p};
+  h+=`<defs><clipPath id="cp${svg.id}"><rect x="${L}" y="${Tp}" width="${W-L-R}" height="${H-Tp-B}"/></clipPath></defs>`;
+  h+=`<polygon points="${x(0)},${y(0)} ${pts(o.k).join(' ')} ${x(100)},${y(0)}" fill="var(--under)"/>`;
+  for(let T=0;T<=100;T+=10)h+=`<line x1="${x(T)}" x2="${x(T)}" y1="${Tp}" y2="${H-B}" stroke="var(--grid)"/>`+((!narrow||T%20===0)?`<text x="${x(T)}" y="${H-B+20}" font-size="14" text-anchor="middle" fill="var(--soft)">${T}</text>`:'');
+  for(let m=0;m<=ym;m+=gs)h+=`<line x1="${L}" x2="${W-R}" y1="${y(m)}" y2="${y(m)}" stroke="var(--grid)"/><text x="${L-8}" y="${y(m)+5}" font-size="14" text-anchor="end" fill="var(--soft)">${m}</text>`;
+  h+=`<text x="${(L+W-R)/2}" y="${H-6}" font-size="15" text-anchor="middle" fill="var(--ink)">temperatuur, °C</text>`;
+  h+=`<text transform="translate(16 ${(Tp+H-B)/2}) rotate(-90)" font-size="15" text-anchor="middle" fill="var(--ink)">g ainet 100 g vees</text>`;
+  if(o.others)KEYS.filter(k=>k!==o.k).forEach(k=>{h+=`<polyline clip-path="url(#cp${svg.id})" points="${pts(k).join(' ')}" fill="none" stroke="${SUB[k].c}" stroke-width="2" opacity=".28"/>`});
+  h+=`<polyline points="${pts(o.k).join(' ')}" fill="none" stroke="${SUB[o.k].c}" stroke-width="5" stroke-linejoin="round"/>`;
+  const lx=85,ly=S(o.k,85)*.35;
+  h+=`<text x="${x(lx)}" y="${y(ly)}" font-size="16" text-anchor="middle" fill="var(--soft)">küllastumata</text>`;
+  h+=`<text x="${x(2)}" y="${Tp+20}" font-size="16" fill="var(--soft)">kõvera kohal: põhja jääb sade</text>`;
+  if(o.cool){const {a,b,cur}=o.cool,Sa=S(o.k,a),Sb=S(o.k,b);
+   h+=`<line x1="${x(a)}" x2="${x(b)}" y1="${y(Sa)}" y2="${y(Sa)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+   if(cur<=b+.01){h+=`<line x1="${x(b)}" x2="${x(b)}" y1="${y(Sa)}" y2="${y(Sb)}" stroke="var(--bad)" stroke-width="5"/><text x="${x(b)+10}" y="${(y(Sa)+y(Sb))/2+5}" font-size="16" font-weight="700" fill="var(--bad)">kristallid: ${fm(Sa-Sb)} g</text>`}
+   h+=`<circle cx="${x(a)}" cy="${y(Sa)}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
+   h+=`<circle cx="${x(cur)}" cy="${y(S(o.k,cur))}" r="10" fill="${SUB[o.k].c}" stroke="var(--bg)" stroke-width="3"/>`}
+  if(o.pt){const {T,m}=o.pt,sat=m>=S(o.k,T)-.5,col=sat?'var(--warn)':'var(--ok)';
+   h+=`<line x1="${x(T)}" x2="${x(T)}" y1="${y(m)}" y2="${H-B}" stroke="${col}" stroke-width="2" stroke-dasharray="5 5"/><line x1="${L}" x2="${x(T)}" y1="${y(m)}" y2="${y(m)}" stroke="${col}" stroke-width="2" stroke-dasharray="5 5"/>`;
+   h+=`<circle cx="${x(T)}" cy="${y(m)}" r="12" fill="${col}" stroke="var(--bg)" stroke-width="3"/>`}
+  svg.innerHTML=h;
+ };
+ const ro=new ResizeObserver(draw);ro.observe(svg);
+ return {set(n){o=n;draw()},geo:()=>geo};
+}
+
+/* keeduklaas */
+const rnd=(()=>{let s=7;return()=>{s=(s*9301+49297)%233280;return s/233280}})();
+const DOTS=[...Array(70)].map(()=>[48+rnd()*144,92+rnd()*104]);
+const CRY=[...Array(50)].map((_,i)=>[52+(i%10)*14+rnd()*4,206-Math.floor(i/10)*9]);
+function beaker(svg,k,T,dis,exc){
+ const n=Math.min(70,Math.round(dis/3.5)),c=Math.min(50,Math.ceil(exc/4)),tf=T/100;
+ const tc=`hsl(${Math.round(220-220*tf)} 80% 50%)`;
+ svg.innerHTML=`<path d="M40 50 V206 Q40 220 54 220 H186 Q200 220 200 206 V50" fill="none" stroke="var(--ink)" stroke-width="4"/>
+ <path d="M42 84 H198 V206 Q198 218 186 218 H54 Q42 218 42 206 Z" fill="var(--water)"/>
+ ${DOTS.slice(0,n).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${SUB[k].c}"/>`).join('')}
+ ${CRY.slice(0,c).map(([x,y])=>`<rect x="${x}" y="${y}" width="11" height="8" rx="1" fill="var(--bg)" stroke="${SUB[k].c}" stroke-width="2"/>`).join('')}
+ <text x="120" y="32" font-size="18" font-weight="700" text-anchor="middle" fill="var(--ink)">100 g vett</text>
+ <rect x="222" y="40" width="16" height="170" rx="8" fill="none" stroke="var(--ink)" stroke-width="3"/>
+ <rect x="226" y="${44+160*(1-tf)}" width="8" height="${160*tf+2}" rx="4" fill="${tc}"/><circle cx="230" cy="218" r="13" fill="${tc}" stroke="var(--ink)" stroke-width="3"/>
+ <text x="230" y="244" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">${Math.round(T)} °C</text>`;
+}
+const subBtns=(el,cur,on)=>{el.innerHTML=KEYS.map(k=>`<button data-k="${k}" aria-pressed="${k===cur}" title="${SUB[k].n}"><i style="background:${SUB[k].c}"></i><span>${fx(k)}</span></button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));on(b.dataset.k)}};
+
+/* ---- 1. Kõver ---- */
+{
+ const ch=makeChart(document.getElementById('ch1')),t=document.getElementById('t1'),m=document.getElementById('m1');
+ let k='KNO3';
+ const upd=()=>{
+  const T=+t.value,mm=+m.value,s=S(k,T),dis=Math.min(mm,s),exc=Math.max(0,mm-s),w=dis/(100+dis)*100;
+  document.getElementById('t1o').textContent=T+' °C';document.getElementById('m1o').textContent=mm+' g';
+  ch.set({k,others:true,pt:{T,m:mm}});
+  beaker(document.getElementById('bk1'),k,T,dis,exc);
+  const st=document.getElementById('st1');
+  if(mm<s-.5){st.className='status u';st.textContent='Küllastumata lahus'}
+  else{st.className='status s';st.textContent=exc>.5?'Küllastunud lahus + sade':'Küllastunud lahus'}
+  document.getElementById('calc1').innerHTML=`${T} °C juures lahustub 100 g vees <b>${fm(s)} g</b> ${fx(k)}.<br>`+
+   (mm<s-.5?`Lisasime ${mm} g → kõik lahustus. Veel saab lahustada <b>${fm(s-mm)} g</b>.`:exc>.5?`Lisasime ${mm} g → lahustus ainult ${fm(s)} g, põhja jäi <b>${fm(exc)} g</b>.`:'Rohkem ainet enam ei lahustu.')+
+   `<br>Lahuse mass: 100 g + ${fm(dis)} g = <b>${fm(100+dis)} g</b><br>w = ${fm(dis)} g : ${fm(100+dis)} g · 100% = <b>${fm(w)} %</b>`;
+ };
+ const setK=n=>{k=n;const ym=ymaxOf(k);m.max=ym;if(+m.value>ym)m.value=Math.round(ym*.4);upd()};
+ subBtns(document.getElementById('subs1'),k,setK);
+ t.oninput=upd;m.oninput=upd;
+ const svg=document.getElementById('ch1');let drag=false;
+ const pick=e=>{const g=ch.geo();if(!g)return;const r=svg.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  t.value=Math.round(Math.max(0,Math.min(100,(px-g.L)/(g.W-g.L-g.R)*100)));
+  m.value=Math.round(Math.max(0,Math.min(g.ym,(g.H-g.B-py)/(g.H-g.Tp-g.B)*g.ym)));upd()};
+ svg.addEventListener('pointerdown',e=>{drag=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}pick(e)});
+ svg.addEventListener('pointermove',e=>{if(drag)pick(e)});
+ svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);
+ document.getElementById('say1').onclick=()=>say(document.getElementById('st1').textContent+'. '+document.getElementById('calc1').textContent);
+ setK(k);
+}
+
+/* ---- 2. Jahutamine ---- */
+{
+ const ch=makeChart(document.getElementById('ch2')),ta=document.getElementById('ta'),tb=document.getElementById('tb'),steps=document.getElementById('steps2');
+ let k='KNO3',w=100,cur=80,raf=0;
+ document.getElementById('wbtn').innerHTML=[50,100,200].map(v=>`<button data-w="${v}" aria-pressed="${v===100}">${v} g</button>`).join('');
+ document.getElementById('wbtn').onclick=e=>{const b=e.target.closest('button');if(!b)return;w=+b.dataset.w;document.querySelectorAll('#wbtn button').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()};
+ const draw=()=>{
+  const a=+ta.value,b=+tb.value,Sa=S(k,a),Sc=S(k,cur);
+  document.getElementById('tao').textContent=a+' °C';document.getElementById('tbo').textContent=b+' °C';
+  ch.set({k,cool:{a,b,cur}});
+  beaker(document.getElementById('bk2'),k,cur,Sc,Sa-Sc);
+  document.querySelector('#bk2 text').textContent=w+' g vett';
+ };
+ const explain=done=>{
+  const a=+ta.value,b=+tb.value,Sa=S(k,a),Sb=S(k,b),f=w/100,A=Sa*f,Bv=Sb*f,wp=Sb/(100+Sb)*100;
+  const L=[`${a} °C juures lahustub 100 g vees ${fm(Sa)} g → ${w} g vees <b>${fm(A)} g</b>. See on küllastunud lahus.`];
+  if(done){L.push(`${b} °C juures lahustub 100 g vees ${fm(Sb)} g → ${w} g vees <b>${fm(Bv)} g</b>.`,
+   `Kristalle eraldub: ${fm(A)} g − ${fm(Bv)} g = <b>${fm(A-Bv)} g</b>.`,
+   `Alles jääb küllastunud lahus: w = ${fm(Sb)} : ${fm(100+Sb)} · 100% = <b>${fm(wp)} %</b>.`);
+   if(k==='NaCl')L.push('NaCl lahustuvus peaaegu ei sõltu temperatuurist → jahutamisel eraldub väga vähe kristalle.');
+   if(k==='KNO3')L.push('KNO₃ lahustuvus muutub väga palju → jahutamisel tekib palju kristalle.')}
+  else L.push('Vajuta „❄ Jahuta“.');
+  steps.innerHTML=L.map(x=>`<li>${x}</li>`).join('');
+ };
+ const reset=()=>{cancelAnimationFrame(raf);if(+tb.value>=+ta.value)tb.value=+ta.value-10;cur=+ta.value;draw();explain(false);document.getElementById('cool').disabled=false};
+ document.getElementById('cool').onclick=()=>{
+  const a=+ta.value,b=+tb.value,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),dur=RM?0:3500;
+  document.getElementById('cool').disabled=true;
+  const step=now=>{const p=dur?Math.min(1,(now-t0)/dur):1;cur=a+(b-a)*p;draw();if(p<1)raf=requestAnimationFrame(step);else{cur=b;draw();explain(true)}};
+  raf=requestAnimationFrame(step)};
+ document.getElementById('reset2').onclick=reset;
+ ta.oninput=()=>{tb.max=+ta.value-10;reset()};tb.oninput=reset;
+ document.getElementById('say2').onclick=()=>say(steps.textContent);
+ subBtns(document.getElementById('subs2'),k,n=>{k=n;reset()});
+ tb.max=+ta.value-10;reset();
+}
+
+/* ---- 3. Ülesanded ---- */
+{
+ const qz=document.getElementById('quiz');
+ let ch=null,round=[],qi=0,score=0,tries=0;
+ const pickR=a=>a[Math.floor(Math.random()*a.length)];
+ const shuffle=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+ const tab=(k,T)=>SUB[k].d[T/10];
+ const G={
+  A(){const k=pickR(KEYS),T=pickR([10,20,30,40,50,60,70,80,90]),s=tab(k,T),up=Math.random()<.5,m=Math.max(2,Math.round(s*(up?1.25+Math.random()*.4:.45+Math.random()*.3)));
+   return {k,q:`Lisame 100 g vette ${m} g ${fx(k)}. Temperatuur on ${T} °C. Milline lahus tekib?`,
+    o:['Küllastumata lahus','Küllastunud lahus, põhja jääb sade'],a:up?1:0,
+    e:`Graafikult: ${T} °C juures lahustub ${fm(s)} g. `+(up?`${m} g > ${fm(s)} g → lahustub ainult ${fm(s)} g, põhja jääb ${fm(m-s)} g. Lahus on küllastunud.`:`${m} g < ${fm(s)} g → kõik lahustub. Lahus on küllastumata.`)}},
+  B(){const T=pickR([10,20,30,40,50,60,70,80,90]);let ks=shuffle(KEYS).filter((k,i,arr)=>arr.slice(0,i).every(j=>Math.abs(tab(j,T)-tab(k,T))>4)).slice(0,3);const k=ks[0];
+   const o=shuffle(ks.map(j=>tab(j,T)));
+   return {k,q:`Loe graafikult: mitu grammi ${fx(k)} lahustub 100 g vees ${T} °C juures?`,o:o.map(v=>fm(v)+' g'),a:o.indexOf(tab(k,T)),
+    e:`Leia x-teljel ${T} °C, mine üles kuni ${fx(k)} kõverani ja vaata vasakule: ${fm(tab(k,T))} g.`}},
+  C(){const k=pickR(KEYS.filter(x=>x!=='NaCl')),a=pickR([50,60,70,80,90]),b=pickR([0,10,20,30].filter(x=>x<=a-30)),Sa=tab(k,a),Sb=tab(k,b),r=Sa-Sb;
+   const o=shuffle([r,Sa,Sb]);
+   return {k,q:`100 g vees on ${a} °C juures küllastunud ${fx(k)} lahus. Jahutame ${b} °C-ni. Mitu grammi kristalle eraldub?`,o:o.map(v=>fm(v)+' g'),a:o.indexOf(r),
+    e:`${a} °C juures lahustub ${fm(Sa)} g, ${b} °C juures ${fm(Sb)} g. Kristalle eraldub ${fm(Sa)} − ${fm(Sb)} = ${fm(r)} g.`}},
+  D(){const k=pickR(KEYS),T=pickR([10,20,30,40,50,60,70,80,90]),s=tab(k,T),w=s/(100+s)*100,T2=T>=50?T-40:T+40,w2=tab(k,T2)/(100+tab(k,T2))*100,wr=s<100?s:s/(100+s);
+   const vals=[w,wr,w2].map(v=>+v.toFixed(s<100?1:2));const o=shuffle([...new Set(vals)]);
+   return {k,q:`Mitu protsenti ${fx(k)} on küllastunud lahuses ${T} °C juures?`,o:o.map(v=>fm(v,2)+' %'),a:o.indexOf(vals[0]),
+    e:`Graafikult: ${T} °C juures lahustub ${fm(s)} g. Lahuse mass = 100 g + ${fm(s)} g = ${fm(100+s)} g. w = ${fm(s)} : ${fm(100+s)} · 100% = ${fm(w)} %.`}}
+ };
+ const newRound=()=>{round=shuffle(['A','A','A','B','B','B','C','C','D','D']);qi=0;score=0;show()};
+ function show(){
+  tries=0;
+  if(qi>=round.length){qz.innerHTML=`<div class="end"><div class="big">${score} / ${round.length}</div><div class="stars">${'★'.repeat(score)}${'☆'.repeat(round.length-score)}</div><p style="margin:12px auto">${score>=8?'Suurepärane! Sa oskad graafikut lugeda.':score>=5?'Hästi! Veel üks ring ja oled meister.':'Hea algus! Vaata „Kõver“ sakki ja proovi uuesti.'}</p><button class="main" id="re">Mängi uuesti</button></div>`;qz.querySelector('#re').onclick=newRound;return}
+  const Q=G[round[qi]]();
+  qz.innerHTML=`<div class="top"><span>Ülesanne ${qi+1} / ${round.length} &nbsp;<span class="stars">${'★'.repeat(score)}</span></span><button class="say" id="sq">🔊 Loe ette</button></div>
+  <div class="grid2" style="margin-top:10px"><div class="panel" style="background:var(--bg)"><div class="fig"><svg id="chq" role="img" aria-label="Lahustuvuskõver"></svg></div></div>
+  <div><div class="qtext">${Q.q}</div><div class="opts">${Q.o.map((t,i)=>`<button data-i="${i}">${esc(t)}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div></div></div>`;
+  ch=makeChart(qz.querySelector('#chq'));ch.set({k:Q.k});
+  qz.querySelector('#sq').onclick=()=>say(qz.querySelector('.qtext').textContent+' '+qz.querySelector('#fb').textContent);
+  qz.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   tries++;const fb=qz.querySelector('#fb');
+   if(+b.dataset.i===Q.a){if(tries===1)score++;b.classList.add('right');qz.querySelectorAll('.opts button').forEach(x=>x.disabled=x!==b);
+    fb.innerHTML=`<div class="t ok">Õige!</div>${Q.e}<br><button class="main" id="nx" style="margin-top:12px">Edasi →</button>`;
+    const nx=fb.querySelector('#nx');nx.onclick=()=>{qi++;show()};nx.focus()}
+   else{b.classList.add('wrong');b.disabled=true;fb.innerHTML=`<div class="t no">Proovi veel!</div>Vihje: vaata graafikut – leia temperatuur x-teljel ja mine üles kõverani.`}
+  });
+ }
+ newRound();
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Massiprotsent samm-sammult</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: rahulik ja julgustav juhendaja nõrgemale õpilasele – 9. klass, sari „keemia“
+   IDEA: õpiku „Andmed | Lahenduskäik“ vihikuleht, kus iga samm on eraldi kast ja pilt näitab, mis lahuses toimub
+   PICTURE: pudel sildiga + riba „lahus = aine + vesi“, mis täitub arvudega; tiheduse jaoks mõõtesilinder ja valemikolmnurk
+   COLOUR+TYPE: tumesinine #1B2A3A, aine = oranž #D99A1E, vesi = birjuus #0F7480; Nunito
+   LAYOUT: tasemete rida üleval; vasakul pilt ja andmed, paremal sammud; telefonis üksteise all */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F7F6F1,#141d28);--ink:light-dark(#1B2A3A,#e8edf2);--mut:light-dark(#5b6675,#a9b4c0);
+  --teal:light-dark(#0F7480,#5fc0c8);--navy:#1B2A3A;--orange:#D99A1E;--red:light-dark(#C0392B,#e8796c);--blue:light-dark(#2B5FB8,#86a9e6);
+  --pan:light-dark(#E9EEF1,#1c2836);--card:light-dark(#FDFDFB,#22303f);--line:light-dark(#D5DCE2,#33465a);
+  --yel:light-dark(#FBEFD9,#3a3020);--ok:light-dark(#e3f1f2,#173a3f);--bad:light-dark(#f8e3e0,#3e2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:26px max(4vw,calc((100% - 1200px)/2)) 18px}
+.eye{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+header .eye{color:#7FC7D0}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.06;margin:0 0 8px;font-weight:800}
+.sub{color:#C8D1DA;margin:0 0 16px;max-width:760px}
+.levels{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.lv{flex:none;scroll-snap-align:start;background:#22374C;border:2px solid #3A5068;color:#fff;border-radius:12px;padding:8px 12px;min-height:56px;text-align:left;line-height:1.2;width:150px}
+.lv small{display:block;color:#C8D1DA;font-size:12px}
+.lv[aria-pressed=true]{border-color:#7FC7D0;background:#2b4560}
+.lv .st{color:var(--orange);letter-spacing:1px;font-size:13px}
+</style>
+<header>
+  <p class="eye">Keemia · 9. klass · harjutus</p>
+  <h1>Massiprotsent samm-sammult</h1>
+  <p class="sub">Alustame lihtsast: kui palju äädikhapet on 1 kg äädikas? Iga tase lisab ühe uue asja. Arvuta iga samm ise – pilt ja vihjed aitavad.</p>
+  <nav class="levels" id="levels" aria-label="Tasemed"></nav>
+</header>
+
+<style>
+main{max-width:1200px;margin:auto;padding:22px max(4vw,16px) 60px}
+.intro{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:16px;padding:16px 20px;margin-bottom:18px}
+.intro h2{font-size:24px;margin:0 0 4px;font-weight:800}
+.intro p{margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--pan);border-radius:16px;padding:16px}
+.story{font-size:19px;font-weight:700;margin:0 0 12px}
+.pics{display:flex;gap:12px;align-items:flex-end;background:#fff;border-radius:14px;padding:10px;margin-bottom:12px}
+.pics svg{display:block;height:auto}
+.bar{background:#fff;border-radius:14px;padding:8px;margin-bottom:12px}
+.bar svg{display:block;width:100%;height:auto}
+.andmed{display:grid;grid-template-columns:auto 1fr;gap:0;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.andmed h3{grid-column:1/-1;margin:0;padding:8px 12px;font-size:15px;background:var(--navy);color:#fff;letter-spacing:.04em}
+.andmed div{padding:6px 12px;border-bottom:1px solid var(--line)}
+.andmed .k{font-weight:700;color:var(--mut)}
+.andmed .q{color:var(--orange);font-weight:800}
+.andmed .got{color:var(--teal);font-weight:800}
+</style>
+<main>
+  <div class="intro" id="intro"></div>
+  <div class="grid">
+    <div class="panel">
+      <p class="story" id="story"></p>
+      <div class="pics" id="pics"></div>
+      <div class="bar"><svg id="bar" viewBox="0 0 640 170" role="img" aria-label="Lahus koosneb ainest ja veest"></svg></div>
+      <div class="andmed" id="andmed"></div>
+    </div>
+
+<style>
+.steps{display:grid;gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;border-left:6px solid var(--line)}
+.step.now{border-left-color:var(--orange)}
+.step.done{border-left-color:var(--teal)}
+.step.lock{opacity:.45}
+.step h3{margin:0 0 6px;font-size:19px;display:flex;gap:10px;align-items:center}
+.n{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.step.done .n{background:var(--teal)}
+.why{color:var(--mut);margin:0 0 10px}
+.prop{display:grid;grid-template-columns:auto auto auto auto;gap:6px 14px;align-items:center;justify-content:start;background:var(--pan);border-radius:12px;padding:12px 16px;margin:0 0 10px;font-size:19px;font-weight:700}
+.prop .lab{font-size:15px;color:var(--mut);font-weight:700}
+.prop .x{color:var(--orange)}
+.mul{background:#dbe6f8;color:#1f4f9e;border-radius:8px;padding:0 8px}
+.div{background:#fbe5c0;color:#7a5208;border-radius:8px;padding:0 8px}
+:root[data-theme=dark] .mul{background:#1f3558;color:#cfdcf5}:root[data-theme=dark] .div{background:#4a3a18;color:#f8e3b8}
+.calc{font-size:20px;font-weight:700;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.calc input{width:130px;font-size:20px;font-weight:700;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:48px}
+.calc input.right{border-color:var(--teal);background:var(--ok)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;min-height:46px;font-weight:800}
+.btn.alt{background:var(--pan);color:var(--ink)}
+.btn.ghost{background:none;color:var(--mut);text-decoration:underline;padding:10px 6px}
+.msg{margin-top:10px;border-radius:10px;padding:10px 14px}
+.msg:empty{display:none}
+.msg.ok{background:var(--ok);border-left:5px solid var(--teal)}
+.msg.bad{background:var(--bad);border-left:5px solid var(--red)}
+.msg.tip{background:var(--yel);border-left:5px solid var(--orange)}
+.tri{float:right;margin:0 0 6px 10px}
+.answer{background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px}
+.answer .eye{color:#7FC7D0}
+.answer p{margin:0 0 12px;font-size:19px;font-weight:700}
+.answer .btn{background:#fff;color:#1B2A3A}
+.answer .btn.alt{background:#22374C;color:#fff}
+</style>
+    <div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+
+<style>
+.memo{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.memo h2{font-size:20px;margin:0 0 10px}
+.memo .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.memo .box{background:var(--pan);border-radius:12px;padding:12px 14px}
+.memo .box b{display:block;margin-bottom:4px}
+</style>
+  <section class="memo">
+    <p class="eye">Meelespea</p>
+    <h2>Kolm asja, mida on vaja teada</h2>
+    <div class="cols">
+      <div class="box"><b>Lahus = aine + vesi</b>m(lahus) = m(lahusti) + m(lahustunud aine)</div>
+      <div class="box"><b>Vastavus (ristkorrutis)</b>m(lahus) – 100%<br>m(aine) – p<br>Korruta risti olevad arvud, jaga kolmandaga.</div>
+      <div class="box"><b>Tihedus</b>m = ρ · V &nbsp;·&nbsp; V = m : ρ<br>Vee tihedus on 1 g/cm³, seega 1 g vett = 1 cm³.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+// ---------- abifunktsioonid ----------
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const r1=v=>Math.round(v*10)/10;
+const f=v=>String(r1(v)).replace('.',',');           // 1 komakoht, eesti koma
+const f2=v=>String(Math.round(v*100)/100).replace('.',',');
+const num=s=>{const m=String(s).replace(/\s/g,'').match(/-?\d+(?:[.,]\d+)?/);return m?Number(m[0].replace(',','.')):null};
+const close=(v,a)=>Math.abs(v-a)<=Math.max(0.051,Math.abs(a)*0.006);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- ained ----------
+const PROD={
+  aadikas:{n:'äädikas',a:'äädikhapet',el:'äädikhappest',c:'#efe3b8',lab:'#7a5208'},
+  sool:{n:'soolalahus',a:'soola',el:'soolast',c:'#cfe7f2',lab:'#2B5FB8'},
+  suhkur:{n:'suhkrulahus',a:'suhkrut',el:'suhkrust',c:'#f6dfb6',lab:'#a36412'},
+  sooda:{n:'soodalahus',a:'soodat',el:'soodast',c:'#e6eef0',lab:'#0F7480'}};
+
+// ---------- tasemed: igaüks loob uue ülesande ----------
+// sammu tüübid: conv (kg→g), prop (vastavus), sum, diff, dens (m=ρV), vol (V=m:ρ)
+const LEVELS=[
+ {name:'1 kg äädikat',short:'kg → g, leia aine',
+  intro:'Lahuse massiprotsent näitab, mitu grammi ainet on 100 grammis lahuses. 30%-line äädikas = igas 100 g äädikas on 30 g äädikhapet.',
+  make(){const kg=pick([1,1,2,0.5]),p=30,L=kg*1000;return task('aadikas',`Pudelis on ${f(kg)} kg ${p}%-list äädikat. Mitu grammi äädikhapet selles on?`,
+    {lahus:L,p},['aine'],[conv(kg,L),prop('aine',{lahus:L,p})],`${f(kg)} kg ${p}%-lises äädikas on ${f(L*p/100)} g äädikhapet (ja ${f(L-L*p/100)} g vett).`,{kg})}},
+ {name:'Muuda massi',short:'sama %, teine mass',
+  intro:'Protsent jääb samaks, aga lahust on rohkem või vähem. Mida rohkem lahust, seda rohkem ainet – arvutus on sama.',
+  make(){const p=30,L=pick([200,250,400,500,600,750,800]);return task('aadikas',`Kausis on ${L} g ${p}%-list äädikat. Mitu grammi äädikhapet selles on?`,
+    {lahus:L,p},['aine'],[prop('aine',{lahus:L,p})],`${L} g ${p}%-lises äädikas on ${f(L*p/100)} g äädikhapet.`)}},
+ {name:'Muuda protsenti',short:'teine %',
+  intro:'Nüüd muutub ka protsent. Lauaäädikas on 9% või 6%, soolalahus 10%… Valem jääb samaks: m(aine) = m(lahus) · p : 100%.',
+  make(){const k=pick(['aadikas','aadikas','sool','suhkur']),p=k==='aadikas'?pick([9,6]):pick([5,10,15,20,25]),L=pick([200,300,400,500,800]);
+    return task(k,`Mitu grammi ${PROD[k].a} on ${L} g ${p}%-lises lahuses (${PROD[k].n})?`,{lahus:L,p},['aine'],[prop('aine',{lahus:L,p})],`${L} g ${p}%-lises lahuses on ${f(L*p/100)} g ${PROD[k].a}.`)}},
+ {name:'Leia protsent',short:'p = ?',
+  intro:'Nüüd on teada aine mass ja lahuse mass – leiame protsendi. Vastavus on sama, ainult „?“ on teises kohas.',
+  make(){const k=pick(['sool','suhkur','sooda']),L=pick([200,250,400,500]),p=pick([2,4,5,8,10,20]),a=L*p/100;
+    return task(k,`${L} g lahuses on ${f(a)} g ${PROD[k].a}. Kui suur on lahuse massiprotsent?`,{lahus:L,aine:a},['p'],[prop('p',{lahus:L,aine:a})],`Lahuse massiprotsent on ${f(p)}%.`)}},
+ {name:'Leia lahuse mass',short:'m(lahus) = ?',
+  intro:'Teame, kui palju ainet on ja mitu protsenti lahus peab olema. Kui palju lahust saab? Jälle sama vastavus.',
+  make(){const k=pick(['sool','suhkur','sooda']),p=pick([4,5,8,10,20,25]),a=pick([10,12,20,24,30,40,50]);const L=a*100/p;
+    return task(k,`Kui palju ${p}%-list lahust saab ${a} g ${PROD[k].el}?`,{aine:a,p},['lahus'],[prop('lahus',{aine:a,p})],`${a} g ${PROD[k].el} saab ${f(L)} g ${p}%-list lahust.`)}},
+ {name:'Leia vesi',short:'aine → vesi',
+  intro:'Lahus = aine + vesi. Kui teame lahust ja ainet, leiame vee lahutamisega: m(vesi) = m(lahus) − m(aine).',
+  make(){const k=pick(['sool','suhkur','aadikas']),L=pick([200,250,400,500]),p=k==='aadikas'?9:pick([5,10,15,20]),a=L*p/100;
+    return task(k,`Tuleb valmistada ${L} g ${p}%-list lahust (${PROD[k].n}). Mitu grammi ${PROD[k].a} ja mitu grammi vett on vaja?`,{lahus:L,p},['aine','vesi'],[prop('aine',{lahus:L,p}),diff({lahus:L,aine:a})],`Vaja on ${f(a)} g ${PROD[k].a} ja ${f(L-a)} g vett.`)}},
+ {name:'Vesi + aine → %',short:'kõigepealt lahus',
+  intro:'Nüüd on antud vee mass, mitte lahuse mass. Lõks: protsent arvutatakse lahuse massist! Seega liida enne vesi ja aine kokku.',
+  make(){const k=pick(['sool','suhkur']),a=pick([10,20,25,40,50]),p=pick([5,10,20,25]);const L=a*100/p,w=L-a;
+    return task(k,`${f(w)} g vees lahustati ${a} g ${PROD[k].a}. Kui suur on lahuse massiprotsent?`,{vesi:w,aine:a},['lahus','p'],[sum({vesi:w,aine:a}),prop('p',{lahus:L,aine:a})],`Lahuse mass on ${f(L)} g ja massiprotsent ${f(p)}%.`)}},
+ {name:'Ruumala → aine',short:'V, ρ → m → aine',
+  intro:'Vedelikku mõõdetakse tihti mõõtesilindriga (cm³), mitte kaaludes. Ruumala muudame massiks tiheduse abil: m = ρ · V.',
+  make(){const k=pick(['sool','suhkur']),V=pick([100,200,250,500]),rho=pick([1.05,1.1,1.12,1.2]),p=k==='aadikas'?9:pick([5,10,15,20]);const L=rho*V;
+    return task(k,`Mõõtesilindris on ${V} cm³ ${p}%-list lahust (${PROD[k].n}), tihedus ${f2(rho)} g/cm³. Mitu grammi ${PROD[k].a} selles on?`,{V,rho,p},['lahus','aine'],[dens({V,rho}),prop('aine',{lahus:L,p})],`Lahuse mass on ${f(L)} g, selles on ${f(L*p/100)} g ${PROD[k].a}.`)}},
+ {name:'Aine → ruumala',short:'aine → m → V',
+  intro:'Viimane tase: teame ainet ja protsenti, leiame lahuse massi ja siis ruumala: V = m : ρ.',
+  make(){const k=pick(['sool','suhkur','sooda']),a=pick([20,24,30,40,50]),p=pick([4,5,10,20,25]),rho=pick([1.05,1.1,1.25]);const L=a*100/p;
+    return task(k,`Kui suur on ${p}%-lise lahuse ruumala, kui selles on ${a} g ${PROD[k].a}? Lahuse tihedus on ${f2(rho)} g/cm³.`,{aine:a,p,rho},['lahus','V'],[prop('lahus',{aine:a,p}),vol({m:L,rho})],`Lahuse mass on ${f(L)} g ja ruumala ${f(L/rho)} cm³.`)}}];
+
+// ---------- sammude ehitajad ----------
+function task(k,story,given,asked,steps,final,extra={}){return {k,story,given,asked,steps,final,extra}}
+function conv(kg,g){return {type:'conv',t:'Teisenda kilogrammid grammideks',why:'Keemiaülesannetes arvutame grammides. 1 kg = 1000 g.',
+  calc:`${f(kg)} kg = ${f(kg)} · 1000 g =`,ans:g,unit:'g',key:'lahus',hint:`Korruta ${f(kg)} tuhandega: ${f(kg)} · 1000 = ?`}}
+function prop(find,v){
+  // vastavus: m(lahus) – 100%, m(aine) – p
+  const L=v.lahus,a=v.aine,p=v.p;
+  if(find==='aine')return {type:'prop',t:'Arvutame lahustunud aine massi',why:'Kirjutame vastavuse: kogu lahus on 100%, aine on p%.',
+    rows:[['m(lahus)',`<span class="mul">${f(L)} g</span>`,`<span class="div">100%</span>`],['m(aine)','<span class="x">x g</span>',`<span class="mul">${f(p)}%</span>`]],
+    calc:`m(aine) = <span class="mul">${f(L)}</span> · <span class="mul">${f(p)}</span> : <span class="div">100</span> =`,ans:L*p/100,unit:'g',key:'aine',
+    hint:`Korruta sinised arvud: ${f(L)} · ${f(p)} = ${f(L*p)}. Jaga oranžiga: ${f(L*p)} : 100 = ?`};
+  if(find==='p')return {type:'prop',t:'Arvutame lahuse massiprotsendi',why:'Kogu lahus on 100%. Mitu protsenti on aine?',
+    rows:[['m(lahus)',`<span class="div">${f(L)} g</span>`,`<span class="mul">100%</span>`],['m(aine)',`<span class="mul">${f(a)} g</span>`,'<span class="x">p</span>']],
+    calc:`p = <span class="mul">${f(a)}</span> · <span class="mul">100</span> : <span class="div">${f(L)}</span> =`,ans:a*100/L,unit:'%',key:'p',
+    hint:`Korruta sinised arvud: ${f(a)} · 100 = ${f(a*100)}. Jaga oranžiga: ${f(a*100)} : ${f(L)} = ?`};
+  return {type:'prop',t:'Arvutame lahuse massi',why:'Aine moodustab p% lahusest. Kogu lahus on 100% – kui palju see on?',
+    rows:[['m(lahus)','<span class="x">x g</span>',`<span class="mul">100%</span>`],['m(aine)',`<span class="mul">${f(a)} g</span>`,`<span class="div">${f(p)}%</span>`]],
+    calc:`m(lahus) = <span class="mul">${f(a)}</span> · <span class="mul">100</span> : <span class="div">${f(p)}</span> =`,ans:a*100/p,unit:'g',key:'lahus',
+    hint:`Korruta sinised arvud: ${f(a)} · 100 = ${f(a*100)}. Jaga oranžiga: ${f(a*100)} : ${f(p)} = ?`};
+}
+function diff(v){return {type:'diff',t:'Arvutame vee massi',why:'Lahus = aine + vesi. Seega vesi = lahus − aine.',
+  calc:`m(vesi) = ${f(v.lahus)} g − ${f(v.aine)} g =`,ans:v.lahus-v.aine,unit:'g',key:'vesi',hint:`Lahuta: ${f(v.lahus)} − ${f(v.aine)} = ?`}}
+function sum(v){return {type:'sum',t:'Arvutame kõigepealt lahuse massi',why:'Protsent arvutatakse alati LAHUSE massist, mitte vee massist. Lahus = vesi + aine.',
+  calc:`m(lahus) = ${f(v.vesi)} g + ${f(v.aine)} g =`,ans:v.vesi+v.aine,unit:'g',key:'lahus',hint:`Liida: ${f(v.vesi)} + ${f(v.aine)} = ?`}}
+function dens(v){return {type:'dens',find:'m',t:'Arvutame lahuse massi ruumalast',why:'Valemikolmnurgas kata m kinni – jääb ρ · V. Seega m = ρ · V.',
+  calc:`m(lahus) = ${f2(v.rho)} g/cm³ · ${f(v.V)} cm³ =`,ans:v.rho*v.V,unit:'g',key:'lahus',hint:`Korruta: ${f2(v.rho)} · ${f(v.V)} = ? (cm³ taandub, jääb g)`}}
+function vol(v){return {type:'dens',find:'V',t:'Arvutame lahuse ruumala',why:'Valemikolmnurgas kata V kinni – jääb m : ρ. Seega V = m : ρ.',
+  calc:`V(lahus) = ${f(v.m)} g : ${f2(v.rho)} g/cm³ =`,ans:v.m/v.rho,unit:'cm³',key:'V',hint:`Jaga: ${f(v.m)} : ${f2(v.rho)} = ? Ümarda täisarvuni või ühe komakohani.`}}
+
+// ---------- olek ----------
+const SK='mp-samm-v1';
+let prog=(()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return {}}})();
+const saveProg=()=>{try{localStorage.setItem(SK,JSON.stringify(prog))}catch(e){}};
+let L=0,T=null,cur=0,known={},helped=false;
+
+function stars(i){const n=Math.min(3,(prog[i]||0));return '★'.repeat(n)+'☆'.repeat(3-n)}
+function drawLevels(){
+  const nav=$('#levels');nav.replaceChildren();
+  LEVELS.forEach((lv,i)=>{const b=document.createElement('button');b.className='lv';b.setAttribute('aria-pressed',String(i===L));
+    b.innerHTML=`${i+1}. ${esc(lv.name)}<small>${esc(lv.short)} <span class="st">${stars(i)}</span></small>`;
+    b.addEventListener('click',()=>{L=i;newTask();b.scrollIntoView({inline:'nearest',block:'nearest'})});nav.append(b)});
+}
+function newTask(){
+  T=LEVELS[L].make();cur=0;helped=false;
+  known={...T.given};if(T.extra.kg)delete known.lahus;
+  drawLevels();
+  $('#intro').innerHTML=`<p class="eye">Tase ${L+1} / ${LEVELS.length}</p><h2>${esc(LEVELS[L].name)}</h2><p>${esc(LEVELS[L].intro)}</p>`;
+  $('#story').textContent=T.story;
+  drawPics();drawBar();drawData();drawSteps();
+}
+
+// ---------- pildid ----------
+function bottle(){
+  const P=PROD[T.k],p=T.given.p,top=T.extra.kg?f(T.extra.kg)+' kg':(T.given.lahus?f(T.given.lahus)+' g':(T.given.V?f(T.given.V)+' cm³':'? g'));
+  return `<svg width="150" viewBox="0 0 152 230" aria-hidden="true">
+   <rect x="60" y="8" width="30" height="18" rx="3" fill="#1B2A3A"/><path d="M58 26h34v22c0 8 34 14 34 40v122c0 8-6 12-12 12H36c-6 0-12-4-12-12V88c0-26 34-32 34-40z" fill="#eef7fb" stroke="#6a8e9c" stroke-width="3"/>
+   <path d="M27 110h96v100c0 6-4 9-9 9H36c-5 0-9-3-9-9z" fill="${P.c}"/>
+   <rect x="34" y="118" width="82" height="66" rx="6" fill="#fff" stroke="#D5DCE2"/>
+   <text x="75" y="140" text-anchor="middle" font-size="14" font-weight="800" font-family="Nunito,sans-serif" fill="${P.lab}">${esc(P.n)}</text>
+   <text x="75" y="168" text-anchor="middle" font-size="24" font-weight="800" font-family="Nunito,sans-serif" fill="#1B2A3A">${p!==undefined?f(p)+'%':'? %'}</text>
+   <rect x="${top.length>5?84:96}" y="56" width="${top.length>5?66:52}" height="24" rx="12" fill="#1B2A3A"/><text x="${top.length>5?117:122}" y="73" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="#fff">${esc(top)}</text></svg>`;
+}
+function cylinder(){
+  const V=T.given.V;
+  return `<svg width="120" viewBox="0 0 120 230" aria-hidden="true">
+   <rect x="34" y="14" width="52" height="196" rx="6" fill="#eef7fb" stroke="#6a8e9c" stroke-width="3"/>
+   <path d="M37 70 Q60 80 83 70 V205 H37Z" fill="${PROD[T.k].c}"/>
+   ${Array.from({length:9},(_,i)=>`<line x1="${i%2?74:68}" x2="82" y1="${40+i*20}" y2="${40+i*20}" stroke="#1B2A3A" stroke-width="1.5"/>`).join('')}
+   <rect x="20" y="210" width="80" height="10" rx="3" fill="#1B2A3A"/>
+   <text x="54" y="140" text-anchor="middle" font-size="15" font-weight="800" font-family="Nunito,sans-serif" fill="#1B2A3A">${V?f(V):'?'}</text><text x="54" y="158" text-anchor="middle" font-size="12" font-family="Nunito,sans-serif" fill="#1B2A3A">cm³</text></svg>`;
+}
+function triangle(hl){
+  // valemikolmnurk m / ρ · V – kinnikaetud täht on oranž
+  const c=k=>hl===k?'#D99A1E':'#1B2A3A';
+  return `<svg width="150" viewBox="0 0 150 130" aria-hidden="true"><path d="M75 6 L144 124 H6 Z" fill="#fff" stroke="#1B2A3A" stroke-width="3"/>
+   <line x1="40" x2="110" y1="70" y2="70" stroke="#1B2A3A" stroke-width="3"/><line x1="75" x2="75" y1="70" y2="124" stroke="#1B2A3A" stroke-width="3"/>
+   <text x="75" y="58" text-anchor="middle" font-size="26" font-weight="800" font-family="Nunito,sans-serif" fill="${c('m')}">m</text>
+   <text x="52" y="108" text-anchor="middle" font-size="24" font-weight="800" font-family="Nunito,sans-serif" fill="${c('rho')}">ρ</text>
+   <text x="98" y="108" text-anchor="middle" font-size="24" font-weight="800" font-family="Nunito,sans-serif" fill="${c('V')}">V</text></svg>`;
+}
+function drawPics(){
+  let h=bottle();
+  if(T.given.V!==undefined||T.asked.includes('V'))h+=cylinder()+`<div style="align-self:center">${triangle(T.asked.includes('V')?'V':'m')}</div>`;
+  $('#pics').innerHTML=h;
+}
+function drawBar(){
+  // lahus 100% = aine p% + vesi (100−p)%
+  const p=known.p!==undefined?known.p:(T.given.p!==undefined?T.given.p:null);
+  const share=p===null?25:Math.max(9,Math.min(80,p));
+  const X=20,W=600,aw=W*share/100;
+  const val=(k,unit)=>known[k]!==undefined?`${f(known[k])} ${unit}`:'?';
+  const col=k=>known[k]!==undefined?(T.given[k]!==undefined?'#1B2A3A':'#0F7480'):'#D99A1E';
+  $('#bar').innerHTML=`
+   <text x="${X}" y="22" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#a36412">aine ${p===null?'?':f(p)}% = <tspan fill="${col('aine')}">${val('aine','g')}</tspan></text>
+   <text x="${X+W}" y="22" text-anchor="end" font-size="16" font-weight="800" font-family="Nunito,sans-serif" fill="#0F7480">vesi ${p===null?'?':f(100-p)}% = <tspan fill="${col('vesi')}">${val('vesi','g')}</tspan></text>
+   <rect x="${X}" y="32" width="${aw}" height="54" rx="8" fill="#F5D9A3" stroke="#D99A1E" stroke-width="2"/>
+   <rect x="${X+aw}" y="32" width="${W-aw}" height="54" rx="8" fill="#CFE7EA" stroke="#0F7480" stroke-width="2"/>
+   ${Array.from({length:Math.max(1,Math.floor((aw-10)/20))},(_,i)=>`<circle cx="${X+14+i*20}" cy="${50+(i%2)*18}" r="5" fill="#D99A1E"/>`).join('')}
+   ${Array.from({length:Math.floor((W-aw-10)/26)},(_,i)=>`<circle cx="${X+aw+16+i*26}" cy="${48+(i%3)*11}" r="3" fill="#7fb9c0"/>`).join('')}
+   <path d="M${X} 100 v10 h${W} v-10" fill="none" stroke="#1B2A3A" stroke-width="2"/>
+   <text x="${X+W/2}" y="136" text-anchor="middle" font-size="18" font-weight="800" font-family="Nunito,sans-serif" fill="#1B2A3A">lahus 100% = <tspan fill="${col('lahus')}">${val('lahus','g')}</tspan></text>
+   <text x="${X+W/2}" y="160" text-anchor="middle" font-size="13" font-family="Nunito,sans-serif" fill="#5b6675">tumesinine – antud · birjuus – sina arvutasid · oranž „?“ – veel leida</text>`;
+}
+function drawData(){
+  const names={lahus:'m(lahus)',aine:'m(aine)',vesi:'m(vesi)',p:'p',V:'V(lahus)',rho:'ρ(lahus)'};
+  const units={lahus:'g',aine:'g',vesi:'g',p:'%',V:'cm³',rho:'g/cm³'};
+  const rows=[];
+  if(T.extra.kg)rows.push(['m(lahus)',f(T.extra.kg)+' kg','']);
+  for(const k in T.given)if(!(T.extra.kg&&k==='lahus'))rows.push([names[k],(k==='rho'?f2(T.given[k]):f(T.given[k]))+' '+units[k],'']);
+  T.asked.forEach(k=>rows.push([names[k],known[k]!==undefined&&T.given[k]===undefined?f(known[k])+' '+units[k]:'?',known[k]!==undefined?'got':'q']));
+  $('#andmed').innerHTML='<h3>Andmed</h3>'+rows.map(r=>`<div class="k">${r[0]}</div><div class="${r[2]}">${esc(r[1])}</div>`).join('');
+}
+
+// ---------- sammud ----------
+function drawSteps(){
+  const box=$('#steps');box.replaceChildren();
+  T.steps.forEach((s,i)=>{
+    const d=document.createElement('section');d.className='step '+(i<cur?'done':i===cur?'now':'lock');
+    let h=`<h3><span class="n">${i+1}</span>${esc(s.t)}</h3>`;
+    if(s.type==='dens')h+=`<div class="tri">${triangle(s.find)}</div>`;
+    h+=`<p class="why">${esc(s.why)}</p>`;
+    if(s.rows)h+=`<div class="prop">${s.rows.map(r=>`<span class="lab">${r[0]}</span><span>${r[1]}</span><span>–</span><span>${r[2]}</span>`).join('')}</div><p class="why" style="margin-top:-4px">Korruta <span class="mul">sinised</span> arvud ja jaga <span class="div">oranžiga</span>.</p>`;
+    if(i<=cur){
+      h+=`<div class="calc"><span>${s.calc}</span><input id="in${i}" inputmode="decimal" autocomplete="off" aria-label="Vastus" ${i<cur?'disabled class="right" value="'+f(s.ans)+'"':''}><span>${esc(s.unit)}</span></div>`;
+      if(i===cur)h+=`<div class="btns"><button class="btn" data-a="check">Kontrolli</button><button class="btn alt" data-a="hint">Vihje</button><button class="btn ghost" data-a="show">Näita lahendust</button></div><div class="msg" id="m${i}"></div>`;
+    }
+    d.innerHTML=h;box.append(d);
+  });
+  if(cur>=T.steps.length){
+    const a=document.createElement('section');a.className='answer';
+    a.innerHTML=`<p class="eye">Vastus</p><p>${esc(T.final)}</p><div class="btns"><button class="btn" data-a="again">Uus samasugune ülesanne</button>${L<LEVELS.length-1?'<button class="btn alt" data-a="next">Järgmine tase →</button>':''}</div>`;
+    box.append(a);
+  }
+  const inp=$('#in'+cur);if(inp&&!inp.disabled){inp.addEventListener('keydown',e=>{if(e.key==='Enter')act('check')});}
+  box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.a)));
+}
+function act(a){
+  if(a==='again')return newTask();
+  if(a==='next'){L++;return newTask()}
+  const s=T.steps[cur],m=$('#m'+cur),inp=$('#in'+cur);
+  if(a==='hint'){m.className='msg tip';m.textContent=s.hint;helped=true;return}
+  if(a==='show'){helped=true;inp.value=f(s.ans);m.className='msg tip';m.textContent=`Lahendus: ${f(s.ans)} ${s.unit}. Vaata, kuidas see tuli, ja kirjuta vihikusse.`;setTimeout(()=>advance(s),1400);return}
+  const v=num(inp.value);
+  if(v===null){m.className='msg bad';m.textContent='Kirjuta arv, näiteks 12,5.';return}
+  if(close(v,s.ans)){advance(s)}
+  else{m.className='msg bad';m.textContent=wrongTip(s,v)}
+}
+function wrongTip(s,v){
+  if(s.type==='prop'&&close(v,s.ans*100))return 'Peaaegu! Unustasid jagada – jaga veel oranži arvuga.';
+  if(s.type==='prop'&&s.unit==='g'&&close(v,s.ans/100))return 'Liiga väike – jagasid kaks korda. Korruta sinised arvud, jaga ainult üks kord.';
+  if(s.type==='conv')return '1 kg = 1000 g. Korruta tuhandega.';
+  return 'Ei ole veel õige. Vaata vihjet või kontrolli arvutust kalkulaatoriga.';
+}
+function advance(s){
+  known[s.key]=s.ans;
+  if(s.key==='aine'&&known.lahus!==undefined&&known.vesi===undefined)known.vesi=known.lahus-known.aine;
+  if(s.key==='lahus'&&known.aine!==undefined&&known.vesi===undefined)known.vesi=known.lahus-known.aine;
+  if(s.key==='p'&&known.lahus!==undefined&&known.aine!==undefined)known.vesi=known.lahus-known.aine;
+  cur++;
+  if(cur>=T.steps.length){fillAll();if(!helped){prog[L]=(prog[L]||0)+1;saveProg()}}
+  drawBar();drawData();drawSteps();drawLevels();
+  const n=$('#in'+cur)||$('.answer');if(n){n.focus&&n.focus({preventScroll:true});n.scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
+function fillAll(){
+  if(known.lahus!==undefined&&known.p!==undefined&&known.aine===undefined)known.aine=known.lahus*known.p/100;
+  if(known.lahus!==undefined&&known.aine!==undefined){known.vesi=known.lahus-known.aine;if(known.p===undefined)known.p=known.aine*100/known.lahus}
+}
+newTask();
+}
+</script>
+</body>
+</html>

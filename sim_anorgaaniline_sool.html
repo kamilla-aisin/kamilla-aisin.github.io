@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anorgaaniliste ainete põhiklassid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF1F4; --surface:#FCFDFE; --ink:#1C2836; --muted:#4F5C6C; --line:#C7D2DD; --soft:#DFE6ED;
+  --m:#2860C4; --m-soft:#DCE7FA;          /* metall */
+  --nm:#4A5568; --nm-soft:#E2E6EC;        /* mittemetall */
+  --o:#0E7C86; --o-soft:#D5F0F2;          /* hapnik / oksiidid */
+  --h:#C2332A; --h-soft:#FBE2DF;          /* vesinik / happed */
+  --oh:#6A3FC2; --oh-soft:#ECE4FA;        /* OH / alused */
+  --an:#9A6200; --an-fill:#E5A21A; --an-soft:#FDF0D3; /* happeanioon / soolad */
+  --ok:#1B7F53; --ok-soft:#DCF2E6; --bad:#C2332A;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  font-size:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A23; --surface:#1A2531; --ink:#E8EEF4; --muted:#A9B6C4; --line:#33414F; --soft:#24313E;
+    --m:#7EA6F2; --m-soft:#1D2B45; --nm:#B4BECB; --nm-soft:#2A3440; --o:#4CC3CC; --o-soft:#133236;
+    --h:#F0756A; --h-soft:#3A1F1E; --oh:#B096F2; --oh-soft:#2A2244; --an:#F2BE55; --an-fill:#E5A21A; --an-soft:#3A2E14;
+    --ok:#4CC28A; --ok-soft:#173326; --bad:#F0756A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121A23; --surface:#1A2531; --ink:#E8EEF4; --muted:#A9B6C4; --line:#33414F; --soft:#24313E;
+  --m:#7EA6F2; --m-soft:#1D2B45; --nm:#B4BECB; --nm-soft:#2A3440; --o:#4CC3CC; --o-soft:#133236;
+  --h:#F0756A; --h-soft:#3A1F1E; --oh:#B096F2; --oh-soft:#2A2244; --an:#F2BE55; --an-fill:#E5A21A; --an-soft:#3A2E14;
+  --ok:#4CC28A; --ok-soft:#173326; --bad:#F0756A; color-scheme:dark;
+}
+:root.big{font-size:22px}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,Tahoma,sans-serif;line-height:1.5;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px;border-radius:6px}
+.ru{display:none;color:var(--muted);font-style:italic;font-size:.88em;font-family:Verdana,Tahoma,sans-serif}
+:root.lang-ru .ru{display:block}
+sub{font-size:.68em;line-height:0}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:2px solid var(--line)}
+.topbar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1rem}
+.brand{font-weight:800;white-space:nowrap}
+.steps{display:flex;gap:.35rem;overflow-x:auto;flex:1;padding:.2rem;scrollbar-width:thin}
+.steps button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:.3rem .8rem;font-size:.85rem;white-space:nowrap;display:flex;gap:.4rem;align-items:center}
+.steps button b{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--soft);font-size:.8rem}
+.steps button[aria-current="step"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.steps button[aria-current="step"] b{background:var(--surface);color:var(--ink)}
+.tools{display:flex;gap:.4rem}
+.tools button{border:2px solid var(--line);background:transparent;border-radius:10px;padding:.3rem .6rem;font-weight:800;min-width:2.6rem}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+main{max-width:1240px;margin:0 auto;padding:1.5rem 1rem 7rem}
+h1{font-size:2.4rem;line-height:1.15;margin:.2rem 0 .6rem;font-weight:800}
+h2{font-size:1.75rem;line-height:1.2;margin:0 0 .4rem;font-weight:800}
+h3{font-size:1.25rem;margin:.2rem 0 .5rem;font-weight:800}
+.lead{font-size:1.15rem;max-width:44rem;margin:0 0 1rem}
+.instr{display:inline-block;background:var(--soft);border-radius:10px;padding:.45rem .9rem;margin:.2rem 0 1.2rem;font-weight:700}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+@media (max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+@media (max-width:520px){.grid4{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:1.2rem}
+.say{font-size:1.2rem;line-height:1.45;margin:.2rem 0 .6rem}
+.note{border-left:6px solid var(--an-fill);background:var(--an-soft);padding:.7rem 1rem;border-radius:0 12px 12px 0;margin:.8rem 0}
+.good{border-left:6px solid var(--ok);background:var(--ok-soft);padding:.7rem 1rem;border-radius:0 12px 12px 0;margin:.8rem 0;font-weight:700}
+.warn{border-left:6px solid var(--bad);background:var(--h-soft);padding:.7rem 1rem;border-radius:0 12px 12px 0;margin:.8rem 0}
+
+/* formula colouring */
+.f{font-weight:800;white-space:nowrap}
+.k-m{color:var(--m)} .k-nm{color:var(--nm)} .k-o{color:var(--o)} .k-h{color:var(--h)} .k-oh{color:var(--oh)} .k-an{color:var(--an)} .k-x{color:var(--ink)}
+.big-f{font-size:2.6rem}
+.blk{display:inline-flex;flex-direction:column;align-items:center;border-radius:12px;padding:.35rem .7rem;margin:.15rem;min-width:3.2rem}
+.blk .f{font-size:1.6rem}
+.blk small{font-size:.75rem;font-weight:700}
+.b-m{background:var(--m-soft)} .b-nm{background:var(--nm-soft)} .b-o{background:var(--o-soft)} .b-h{background:var(--h-soft)} .b-oh{background:var(--oh-soft)} .b-an{background:var(--an-soft)} .b-x{background:var(--soft)}
+
+/* class cards */
+.ccard{background:var(--surface);border:2px solid var(--line);border-top:10px solid var(--c);border-radius:18px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.4rem}
+.ccard h3{color:var(--c)}
+.ccard .pat{font-size:1.15rem;font-weight:800}
+.badge{display:inline-block;border-radius:999px;padding:.1rem .6rem;font-size:.8rem;font-weight:800;color:var(--surface);background:var(--c)}
+.c-ox{--c:var(--o)} .c-ac{--c:var(--h)} .c-ba{--c:var(--oh)} .c-sa{--c:var(--an)}
+
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.chip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:.35rem .9rem;font-weight:800}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chip[aria-pressed="true"] .f,.chip[aria-pressed="true"] [class^="k-"]{color:var(--surface)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.tab{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:.5rem 1rem;font-weight:800}
+.tab[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:var(--surface)}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.btn{border:none;border-radius:14px;padding:.75rem 1.3rem;font-weight:800;font-size:1.05rem;background:var(--ink);color:var(--surface);min-height:48px}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.stepper{list-style:none;padding:0;margin:0 0 .8rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.stepper li{border:2px solid var(--line);border-radius:10px;padding:.25rem .7rem;font-weight:700;font-size:.9rem;color:var(--muted)}
+.stepper li.now{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+.stepper li.ok{border-color:var(--ok);color:var(--ok)}
+.eqn{font-size:1.7rem;font-weight:800;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin:.6rem 0;overflow-x:auto;white-space:nowrap}
+.eqn .co{color:var(--ink)} .eqn .ar{color:var(--muted);margin:0 .3em} .eqn .pl{color:var(--muted);margin:0 .25em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.4rem 0}
+.row .eq{font-size:1.4rem;font-weight:800;color:var(--muted);margin:0 .3rem}
+
+/* flowchart */
+.flow{display:flex;flex-direction:column;gap:.6rem}
+.fq{display:flex;gap:.8rem;align-items:center;border:2px solid var(--line);border-radius:14px;padding:.6rem .9rem;background:var(--surface)}
+.fq .q{flex:1;font-weight:700}
+.fq .a{font-weight:800;border-radius:10px;padding:.2rem .7rem;background:var(--soft);min-width:4.5rem;text-align:center}
+.fq.yes{border-color:var(--ok)} .fq.yes .a{background:var(--ok);color:var(--surface)}
+.fq.no .a{background:var(--nm-soft)}
+.fq.dim{opacity:.35}
+.fres{border-radius:14px;padding:.8rem 1rem;font-size:1.3rem;font-weight:800;color:var(--surface);background:var(--c)}
+
+/* scheme of salt formation */
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:.8rem;align-items:stretch}
+.scol{display:flex;flex-direction:column;gap:.3rem;align-items:stretch}
+.sbox{border-radius:14px;padding:.6rem .7rem;text-align:center;font-weight:800;background:var(--b);color:var(--ink);border:2px solid var(--c)}
+.sarrow{text-align:center;color:var(--muted);font-weight:800;font-size:.9rem}
+.smid{display:flex;flex-direction:column;gap:.45rem;justify-content:center}
+.sway{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:.45rem .7rem;font-weight:800;text-align:left;display:flex;gap:.5rem;align-items:center}
+.sway b{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:50%;background:var(--an-soft);color:var(--an)}
+.sway[aria-pressed="true"]{border-color:var(--an-fill);background:var(--an-soft)}
+.ssalt{border-radius:14px;background:var(--an-fill);color:#1C2836;text-align:center;font-weight:800;font-size:1.3rem;padding:.5rem}
+@media (max-width:760px){.sgrid{grid-template-columns:1fr}.scol{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+
+/* criss-cross */
+.cross{display:flex;gap:2.4rem;align-items:flex-end;justify-content:center;margin:.6rem 0;position:relative}
+.cross .el{display:flex;flex-direction:column;align-items:center}
+.cross .val{font-weight:800;font-size:1.2rem;border-radius:8px;padding:0 .5rem}
+.cross .sym{font-size:2.4rem;font-weight:800}
+
+/* indicator lab */
+.tubes{display:flex;justify-content:center;gap:1.6rem;flex-wrap:wrap}
+.tube{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-weight:800}
+.tube svg{width:90px;height:220px}
+.tube .liq{transition:fill .5s ease}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* quiz */
+.opts{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.opt{min-height:3.2rem;border:3px solid var(--line);background:var(--surface);border-radius:14px;font-size:1.15rem;font-weight:800;padding:.4rem 1rem}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--h-soft);opacity:.7}
+.stars{font-size:1.2rem;font-weight:800}
+table.t{border-collapse:collapse;width:100%;background:var(--surface)}
+table.t th,table.t td{padding:.45rem .7rem;border-bottom:2px solid var(--soft);text-align:left}
+table.t th{background:var(--soft);font-size:.9rem}
+ul.props{margin:.3rem 0;padding-left:1.3rem}
+ul.props li{margin:.35rem 0}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.leg{display:flex;gap:.5rem;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:.35rem .7rem;font-weight:700}
+.dot{width:1.1rem;height:1.1rem;border-radius:50%}
+
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:2px solid var(--line);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));z-index:5}
+nav.bottom .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+nav.bottom .where{color:var(--muted);font-weight:700}
+@media print{header,nav.bottom,.noprint{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+  <div class="brand">Ained ja soolad</div>
+  <div class="steps" id="steps" role="navigation" aria-label="Sammud"></div>
+  <div class="tools"><button id="bigBtn" aria-pressed="false" title="Suurem kiri">A+</button><button id="ruBtn" aria-pressed="false" title="Vihjed vene keeles">RU</button></div>
+</div></header>
+<main id="stage" tabindex="-1"></main>
+<nav class="bottom" aria-label="Liikumine"><div class="in">
+  <button class="btn alt" id="prevBtn">‹ Tagasi</button><span class="where" id="where"></span><button class="btn" id="nextBtn">Edasi ›</button>
+</div></nav>
+<script>
+(function(){
+const root=document.documentElement;
+const T=(et,ru)=>`<span class="et">${et}</span>${ru?`<span class="ru" lang="ru">${ru}</span>`:''}`;
+const ROM=['','I','II','III','IV','V','VI'];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+try{ if(localStorage.getItem('as-big')==='1') root.classList.add('big'); if(localStorage.getItem('as-ru')==='1') root.classList.add('lang-ru'); }catch(e){}
+
+/* ---------- data ---------- */
+const METALS={Na:{s:'Na',name:'naatrium',v:1},K:{s:'K',name:'kaalium',v:1},Ca:{s:'Ca',name:'kaltsium',v:2},Mg:{s:'Mg',name:'magneesium',v:2},Ba:{s:'Ba',name:'baarium',v:2},
+ Zn:{s:'Zn',name:'tsink',v:2},Al:{s:'Al',name:'alumiinium',v:3},Cu:{s:'Cu',name:'vask',v:2,var:true},Fe2:{s:'Fe',name:'raud',v:2,var:true},Fe3:{s:'Fe',name:'raud',v:3,var:true}};
+const ACIDS={HCl:{an:'Cl',v:1,name:'vesinikkloriidhape',alt:'soolhape',anName:'kloriid'},H2SO4:{an:'SO4',v:2,name:'väävelhape',anName:'sulfaat'},
+ HNO3:{an:'NO3',v:1,name:'lämmastikhape',anName:'nitraat'},H3PO4:{an:'PO4',v:3,name:'fosforhape',anName:'fosfaat'},H2CO3:{an:'CO3',v:2,name:'süsihape',anName:'karbonaat'},
+ H2SO3:{an:'SO3',v:2,name:'väävlishape',anName:'sulfit'},H2S:{an:'S',v:2,name:'vesiniksulfiidhape',anName:'sulfiid'}};
+const ACOX={CO2:{nm:'C',x:1,y:2,name:'süsinikdioksiid',acid:'H2CO3'},SO2:{nm:'S',x:1,y:2,name:'vääveldioksiid',acid:'H2SO3'},SO3:{nm:'S',x:1,y:3,name:'vääveltrioksiid',acid:'H2SO4'},P2O5:{nm:'P',x:2,y:5,name:'difosforpentaoksiid',acid:'H3PO4'}};
+for(const k in ACIDS) ACIDS[k].key=k;
+for(const k in ACOX) ACOX[k].key=k;
+
+const poly=t=>(t.match(/[A-Z]/g)||[]).length>1||/\d/.test(t);
+function pStr(parts){return parts.map(p=>poly(p.t)&&p.n>1?`(${p.t})${p.n}`:p.t+(p.n>1?p.n:'')).join('');}
+const subs=s=>s.replace(/(\d+)/g,'<sub>$1</sub>');
+function pHTML(parts){return `<span class="f">`+parts.map(p=>{const inner=subs(p.t); return `<span class="k-${p.k}">${poly(p.t)&&p.n>1?`(${inner})<sub>${p.n}</sub>`:inner+(p.n>1?`<sub>${p.n}</sub>`:'')}</span>`;}).join('')+`</span>`;}
+const mName=m=>m.name+(m.var?`(${ROM[m.v]})`:'');
+
+/* compound builders: {f, parts, name, cls} */
+function acid(k){const a=ACIDS[k];return {cls:'ac',parts:[{t:'H',k:'h',n:a.v},{t:a.an,k:'an',n:1}],name:a.name,alt:a.alt,a};}
+function base(mk){const m=METALS[mk];return {cls:'ba',parts:[{t:m.s,k:'m',n:1},{t:'OH',k:'oh',n:m.v}],name:mName(m)+'hüdroksiid',m};}
+function moxide(mk){const m=METALS[mk];const g=gcd(2,m.v);return {cls:'ox',sub:'b',parts:[{t:m.s,k:'m',n:2/g},{t:'O',k:'o',n:m.v/g}],name:mName(m)+'oksiid',m};}
+function aoxide(k){const o=ACOX[k];return {cls:'ox',sub:'a',parts:[{t:o.nm,k:'nm',n:o.x},{t:'O',k:'o',n:o.y}],name:o.name,o};}
+function salt(mk,an,anV,anName){const m=METALS[mk];const g=gcd(m.v,anV);return {cls:'sa',parts:[{t:m.s,k:'m',n:anV/g},{t:an,k:'an',n:m.v/g}],name:mName(m)+anName,m,an,anV};}
+function saltA(mk,ak){const a=ACIDS[ak];return salt(mk,a.an,a.v,a.anName);}
+function metal(mk){const m=METALS[mk];return {cls:'me',parts:[{t:m.s,k:'m',n:1}],name:m.name,m};}
+const WATER={cls:'x',parts:[{t:'H',k:'h',n:2},{t:'O',k:'o',n:1}],name:'vesi'};
+const H2={cls:'x',parts:[{t:'H',k:'h',n:2}],name:'vesinik'};
+const NONMET={Cl2:{parts:[{t:'Cl',k:'an',n:2}],name:'kloor',an:'Cl',v:1,anName:'kloriid'},S:{parts:[{t:'S',k:'an',n:1}],name:'väävel',an:'S',v:2,anName:'sulfiid'}};
+for(const c of [WATER,H2]) c.f=pStr(c.parts);
+const F=c=>{c.f=pStr(c.parts);return c;};
+
+/* atom counting + brute-force balancing */
+function atoms(f){
+  let i=0;
+  function grp(){const c={};while(i<f.length&&f[i]!==')'){
+      if(f[i]==='('){i++;const inner=grp();i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];const k=+(n||1);for(const e in inner)c[e]=(c[e]||0)+inner[e]*k;}
+      else{let e=f[i++];while(/[a-z]/.test(f[i]||''))e+=f[i++];let n='';while(/\d/.test(f[i]||''))n+=f[i++];c[e]=(c[e]||0)+(+(n||1));}}
+    return c;}
+  return grp();
+}
+function balance(reac,prod){
+  const all=[...reac,...prod].map(c=>atoms(c.f));const els=[...new Set(all.flatMap(o=>Object.keys(o)))];const n=all.length;const co=new Array(n).fill(1);
+  function ok(){return els.every(e=>{let s=0;for(let j=0;j<n;j++){const v=(all[j][e]||0)*co[j];s+=j<reac.length?v:-v;}return s===0;});}
+  function rec(j){if(j===n)return ok();for(let c=1;c<=8;c++){co[j]=c;if(rec(j+1))return true;}return false;}
+  return rec(0)?co.slice():null;
+}
+function eqHTML(reac,prod,co){
+  const side=(arr,off)=>arr.map((c,i)=>`${co&&co[off+i]>1?`<span class="co">${co[off+i]}</span>`:''}${pHTML(c.parts)}`).join('<span class="pl">+</span>');
+  return `${side(reac,0)}<span class="ar">→</span>${side(prod,reac.length)}`;
+}
+function eq(reac,prod){reac.forEach(F);prod.forEach(F);return eqHTML(reac,prod,balance(reac,prod));}
+
+const CLS={ox:{name:'Oksiidid',one:'oksiid',cls:'c-ox',ru:'оксиды'},ac:{name:'Happed',one:'hape',cls:'c-ac',ru:'кислоты'},ba:{name:'Alused',one:'alus',cls:'c-ba',ru:'основания'},sa:{name:'Soolad',one:'sool',cls:'c-sa',ru:'соли'}};
+const badge=c=>c==='ox'||c==='ac'||c==='ba'||c==='sa'?`<span class="badge ${CLS[c].cls}">${CLS[c].one}</span>`:'';
+
+/* ---------- views ---------- */
+const VIEWS=[{id:'start',name:'Algus'},{id:'tunne',name:'Tunne ära'},{id:'nimetused',name:'Nimetused'},{id:'omadused',name:'Omadused'},{id:'indikaatorid',name:'Indikaatorid'},{id:'sool',name:'Kuidas tekib sool'},{id:'harjuta',name:'Harjuta'},{id:'meelespea',name:'Meelespea'}];
+const S={view:'start',tunne:'H2SO4',tunneStep:4,nTab:'sa',nMetal:'Ca',nAcid:'H3PO4',oTab:'ac',ind:'lakmus',way:'ab',A:'HCl',B:'Na',st:0,
+  q:{cur:null,stars:0,total:0,first:0,tries:0,wrong:new Set(),hint:false}};
+const V={};
+
+const legend=()=>`<div class="legend">
+ <span class="leg"><span class="dot" style="background:var(--m)"></span>${T('metall','металл')}</span>
+ <span class="leg"><span class="dot" style="background:var(--o)"></span>${T('hapnik O','кислород O')}</span>
+ <span class="leg"><span class="dot" style="background:var(--h)"></span>${T('vesinik H','водород H')}</span>
+ <span class="leg"><span class="dot" style="background:var(--oh)"></span>${T('OH-rühm','группа OH')}</span>
+ <span class="leg"><span class="dot" style="background:var(--an-fill)"></span>${T('happeanioon','кислотный остаток')}</span></div>`;
+
+V.start=()=>`<h1>${T('Anorgaaniliste ainete neli põhiklassi','Четыре основных класса неорганических веществ')}</h1>
+<p class="lead">${T('Õpime ära tundma oksiide, happeid, aluseid ja sooli, neid nimetama ning mõistma, kuidas tekib sool.','Учимся узнавать оксиды, кислоты, основания и соли, называть их и понимать, как образуется соль.')}</p>
+<div class="grid4">
+ <div class="ccard c-ox"><h3>${T('Oksiidid','Оксиды')}</h3><p class="pat"><span class="k-m">element</span> + <span class="k-o">O</span></p><p class="big-f">${pHTML(F(moxide('Ca')).parts)} &nbsp; ${pHTML(F(aoxide('CO2')).parts)}</p><p>${T('kaltsiumoksiid, süsinikdioksiid')}</p></div>
+ <div class="ccard c-ac"><h3>${T('Happed','Кислоты')}</h3><p class="pat"><span class="k-h">H</span> + <span class="k-an">happeanioon</span></p><p class="big-f">${pHTML(acid('HCl').parts)} &nbsp; ${pHTML(acid('H2SO4').parts)}</p><p>${T('soolhape, väävelhape')}</p></div>
+ <div class="ccard c-ba"><h3>${T('Alused','Основания')}</h3><p class="pat"><span class="k-m">metall</span> + <span class="k-oh">OH</span></p><p class="big-f">${pHTML(base('Na').parts)} &nbsp; ${pHTML(base('Ca').parts)}</p><p>${T('naatriumhüdroksiid, kaltsiumhüdroksiid')}</p></div>
+ <div class="ccard c-sa"><h3>${T('Soolad','Соли')}</h3><p class="pat"><span class="k-m">metall</span> + <span class="k-an">happeanioon</span></p><p class="big-f">${pHTML(saltA('Na','HCl').parts)} &nbsp; ${pHTML(saltA('Ca','H2CO3').parts)}</p><p>${T('naatriumkloriid, kaltsiumkarbonaat')}</p></div>
+</div>
+${legend()}
+<p>${T('Värvid on igal pool samad: need näitavad, millest aine koosneb.','Цвета везде одинаковые: они показывают, из чего состоит вещество.')}</p>
+<div class="btns"><button class="btn" data-act="go" data-v="tunne">Alusta</button></div>`;
+
+/* --- recognise --- */
+const TUNNE=['CaO','CO2','Fe2O3','HCl','H2SO4','HNO3','NaOH','Ca(OH)2','Fe(OH)3','NaCl','CaCO3','CuSO4','Al2(SO4)3','P2O5'];
+const COMP={}; // formula -> compound
+function reg(c){F(c);COMP[c.f]=c;return c;}
+['Na','K','Ca','Mg','Ba','Zn','Al','Cu','Fe3'].forEach(k=>{reg(moxide(k));reg(base(k));});
+Object.keys(ACOX).forEach(k=>reg(aoxide(k)));
+Object.keys(ACIDS).forEach(k=>reg(acid(k)));
+['Na','K','Ca','Mg','Ba','Zn','Al','Cu','Fe2','Fe3'].forEach(m=>Object.keys(ACIDS).forEach(a=>{if(!(a==='H2CO3'&&['Al','Fe3','Cu'].includes(m))&&!(a==='H2SO3'&&['Al','Fe3'].includes(m))) reg(saltA(m,a));}));
+function classify(c){
+  const r=[];
+  const isOx=c.cls==='ox'; r.push(isOx); if(isOx) return r;
+  const isAc=c.cls==='ac'; r.push(isAc); if(isAc) return r;
+  const isBa=c.cls==='ba'; r.push(isBa); return r;
+}
+V.tunne=()=>{
+  const c=COMP[S.tunne], ans=classify(c), st=S.tunneStep;
+  const Q=[T('Kas aines on <b>ainult kaks elementi</b> ja üks neist on <b class="k-o">hapnik O</b>?','Только два элемента, и один из них – кислород O?'),
+           T('Kas valem <b>algab vesinikuga</b> <b class="k-h">H</b>?','Формула начинается с водорода H?'),
+           T('Kas valem <b>lõpeb OH-rühmaga</b> (<b class="k-oh">OH</b>)?','Формула заканчивается группой OH?')];
+  const res=['ox','ac','ba'];
+  let h='';
+  for(let i=0;i<3;i++){
+    const shown=i<st&&i<ans.length; const dim=i>=ans.length&&st>i;
+    h+=`<div class="fq ${shown?(ans[i]?'yes':'no'):''} ${dim?'dim':''}"><span class="q">${Q[i]}</span><span class="a">${shown?(ans[i]?'JAH':'EI'):'?'}</span></div>`;
+    if(shown&&ans[i]) { h+=`<div class="fres ${CLS[res[i]].cls}">→ ${CLS[res[i]].one.toUpperCase()}</div>`; break; }
+  }
+  if(st>ans.length-1 && ans.length===3 && !ans[2] && st>=4) h+=`<div class="fres c-sa">→ ${T('SOOL: metall + happeanioon','СОЛЬ: металл + кислотный остаток')}</div>`;
+  const done=ans[ans.length-1]===true? st>=ans.length : st>=4;
+  return `<h2>${T('Kuidas ainet ära tunda?','Как узнать класс вещества?')}</h2>
+  <div class="instr">${T('Vali valem ja vasta küsimustele järjest.','Выбери формулу и отвечай на вопросы по порядку.')}</div>
+  <div class="grid2"><div class="panel">
+    <div class="chips">${TUNNE.map(f=>`<button class="chip" data-act="tunne" data-f="${f}" aria-pressed="${S.tunne===f}">${pHTML(COMP[f].parts)}</button>`).join('')}</div>
+    <p class="big-f" style="text-align:center;margin:.8rem 0">${pHTML(c.parts)}</p>
+    <p style="text-align:center">${done?`<b>${c.name}</b>`:''}</p>
+    ${legend()}
+  </div><div class="panel">
+    <div class="flow" aria-live="polite">${h}</div>
+    <div class="btns">${done?'':`<button class="btn" data-act="tstep">Järgmine küsimus</button>`}<button class="btn alt" data-act="treset">Alusta otsast</button></div>
+  </div></div>`;
+};
+
+/* --- names --- */
+V.nimetused=()=>{
+  const tabs=[['ox','Oksiidid'],['ac','Happed'],['ba','Alused'],['sa','Soolad']];
+  let body='';
+  if(S.nTab==='sa'){
+    const m=METALS[S.nMetal], a=ACIDS[S.nAcid], c=F(saltA(S.nMetal,S.nAcid)), g=gcd(m.v,a.v);
+    body=`<p class="say">${T('Soola nimetus = <b class="k-m">metalli nimi</b> + <b class="k-an">happeaniooni nimi</b>.','Название соли = название металла + название кислотного остатка.')}</p>
+    <p style="font-weight:700">${T('1. Vali metall:','1. Выбери металл:')}</p>
+    <div class="chips">${['Na','K','Ca','Mg','Al','Zn','Cu','Fe2','Fe3'].map(k=>`<button class="chip" data-act="nm" data-k="${k}" aria-pressed="${S.nMetal===k}"><span class="k-m">${METALS[k].s}</span>${METALS[k].var?` (${ROM[METALS[k].v]})`:''}</button>`).join('')}</div>
+    <p style="font-weight:700">${T('2. Vali hape:','2. Выбери кислоту:')}</p>
+    <div class="chips">${['HCl','H2SO4','HNO3','H3PO4','H2CO3','H2S'].map(k=>`<button class="chip" data-act="na" data-k="${k}" aria-pressed="${S.nAcid===k}">${pHTML(acid(k).parts)}</button>`).join('')}</div>
+    <div class="panel" style="margin-top:.8rem">
+     <p style="font-weight:800">${T('3. Valem valentsidest (rist-rästi):','3. Формула по валентностям (крест-накрест):')}</p>
+     <div class="cross"><div class="el"><span class="val" style="background:var(--m-soft);color:var(--m)">${ROM[m.v]}</span><span class="sym k-m">${m.s}</span></div><span style="font-size:2rem;color:var(--muted)">⨯</span><div class="el"><span class="val" style="background:var(--an-soft);color:var(--an)">${ROM[a.v]}</span><span class="sym k-an">${subs(a.an)}</span></div></div>
+     <p style="text-align:center">${T(`Metalli valents ${ROM[m.v]} → happeaniooni indeks ${m.v}. Happeaniooni valents ${ROM[a.v]} → metalli indeks ${a.v}.`,`Валентность металла ${ROM[m.v]} → индекс остатка ${m.v}; валентность остатка ${ROM[a.v]} → индекс металла ${a.v}.`)}${g>1?T(` Mõlemad jaguvad ${g}-ga → taandame.`,` Оба делятся на ${g} → сокращаем.`):''}${m.v===1&&a.v===1?'':''}</p>
+     <p class="big-f" style="text-align:center">${pHTML(c.parts)}</p>
+     <p class="say" style="text-align:center"><b class="k-m">${mName(m)}</b><b class="k-an">${a.anName}</b></p>
+     ${m.var?`<div class="note">${T(`Raual ja vasel on mitu valentsi, seepärast kirjutame valentsi nime sisse rooma numbriga: <b>${mName(m)}${a.anName}</b>.`,`У железа и меди несколько валентностей, поэтому валентность пишем римской цифрой.`)}</div>`:''}
+    </div>`;
+  } else if(S.nTab==='ac'){
+    body=`<p class="say">${T('Hapete nimetused tuleb õppida. Igal happel on oma happeanioon – sellest tuleb soola nimetus.','Названия кислот нужно выучить. У каждой кислоты свой кислотный остаток – от него название соли.')}</p>
+    <table class="t"><tr><th>${T('Hape')}</th><th>${T('Nimetus')}</th><th>${T('Happeanioon')}</th><th>${T('Valents')}</th><th>${T('Soola nimetus')}</th></tr>
+    ${['HCl','H2SO4','HNO3','H3PO4','H2CO3','H2SO3','H2S'].map(k=>{const a=ACIDS[k];return `<tr><td>${pHTML(acid(k).parts)}</td><td>${a.name}${a.alt?` (${a.alt})`:''}</td><td>${pHTML([{t:a.an,k:'an',n:1}])}</td><td>${ROM[a.v]}</td><td class="k-an" style="font-weight:800">…${a.anName}</td></tr>`;}).join('')}</table>
+    <div class="note">${T('Happeaniooni valents = H-aatomite arv happes. H<sub>2</sub>SO<sub>4</sub> → 2 H → SO<sub>4</sub> valents II.','Валентность кислотного остатка = число атомов H в кислоте.')}</div>`;
+  } else if(S.nTab==='ba'){
+    const ks=['Na','K','Ca','Ba','Mg','Al','Cu','Fe3'];
+    body=`<p class="say">${T('Aluse nimetus = <b class="k-m">metalli nimi</b> + <b class="k-oh">hüdroksiid</b>. OH-rühmi on nii palju, kui suur on metalli valents.','Название основания = название металла + «гидроксид». Групп OH столько, какова валентность металла.')}</p>
+    <table class="t"><tr><th>${T('Metall (valents)')}</th><th>${T('Valem')}</th><th>${T('Nimetus')}</th></tr>${ks.map(k=>{const c=F(base(k));return `<tr><td><span class="k-m" style="font-weight:800">${METALS[k].s}</span> (${ROM[METALS[k].v]})</td><td>${pHTML(c.parts)}</td><td>${c.name}</td></tr>`;}).join('')}</table>
+    <div class="note">${T('Vees lahustuvad alused on <b>leelised</b>: NaOH, KOH, Ca(OH)<sub>2</sub>, Ba(OH)<sub>2</sub>.','Растворимые в воде основания – щёлочи.')}</div>`;
+  } else {
+    const ks=['Na','Ca','Mg','Al','Cu','Fe3'];
+    body=`<p class="say">${T('Metallioksiid: <b class="k-m">metalli nimi</b> + <b class="k-o">oksiid</b>.','Оксид металла: название металла + «оксид».')}</p>
+    <table class="t"><tr><th>${T('Valem')}</th><th>${T('Nimetus')}</th></tr>${ks.map(k=>{const c=F(moxide(k));return `<tr><td>${pHTML(c.parts)}</td><td>${c.name}</td></tr>`;}).join('')}</table>
+    <p class="say" style="margin-top:1rem">${T('Mittemetallioksiid: aatomite arv kreeka eesliitega.','Оксид неметалла: число атомов греческой приставкой.')}</p>
+    <div class="chips"><span class="chip">1 – mono</span><span class="chip">2 – di</span><span class="chip">3 – tri</span><span class="chip">5 – penta</span></div>
+    <table class="t"><tr><th>${T('Valem')}</th><th>${T('Nimetus')}</th></tr>${Object.keys(ACOX).map(k=>{const c=F(aoxide(k));return `<tr><td>${pHTML(c.parts)}</td><td>${c.name}</td></tr>`;}).join('')}</table>`;
+  }
+  return `<h2>${T('Kuidas aineid nimetada?','Как называть вещества?')}</h2>
+  <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button class="tab ${CLS[k].cls}" role="tab" aria-selected="${S.nTab===k}" data-act="ntab" data-k="${k}">${n}</button>`).join('')}</div>
+  <div class="panel">${body}</div>`;
+};
+
+/* --- properties --- */
+V.omadused=()=>{
+  const tabs=[['ox','Oksiidid'],['ac','Happed'],['ba','Alused'],['sa','Soolad']];
+  const E=(r,p)=>`<div class="eqn" style="font-size:1.35rem">${eq(r,p)}</div>`;
+  let body='';
+  if(S.oTab==='ox') body=`<div class="grid2"><div>
+    <h3 class="k-m">${T('Aluselised oksiidid (metallioksiidid)','Основные оксиды (оксиды металлов)')}</h3>
+    <ul class="props"><li>${T('Aktiivse metalli oksiid + vesi → <b>alus</b>','Оксид активного металла + вода → основание')}</li></ul>${E([moxide('Ca'),{...WATER}],[base('Ca')])}
+    <ul class="props"><li>${T('Aluseline oksiid + hape → <b>sool + vesi</b>','Основный оксид + кислота → соль + вода')}</li></ul>${E([moxide('Cu'),acid('H2SO4')],[saltA('Cu','H2SO4'),{...WATER}])}
+   </div><div>
+    <h3 class="k-nm">${T('Happelised oksiidid (mittemetallioksiidid)','Кислотные оксиды (оксиды неметаллов)')}</h3>
+    <ul class="props"><li>${T('Happeline oksiid + vesi → <b>hape</b>','Кислотный оксид + вода → кислота')}</li></ul>${E([aoxide('SO3'),{...WATER}],[acid('H2SO4')])}
+    <ul class="props"><li>${T('Happeline oksiid + alus → <b>sool + vesi</b>','Кислотный оксид + основание → соль + вода')}</li></ul>${E([base('Ca'),aoxide('CO2')],[saltA('Ca','H2CO3'),{...WATER}])}
+    <div class="note">${T('Lubjavesi Ca(OH)<sub>2</sub> muutub CO<sub>2</sub> toimel häguseks – tekib lahustumatu CaCO<sub>3</sub>. Nii tõestatakse CO<sub>2</sub>.','Известковая вода мутнеет от CO₂ – так доказывают CO₂.')}</div>
+   </div></div>`;
+  if(S.oTab==='ac') body=`<div class="grid2"><div>
+    <ul class="props">
+     <li>${T('Lahuses on maitse hapu – <b>laboris ei maitse kunagi!</b>','Кислый вкус – в лаборатории никогда не пробуем!')}</li>
+     <li>${T('Indikaatorid: lakmus muutub <b style="color:#C2332A">punaseks</b>, pH &lt; 7.','Лакмус краснеет, pH < 7.')}</li>
+     <li>${T('Paljud happed on söövitavad. Lahjendamisel vala hape vette, mitte vastupidi!','Многие кислоты едкие. При разбавлении лей кислоту в воду!')}</li>
+    </ul>
+    <h3>${T('Hape + aktiivne metall → sool + vesinik','Кислота + активный металл → соль + водород')}</h3>${E([metal('Zn'),acid('HCl')],[saltA('Zn','HCl'),{...H2}])}
+    <div class="note">${T('Vask, hõbe ja kuld (pingereas pärast H) happest vesinikku välja ei tõrju.','Медь, серебро, золото (после H в ряду активности) водород не вытесняют.')}</div>
+   </div><div>
+    <h3>${T('Hape + alus → sool + vesi (neutralisatsioon)','Кислота + основание → соль + вода (нейтрализация)')}</h3>${E([acid('HCl'),base('Na')],[saltA('Na','HCl'),{...WATER}])}
+    <h3>${T('Hape + aluseline oksiid → sool + vesi','Кислота + основный оксид → соль + вода')}</h3>${E([moxide('Mg'),acid('HNO3')],[saltA('Mg','HNO3'),{...WATER}])}
+   </div></div>`;
+  if(S.oTab==='ba') body=`<div class="grid2"><div>
+    <ul class="props">
+     <li>${T('<b>Leelised</b> (vees lahustuvad alused) on katsumisel seebised ja <b>söövitavad</b> – kaitseprillid!','Щёлочи мылкие на ощупь и едкие – защитные очки!')}</li>
+     <li>${T('Fenoolftaleiin muutub <b style="color:#C2337F">vaarikapunaseks</b>, lakmus <b style="color:#2860C4">siniseks</b>, pH &gt; 7.','Фенолфталеин – малиновый, лакмус – синий, pH > 7.')}</li>
+    </ul>
+    <h3>${T('Alus + hape → sool + vesi','Основание + кислота → соль + вода')}</h3>${E([base('K'),acid('H2SO4')],[saltA('K','H2SO4'),{...WATER}])}
+   </div><div>
+    <h3>${T('Leelis + happeline oksiid → sool + vesi','Щёлочь + кислотный оксид → соль + вода')}</h3>${E([base('Na'),aoxide('CO2')],[saltA('Na','H2CO3'),{...WATER}])}
+    <h3>${T('Lahustumatu alus laguneb kuumutamisel','Нерастворимое основание разлагается при нагревании')}</h3>${E([base('Cu')],[moxide('Cu'),{...WATER}])}
+   </div></div>`;
+  if(S.oTab==='sa') body=`<div class="grid2"><div>
+    <ul class="props">
+     <li>${T('Soolad on enamasti tahked kristalsed ained.','Соли – обычно твёрдые кристаллические вещества.')}</li>
+     <li>${T('Paljud lahustuvad vees, mõned mitte (nt CaCO<sub>3</sub>).','Многие растворимы в воде, некоторые нет (CaCO₃).')}</li>
+     <li>${T('Sool tekib paljudes reaktsioonides – vt „Kuidas tekib sool“.','Соль образуется во многих реакциях – см. «Как образуется соль».')}</li>
+    </ul>
+   </div><div>
+    <table class="t"><tr><th>${T('Sool')}</th><th>${T('Kus kohtame?')}</th></tr>
+     <tr><td>${pHTML(F(saltA('Na','HCl')).parts)} naatriumkloriid</td><td>${T('toidusool')}</td></tr>
+     <tr><td>${pHTML(F(saltA('Ca','H2CO3')).parts)} kaltsiumkarbonaat</td><td>${T('lubjakivi, kriit, munakoor')}</td></tr>
+     <tr><td>${pHTML(F(saltA('Cu','H2SO4')).parts)} vask(II)sulfaat</td><td>${T('sinine vasksulfaat, taimekaitse')}</td></tr>
+     <tr><td>${pHTML(F(saltA('Na','H2CO3')).parts)} naatriumkarbonaat</td><td>${T('sooda')}</td></tr>
+    </table>
+   </div></div>`;
+  return `<h2>${T('Põhiomadused','Основные свойства')}</h2>
+  <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button class="tab ${CLS[k].cls}" role="tab" aria-selected="${S.oTab===k}" data-act="otab" data-k="${k}">${n}</button>`).join('')}</div>
+  <div class="panel">${body}</div>`;
+};
+
+/* --- indicators --- */
+const IND={lakmus:{name:'lakmus',c:['#D9363E','#8E5BB5','#3C5FD0'],w:['punane','violetne','sinine']},
+  fenool:{name:'fenoolftaleiin',c:['#F1F4F7','#F1F4F7','#D6337F'],w:['värvitu','värvitu','vaarikapunane']},
+  metyyl:{name:'metüüloranž',c:['#D9363E','#F08C2E','#F2C230'],w:['punane','oranž','kollane']},
+  uni:{name:'universaalindikaator',c:['#E0452B','#9BC53D','#3B4FB8'],w:['punane','roheline','sinine']}};
+function tube(color,label,ph){
+  return `<div class="tube"><svg viewBox="0 0 90 220" role="img" aria-label="${label}: ${ph}"><path d="M20 10 L20 180 A25 25 0 0 0 70 180 L70 10" fill="var(--surface)" stroke="var(--muted)" stroke-width="4"/>
+  <path class="liq" d="M22 90 L22 180 A23 23 0 0 0 68 180 L68 90 Z" fill="${color}"/><rect x="14" y="4" width="62" height="10" rx="4" fill="var(--muted)"/></svg><span>${label}</span><span style="font-weight:700;color:var(--muted)">${ph}</span></div>`;
+}
+V.indikaatorid=()=>{
+  const I=IND[S.ind];
+  return `<h2>${T('Indikaatorid näitavad, kas lahus on happeline või aluseline','Индикаторы показывают, кислый раствор или щелочной')}</h2>
+  <div class="instr">${T('Vali indikaator ja vaata, mis värvi lahused muutuvad.','Выбери индикатор и посмотри, какого цвета станут растворы.')}</div>
+  <div class="grid2"><div class="panel">
+   <div class="chips">${Object.keys(IND).map(k=>`<button class="chip" data-act="ind" data-k="${k}" aria-pressed="${S.ind===k}">${IND[k].name}</button>`).join('')}</div>
+   <div class="tubes">${tube(I.c[0],'hape (HCl)','pH < 7')}${tube(I.c[1],'vesi','pH = 7')}${tube(I.c[2],'leelis (NaOH)','pH > 7')}</div>
+  </div><div class="panel">
+   <table class="t"><tr><th>${T('Indikaator')}</th><th>${T('happes')}</th><th>${T('vees')}</th><th>${T('leelises')}</th></tr>
+   ${Object.keys(IND).map(k=>`<tr ${k===S.ind?'style="background:var(--soft)"':''}><td><b>${IND[k].name}</b></td>${IND[k].w.map(w=>`<td>${w}</td>`).join('')}</tr>`).join('')}</table>
+   <div class="note">${T('Mälureegel: <b>fenoolftaleiin</b> „ärkab“ ainult leelises – siis on ta vaarikapunane.','Фенолфталеин «просыпается» только в щёлочи – становится малиновым.')}</div>
+   <p>${T('Kui segada hapet ja leelist õiges vahekorras, tekib <b>sool ja vesi</b> ning lahus muutub neutraalseks (pH = 7). Seda nimetatakse neutralisatsiooniks.','Если смешать кислоту и щёлочь в нужном соотношении, образуются соль и вода – раствор нейтральный. Это нейтрализация.')}</p>
+  </div></div>`;
+};
+
+/* --- salt formation --- */
+const WAYS={
+ ab:{n:1,t:'hape + alus',ru:'кислота + основание',A:['HCl','H2SO4','HNO3','H3PO4'],B:['Na','K','Ca','Ba','Mg','Al','Cu','Fe3'],aT:'ac',bT:'ba',other:'vesi'},
+ am:{n:2,t:'hape + metall',ru:'кислота + металл',A:['HCl','H2SO4','H3PO4'],B:['Mg','Zn','Al','Fe2','Cu'],aT:'ac',bT:'me',other:'vesinik'},
+ ao:{n:3,t:'hape + aluseline oksiid',ru:'кислота + основный оксид',A:['HCl','H2SO4','HNO3','H3PO4'],B:['Na','Ca','Mg','Ba','Zn','Cu','Fe3','Al'],aT:'ac',bT:'mo',other:'vesi'},
+ bo:{n:4,t:'leelis + happeline oksiid',ru:'щёлочь + кислотный оксид',A:['Na','K','Ca','Ba'],B:['CO2','SO2','SO3','P2O5'],aT:'ba',bT:'ao',other:'vesi'},
+ oo:{n:5,t:'aluseline + happeline oksiid',ru:'основный + кислотный оксид',A:['Na','K','Ca','Ba','Mg'],B:['CO2','SO2','SO3','P2O5'],aT:'mo',bT:'ao',other:'–'},
+ mn:{n:6,t:'metall + mittemetall',ru:'металл + неметалл',A:['Na','Mg','Zn','Al','Fe'],B:['Cl2','S'],aT:'me',bT:'nm',other:'–'}};
+function mk(type,key,ctx){
+  if(type==='ac') return acid(key); if(type==='ba') return base(key); if(type==='me') return metal(key==='Fe'?(ctx==='Cl2'?'Fe3':'Fe2'):key);
+  if(type==='mo') return moxide(key); if(type==='ao') return aoxide(key);
+  const n=NONMET[key]; return {cls:'nm',parts:n.parts.map(p=>({...p,k:'nm'})),name:n.name,n};
+}
+function chipLabel(type,key){
+  if(type==='me') return `<span class="f k-m">${key==='Fe'?'Fe':METALS[key].s}</span>`;
+  const c=F(mk(type,key,'')); return pHTML(c.parts);
+}
+function reaction(){
+  const W=WAYS[S.way], A=F(mk(W.aT,S.A,S.B)), B=F(mk(W.bT,S.B,S.A));
+  let s=null, prod=[], none=false, mkey, an, anV, anName;
+  if(S.way==='ab'||S.way==='ao'){mkey=S.B;const a=ACIDS[S.A];an=a.an;anV=a.v;anName=a.anName;}
+  if(S.way==='am'){mkey=S.B;const a=ACIDS[S.A];an=a.an;anV=a.v;anName=a.anName;if(S.B==='Cu') none=true;}
+  if(S.way==='bo'||S.way==='oo'){mkey=S.A;const a=ACIDS[ACOX[S.B].acid];an=a.an;anV=a.v;anName=a.anName;}
+  if(S.way==='mn'){mkey=S.A==='Fe'?(S.B==='Cl2'?'Fe3':'Fe2'):S.A;const n=NONMET[S.B];an=n.an;anV=n.v;anName=n.anName;}
+  if(!none){ s=F(salt(mkey,an,anV,anName)); prod=[s]; if(W.other==='vesi') prod.push({...WATER}); if(W.other==='vesinik') prod.push({...H2}); }
+  return {W,A,B,s,prod,none,m:METALS[mkey],an,anV,anName};
+}
+function blocks(c){
+  return c.parts.map(p=>{
+    const lbl={m:'metall',nm:'mittemetall',o:'hapnik',h:'vesinik',oh:'OH-rühm',an:'happeanioon'}[p.k];
+    return `<span class="blk b-${p.k}">${pHTML([{...p,n:1}])}<small class="k-${p.k}">${lbl}${p.n>1?` ×${p.n}`:''}</small></span>`;}).join('<span style="color:var(--muted);font-weight:800">+</span>');
+}
+function step2(R){
+  const {W,A,B,s}=R;
+  if(R.none) return `<div class="warn">${T('Vask on metallide pingereas <b>pärast vesinikku</b>. Ta ei tõrju happest vesinikku välja – <b>reaktsiooni ei toimu</b>.','Медь стоит в ряду активности после водорода – реакция не идёт.')}</div>`;
+  const parts=`<div class="row">${pHTML(A.parts)}<span class="eq">=</span>${blocks(A)}</div><div class="row">${pHTML(B.parts)}<span class="eq">=</span>${blocks(B)}</div>`;
+  const ex={
+   ab:()=>T('<b class="k-m">Metall</b> ja <b class="k-an">happeanioon</b> moodustavad soola. <b class="k-h">H</b> ja <b class="k-oh">OH</b> moodustavad vee H<sub>2</sub>O.','Металл + кислотный остаток → соль. H + OH → вода.'),
+   am:()=>T('<b class="k-m">Metall</b> võtab happes <b class="k-h">vesiniku</b> koha. Vesinik eraldub gaasina H<sub>2</sub>.','Металл занимает место водорода. Водород выделяется газом H₂.'),
+   ao:()=>T('Oksiidist tuleb <b class="k-m">metall</b>, happest <b class="k-an">happeanioon</b> → sool. Happe <b class="k-h">H</b> ja oksiidi <b class="k-o">O</b> → vesi.','Из оксида – металл, из кислоты – остаток → соль. H + O → вода.'),
+   bo:()=>T(`Happeline oksiid on „hape ilma veeta“: ${pHTML(B.parts)} + H<sub>2</sub>O = ${pHTML(F(acid(ACOX[S.B].acid)).parts)}. Seega annab ${pHTML(B.parts)} happeaniooni <b class="k-an">${subs(R.an)}</b>.`,'Кислотный оксид – «кислота без воды»: он даёт кислотный остаток.'),
+   oo:()=>T(`Aluselisest oksiidist tuleb <b class="k-m">metall</b>, happelisest oksiidist happeanioon <b class="k-an">${subs(R.an)}</b> (nagu happes ${pHTML(F(acid(ACOX[S.B].acid)).parts)}). Vett ei teki.`,'Из основного оксида – металл, из кислотного – кислотный остаток. Воды нет.'),
+   mn:()=>T(`Metall ühineb otse mittemetalliga. ${S.B==='Cl2'?'Kloorist tekib <b class="k-an">kloriid</b>.':'Väävlist tekib <b class="k-an">sulfiid</b>.'}`,'Металл соединяется с неметаллом напрямую.')}[S.way]();
+  return parts+`<p class="say">${ex}</p>`;
+}
+function step3(R){
+  if(R.none) return '';
+  const m=R.m, g=gcd(m.v,R.anV);
+  return `<div class="cross"><div class="el"><span class="val" style="background:var(--m-soft);color:var(--m)">${ROM[m.v]}</span><span class="sym k-m">${m.s}</span></div><span style="font-size:2rem;color:var(--muted)">⨯</span><div class="el"><span class="val" style="background:var(--an-soft);color:var(--an)">${ROM[R.anV]}</span><span class="sym k-an">${subs(R.an)}</span></div></div>
+  <p style="text-align:center">${T(`Valentsid rist-rästi indeksiteks${g>1?`, siis taandame ${g}-ga`:''}:`,`Валентности крест-накрест в индексы${g>1?`, затем сокращаем на ${g}`:''}:`)}</p>
+  <p class="big-f" style="text-align:center">${pHTML(R.s.parts)}</p>`;
+}
+V.sool=()=>{
+  const W=WAYS[S.way], R=reaction(), st=S.st;
+  const lr=(k,label,box)=>`<div class="sbox" style="--b:var(--${box}-soft);--c:var(--${box})">${label}</div>`;
+  const scheme=`<div class="sgrid">
+   <div class="scol">${lr('me',T('Metall'),'m')}<div class="sarrow">↓ + O<sub>2</sub></div>${lr('mo',T('Aluseline oksiid'),'m')}<div class="sarrow">↓ + H<sub>2</sub>O</div>${lr('ba',T('Alus'),'oh')}</div>
+   <div class="smid"><div class="ssalt">SOOL</div>${Object.entries(WAYS).map(([k,w])=>`<button class="sway" data-act="way" data-k="${k}" aria-pressed="${S.way===k}"><b>${w.n}</b>${w.t}</button>`).join('')}</div>
+   <div class="scol">${lr('nm',T('Mittemetall'),'nm')}<div class="sarrow">↓ + O<sub>2</sub></div>${lr('ao',T('Happeline oksiid'),'nm')}<div class="sarrow">↓ + H<sub>2</sub>O</div>${lr('ac',T('Hape'),'h')}</div></div>`;
+  const names=['1. Lähteained','2. Osad','3. Soola valem','4. Võrrand'];
+  let box='';
+  if(st===0) box=`<p class="say">${T(`Vali lähteained ja vajuta „Järgmine samm“.`,'Выбери исходные вещества и нажми «Järgmine samm».')}</p>`;
+  if(st>=1) box+=`<div class="row" style="font-size:1.3rem">${pHTML(R.A.parts)} ${badge(R.A.cls)} <span class="eq">+</span> ${pHTML(R.B.parts)} ${badge(R.B.cls)}</div><p>${R.A.name} + ${R.B.name}</p>`;
+  if(st===2) box+=step2(R);
+  if(st===3) box+=step3(R);
+  if(st>=4&&!R.none){
+    box+=`<div class="eqn">${eqHTML([R.A,R.B],R.prod,balance([R.A,R.B],R.prod))}</div>
+    <div class="good">${T(`Tekkis sool <b>${R.s.name}</b>`,'Образовалась соль')}${R.prod[1]?T(` ja ${R.prod[1].name}.`):'.'}</div>
+    <p style="color:var(--muted)">${T('Arvud valemite ees (kordajad) näitavad, mitu osakest reageerib – aatomeid on mõlemal pool sama palju.','Коэффициенты показывают, сколько частиц реагирует – атомов слева и справа поровну.')}</p>`;
+  }
+  const done=st>=4||(R.none&&st>=2);
+  return `<h2>${T('Kuidas tekib sool?','Как образуется соль?')}</h2>
+  <div class="instr">${T('Sool saab tekkida kuuel viisil. Vali viis skeemil.','Соль может образоваться шестью способами. Выбери способ на схеме.')}</div>
+  <div class="grid2"><div class="panel">${scheme}
+   <p style="margin-top:1rem;font-weight:800">${W.n}. ${W.t}</p>
+   <div class="chips">${W.A.map(k=>`<button class="chip" data-act="selA" data-k="${k}" aria-pressed="${S.A===k}">${chipLabel(W.aT,k)}</button>`).join('')}</div>
+   <p style="margin:.2rem 0;font-weight:800;color:var(--muted)">+</p>
+   <div class="chips">${W.B.map(k=>`<button class="chip" data-act="selB" data-k="${k}" aria-pressed="${S.B===k}">${chipLabel(W.bT,k)}</button>`).join('')}</div>
+  </div><div class="panel">
+   <ol class="stepper">${names.map((n,i)=>`<li class="${st===i+1?'now':st>i+1?'ok':''}">${n}</li>`).join('')}</ol>
+   <div aria-live="polite">${box}</div>
+   <div class="btns">${done?`<button class="btn" data-act="randrx">Uus näide</button>`:`<button class="btn" data-act="sstep">Järgmine samm</button>`}<button class="btn alt" data-act="sreset" ${st===0?'disabled':''}>Alusta otsast</button></div>
+  </div></div>`;
+};
+
+/* --- practice --- */
+function genQ(){
+  const type=pick(['cls','cls','name','name','salt']);
+  const pool=Object.values(COMP);
+  if(type==='cls'){
+    const c=pick(pool.filter(x=>!(x.cls==='sa'&&Math.random()<.5)));
+    const why={ox:T('Kaks elementi, üks neist on hapnik O.','Два элемента, один – кислород.'),ac:T('Valem algab vesinikuga H, sellele järgneb happeanioon.','Формула начинается с H, дальше кислотный остаток.'),ba:T('Metall + OH-rühm.','Металл + группа OH.'),sa:T('Metall + happeanioon.','Металл + кислотный остаток.')}[c.cls];
+    return {q:T('Millisesse klassi aine kuulub?','К какому классу относится вещество?'),show:pHTML(c.parts),opts:['ox','ac','ba','sa'].map(k=>({label:CLS[k].one,ok:k===c.cls})),why,hint:T('Vihje: kasuta skeemi „Tunne ära“: kas on hapnik? kas algab H-ga? kas lõpeb OH-ga?','Подсказка: есть ли O? начинается с H? заканчивается OH?')};
+  }
+  if(type==='name'){
+    const c=pick(pool); let wrong=[];
+    if(c.cls==='sa'){const others=Object.values(ACIDS).filter(a=>a.an!==c.an).map(a=>mName(c.m)+a.anName); wrong=shuffle([...new Set(others)]).slice(0,1); wrong.push(mName(c.m)+'hüdroksiid');}
+    else if(c.cls==='ba'){wrong=[mName(c.m)+'oksiid',mName(c.m)+'kloriid'];}
+    else if(c.cls==='ox'&&c.m){wrong=[mName(c.m)+'hüdroksiid',mName(c.m)+'karbonaat'];}
+    else if(c.cls==='ox'){const o=c.o; const base0=o.name.replace(/(di|tri|penta)?oksiid$/,'').replace(/^di/,''); wrong=shuffle([base0+'oksiid',base0+'trioksiid',base0+'dioksiid',base0+'pentaoksiid'].filter(n=>n!==o.name)).slice(0,2);}
+    else {wrong=shuffle(Object.values(ACIDS).filter(a=>a.name!==c.name).map(a=>a.name)).slice(0,2);}
+    const opts=shuffle([{label:c.name,ok:true},...wrong.map(w=>({label:w,ok:false}))]);
+    return {q:T('Kuidas see aine nimetatakse?','Как называется это вещество?'),show:pHTML(c.parts),opts,why:T(`${c.name}${c.alt?` (${c.alt})`:''}`),hint:T('Vihje: vaata, mis klassi aine on, ja vali õige lõpp (-oksiid, -hüdroksiid, -kloriid, -sulfaat …).','Подсказка: определи класс и выбери правильное окончание.')};
+  }
+  const way=pick(['ab','ab','am','ao','bo']); const W=WAYS[way];
+  let A=pick(W.A),B=pick(W.B); if(way==='am'&&B==='Cu') B='Zn';
+  const save={way:S.way,A:S.A,B:S.B}; Object.assign(S,{way,A,B}); const R=reaction(); Object.assign(S,save);
+  const m=R.m; const others=Object.values(ACIDS).filter(a=>a.an!==R.an&&a.key!=='H2S'&&a.key!=='H2SO3');
+  const oa=pick(others); const w1=F(salt(Object.keys(METALS).find(k=>METALS[k]===m),oa.an,oa.v,oa.anName));
+  const wrongIdx={parts:[{t:m.s,k:'m',n:1},{t:R.an,k:'an',n:1}]}; 
+  const opts=[{label:pHTML(R.s.parts)+` <small>${R.s.name}</small>`,ok:true},{label:pHTML(w1.parts)+` <small>${w1.name}</small>`,ok:false}];
+  if(pStr(wrongIdx.parts)!==R.s.f) opts.push({label:pHTML(wrongIdx.parts),ok:false});
+  else { const wb=F(base(Object.keys(METALS).find(k=>METALS[k]===m))); opts.push({label:pHTML(wb.parts)+` <small>${wb.name}</small>`,ok:false}); }
+  return {q:T('Milline sool tekib?','Какая соль образуется?'),show:`${pHTML(R.A.parts)} + ${pHTML(R.B.parts)} → ? ${R.prod[1]?'+ '+pHTML(R.prod[1].parts):''}`,opts:shuffle(opts),
+    why:`<div class="eqn" style="font-size:1.3rem">${eqHTML([R.A,R.B],R.prod,balance([R.A,R.B],R.prod))}</div>`,
+    hint:T('Vihje: sool = metall + happeanioon. Indeksid leiad valentsidest rist-rästi.','Подсказка: соль = металл + кислотный остаток; индексы – по валентностям крест-накрест.')};
+}
+V.harjuta=()=>{
+  const Q=S.q; if(!Q.cur) Q.cur=genQ(); const c=Q.cur;
+  return `<h2>${T('Harjuta','Потренируйся')}</h2>
+  <div class="instr">${T('Vasta küsimusele. Kui eksid, saad vihje.','Ответь на вопрос. Если ошибёшься – получишь подсказку.')}</div>
+  <div class="grid2"><div class="panel">
+   <p class="say" style="font-weight:800">${c.q}</p>
+   <p class="big-f" style="text-align:center;font-size:${c.show.length>400?'1.8rem':'2.6rem'}">${c.show}</p>
+   <div class="opts" role="group">${c.opts.map((o,i)=>`<button class="opt ${Q.solved&&o.ok?'right':''} ${Q.wrong.has(i)?'wrong':''}" data-act="ans" data-i="${i}" ${Q.wrong.has(i)||Q.solved?'disabled':''}>${o.label}</button>`).join('')}</div>
+   <div aria-live="polite">${Q.hint&&!Q.solved?`<div class="note">${T('Proovi uuesti.','Попробуй ещё раз.')} ${c.hint}</div>`:''}${Q.solved?`<div class="good">${T('Õige!','Правильно!')} ${c.why}</div><div class="btns"><button class="btn" data-act="nextq">Järgmine küsimus</button></div>`:''}</div>
+  </div><div class="panel">
+   <p class="stars">⭐ ${Q.stars}</p>
+   <p>${T(`Vastatud: ${Q.total} · kohe õigesti: ${Q.first}`,`Отвечено: ${Q.total} · сразу верно: ${Q.first}`)}</p>
+   ${legend()}
+   <p style="color:var(--muted)">${T('Abi: vaata „Nimetused“ ja „Kuidas tekib sool“.','Помощь: смотри «Названия» и «Как образуется соль».')}</p>
+  </div></div>`;
+};
+
+/* --- cheat sheet --- */
+V.meelespea=()=>`<h2>${T('Meelespea','Памятка')}</h2>
+<div class="grid4">
+ <div class="ccard c-ox"><h3>Oksiid</h3><p class="pat"><span class="k-m">element</span> + <span class="k-o">O</span></p><p>${T('…oksiid; mittemetallil di-, tri-, penta-')}</p><p>${pHTML(F(moxide('Fe3')).parts)} raud(III)oksiid</p></div>
+ <div class="ccard c-ac"><h3>Hape</h3><p class="pat"><span class="k-h">H</span> + <span class="k-an">happeanioon</span></p><p>${T('lakmus punane, pH &lt; 7')}</p><p>${pHTML(acid('HNO3').parts)} lämmastikhape</p></div>
+ <div class="ccard c-ba"><h3>Alus</h3><p class="pat"><span class="k-m">metall</span> + <span class="k-oh">OH</span></p><p>${T('…hüdroksiid; fenoolftaleiin vaarikapunane, pH &gt; 7')}</p><p>${pHTML(base('K').parts)} kaaliumhüdroksiid</p></div>
+ <div class="ccard c-sa"><h3>Sool</h3><p class="pat"><span class="k-m">metall</span> + <span class="k-an">happeanioon</span></p><p>${T('metalli nimi + kloriid / sulfaat / nitraat / karbonaat / fosfaat')}</p><p>${pHTML(F(saltA('Mg','H2SO4')).parts)} magneesiumsulfaat</p></div>
+</div>
+<div class="panel" style="margin-top:1rem"><h3>${T('Sool tekib, kui reageerivad:','Соль образуется, когда реагируют:')}</h3>
+ <table class="t">${Object.values(WAYS).map(w=>`<tr><td style="width:2.5rem;font-weight:800">${w.n}</td><td><b>${w.t}</b></td><td>→ sool${w.other!=='–'?' + '+w.other:''}</td></tr>`).join('')}</table>
+ <div class="btns noprint"><button class="btn alt" data-act="print">Prindi meelespea</button></div>
+</div>`;
+
+/* ---------- render & events ---------- */
+const stage=document.getElementById('stage');
+function render(focus){
+  stage.innerHTML=V[S.view]();
+  document.getElementById('steps').innerHTML=VIEWS.map((v,i)=>`<button data-act="go" data-v="${v.id}" ${v.id===S.view?'aria-current="step"':''}><b>${i}</b>${v.name}</button>`).join('');
+  const idx=VIEWS.findIndex(v=>v.id===S.view);
+  document.getElementById('prevBtn').disabled=idx===0; document.getElementById('nextBtn').disabled=idx===VIEWS.length-1;
+  document.getElementById('where').textContent=`${idx} / ${VIEWS.length-1}`;
+  if(focus){stage.focus({preventScroll:true});window.scrollTo({top:0});const cur=document.querySelector('.steps [aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});}
+}
+function go(id){ if(!VIEWS.some(v=>v.id===id)) id='start'; S.view=id; if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id); render(true); }
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act, k=b.dataset.k;
+  if(a==='go') return go(b.dataset.v);
+  if(a==='tunne'){S.tunne=b.dataset.f;S.tunneStep=0;return render();}
+  if(a==='tstep'){S.tunneStep++;return render();}
+  if(a==='treset'){S.tunneStep=0;return render();}
+  if(a==='ntab'){S.nTab=k;return render();}
+  if(a==='nm'){S.nMetal=k;return render();}
+  if(a==='na'){S.nAcid=k;return render();}
+  if(a==='otab'){S.oTab=k;return render();}
+  if(a==='ind'){S.ind=k;return render();}
+  if(a==='way'){S.way=k;S.A=WAYS[k].A[0];S.B=WAYS[k].B[0];S.st=0;return render();}
+  if(a==='selA'){S.A=k;S.st=0;return render();}
+  if(a==='selB'){S.B=k;S.st=0;return render();}
+  if(a==='sstep'){S.st=Math.min(4,S.st+1);return render();}
+  if(a==='sreset'){S.st=0;return render();}
+  if(a==='randrx'){const W=WAYS[S.way];S.A=pick(W.A);S.B=pick(W.B);S.st=0;return render();}
+  if(a==='ans'){const Q=S.q,o=Q.cur.opts[+b.dataset.i]; if(o.ok){Q.solved=true;Q.total++;Q.stars++;if(Q.tries===0)Q.first++;} else {Q.tries++;Q.hint=true;Q.wrong.add(+b.dataset.i);} return render();}
+  if(a==='nextq'){Object.assign(S.q,{cur:genQ(),tries:0,wrong:new Set(),hint:false,solved:false});return render();}
+  if(a==='print') return window.print();
+});
+document.getElementById('prevBtn').addEventListener('click',()=>{const i=VIEWS.findIndex(v=>v.id===S.view);if(i>0)go(VIEWS[i-1].id);});
+document.getElementById('nextBtn').addEventListener('click',()=>{const i=VIEWS.findIndex(v=>v.id===S.view);if(i<VIEWS.length-1)go(VIEWS[i+1].id);});
+function syncTools(){document.getElementById('bigBtn').setAttribute('aria-pressed',root.classList.contains('big'));document.getElementById('ruBtn').setAttribute('aria-pressed',root.classList.contains('lang-ru'));}
+document.getElementById('bigBtn').addEventListener('click',()=>{root.classList.toggle('big');try{localStorage.setItem('as-big',root.classList.contains('big')?'1':'0')}catch(e){}syncTools();});
+document.getElementById('ruBtn').addEventListener('click',()=>{root.classList.toggle('lang-ru');try{localStorage.setItem('as-ru',root.classList.contains('lang-ru')?'1':'0')}catch(e){}syncTools();});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==S.view)go(h);});
+syncTools();
+const h0=location.hash.slice(1); S.view=VIEWS.some(v=>v.id===h0)?h0:'start'; S.tunneStep=0; render(false);
+})();
+</script>
+</body>
+</html>

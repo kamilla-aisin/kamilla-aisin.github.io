@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professor Lahuse labor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: mänguline põgenemistoa-kvest, aga keemia on täpne – 9. klass, asendustund
+   IDEA: labori uks 5-osalise koodilukuga; iga lahendatud etapp avab ühe numbriluku
+   PICTURE: ukse koodipaneel 5 lahtriga, mis täituvad; lõpus uks avaneb
+   COLOUR+TYPE: sari „keemia“ – tumesinine #1B2A3A, birjuus #0F7480, oranž #D99A1E; Nunito
+   LAYOUT: telefon esikohal (üks telefon grupi kohta): üks veerg, etapi kaart, all vastuseväli */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F7F6F1,#141d28);--ink:light-dark(#1B2A3A,#e8edf2);--mut:light-dark(#5b6675,#a9b4c0);
+  --teal:light-dark(#0F7480,#5fc0c8);--navy:#1B2A3A;--orange:#D99A1E;--red:light-dark(#C0392B,#e8796c);
+  --pan:light-dark(#E9EEF1,#1c2836);--card:light-dark(#FDFDFB,#22303f);--line:light-dark(#D5DCE2,#33465a);
+  --yel:light-dark(#FBEFD9,#3a3020);--ok:light-dark(#e3f1f2,#173a3f);--bad:light-dark(#f8e3e0,#3e2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:26px max(5vw,16px) 22px}
+.wrap{max-width:760px;margin:auto}
+.eye{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+header .eye{color:#7FC7D0}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:0 0 8px;font-weight:800}
+.story{color:#C8D1DA;margin:0 0 18px}
+.door{background:#22374C;border:3px solid #7FC7D0;border-radius:18px;padding:14px 14px 12px}
+.door p{margin:0 0 10px;color:#C8D1DA;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.slot{background:#142131;border:2px solid #3A5068;border-radius:12px;min-height:62px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(16px,4.5vw,22px);color:#5d7590;line-height:1.1;padding:4px}
+.slot small{display:block;font-size:11px;font-weight:700;color:#8A9BB0}
+.slot.on{background:#0F7480;border-color:#7FC7D0;color:#fff;animation:pop .45s}
+.slot.on small{color:#cfe9ec}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+</style>
+<header>
+  <div class="wrap">
+    <p class="eye">Keemia · 9. klass · kvest</p>
+    <h1>Professor Lahuse labor</h1>
+    <p class="story">Professor Lahus kadus laborist ja jättis maha ainult märkmed. Labori ukse avamiseks on vaja 5-osalist koodi – iga etapi võtmevastus on üks osa koodist.</p>
+    <div class="door" aria-label="Labori ukse kood">
+      <p><span id="doorstate">Labori uks · lukus</span><span id="who"></span></p>
+      <div class="slots" id="slots"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding:22px max(5vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:16px;padding:20px}
+h2{font-size:26px;line-height:1.15;margin:0 0 12px;font-weight:800}
+.note{background:var(--yel);border-left:5px solid var(--orange);border-radius:10px;padding:12px 14px;margin:0 0 16px}
+.note b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tasks{margin:0 0 16px;padding-left:24px}.tasks li{margin:0 0 12px}
+.tasks li.key{background:var(--pan);border-radius:10px;padding:10px 12px;margin-left:-12px;list-style-position:inside;padding-left:12px}
+.tag{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:800;border-radius:20px;padding:2px 10px;margin-left:4px;white-space:nowrap}
+details.hint{background:var(--pan);border-radius:10px;padding:10px 14px;margin:0 0 16px}
+details.hint summary{cursor:pointer;font-weight:700}
+details.hint p{margin:8px 0 0}
+.ans{background:var(--pan);border-radius:14px;padding:16px}
+.ans label{display:block;font-weight:800;margin-bottom:8px}
+.inrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.inrow input{font-size:22px;font-weight:700;width:150px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:52px}
+.unit{font-weight:700;color:var(--mut)}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:12px 20px;min-height:52px;font-weight:800}
+.btn.alt{background:var(--pan);color:var(--ink)}
+.msg{margin-top:12px;border-radius:10px;padding:10px 14px;min-height:24px}
+.msg:empty{display:none}
+.msg.ok{background:var(--ok);border-left:5px solid var(--teal)}
+.msg.bad{background:var(--bad);border-left:5px solid var(--red)}
+.tries{font-size:14px;color:var(--mut);margin:10px 0 0}
+table{border-collapse:collapse;width:100%;margin:6px 0 4px;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right}
+th{background:var(--pan);font-weight:700}
+td input{width:100%;max-width:90px;font-size:16px;padding:6px;border-radius:8px;border:2px solid var(--line);background:var(--card);text-align:right}
+td input.good{border-color:var(--teal);background:var(--ok)}
+.small{font-size:14px;color:var(--mut)}
+textarea{width:100%;min-height:96px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:10px;font-size:16px}
+.names input{width:100%;font-size:18px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);margin-bottom:8px;min-height:50px}
+.break{text-align:center;border-top-color:var(--orange)}
+.break .big{font-size:56px;font-weight:800;line-height:1;color:var(--orange)}
+.final{border-top-color:var(--orange)}
+.code{font-size:clamp(26px,8vw,40px);font-weight:800;letter-spacing:.04em;text-align:center;background:var(--navy);color:#fff;border-radius:14px;padding:14px;margin:12px 0}
+.stats{width:100%;font-size:15px}.stats td,.stats th{text-align:left}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--mut)}
+.linkbtn{border:0;background:none;color:var(--mut);text-decoration:underline;padding:8px 0;min-height:44px}
+</style>
+<main><div class="wrap">
+  <div id="view" aria-live="polite"></div>
+  <div class="foot"><span>Lahendage kõik ülesanded vihikusse: andmed, valem, lahendus, vastus. Siia kirjutage ainult võtmevastus.</span>
+    <button class="linkbtn" id="reset">Alusta otsast</button></div>
+</div></main>
+
+<script>
+{
+// ---------- andmed ----------
+// võtmevastused on räsitud, et neid lähtekoodist kohe välja ei loeks
+const H=s=>{let x=2166136261;for(const c of 'lahus|'+s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x.toString(36)};
+const STAGES=[
+ {t:'1. etapp: Lahuse mass',sub:'soojendus',
+  note:'m(lahus) = m(lahusti) + m(lahustunud aine)',
+  tasks:['Professor lahustas 180 g vees 20 g suhkrut. Kui suur on lahuse mass?',
+         'Laual on 250 g soolalahust, milles on 30 g soola. Mitu grammi vett on lahuses?'],
+  key:0,ask:'Võtmevastus: lahuse mass ülesandes 1',unit:'g',keys:['o8d2ko'],show:'200 g',
+  hint:'Lahus = lahusti + aine.'},
+ {t:'2. etapp: Massiprotsent ja seaduspära',
+  note:'p = m(aine) : m(lahus) · 100%  ehk vastavus: m(lahus) – 100%, m(aine) – p',
+  tasks:['Arvuta 1. etapi suhkrulahuse (200 g, 20 g suhkrut) massiprotsent.',
+         'Mitu grammi soola on 300 g 15%-lises lahuses?',
+         'Uuri seaduspära. Professor lahustas iga kord 20 g soola. Täida tabel (ka vihikusse). Mis juhtub massiprotsendiga, kui lahuse mass suureneb 2 korda, aga aine mass jääb samaks? Mis on p viimases reas?'],
+  table:true,key:2,ask:'Võtmevastus: p tabeli viimases reas',unit:'%',keys:['1osngjx'],show:'5%',
+  hint:'Massiprotsent arvutatakse alati lahuse massist, mitte vee massist.'},
+ {t:'3. etapp: Tihedus mängu!',
+  note:'ρ = m : V,  m = ρ · V,  V = m : ρ   (ρ – g/cm³, m – g, V – cm³). Vedelikku on lihtsam mõõta mõõtesilindriga kui kaaluda.',
+  tasks:['Kolvis on 500 cm³ lahust tihedusega 1,2 g/cm³. Kui suur on lahuse mass?',
+         'Professor tegi puhkusel 200 cm³ ookeanivee proovi. Ookeanivee tihedus on 1,03 g/cm³ ja soolasisaldus 3,5%. Mitu grammi soola saab proovi aurustamisel?',
+         'Professor tahab valmistada 25%-list lahust, kasutades 50 g ainet. Lahuse tihedus on 1,25 g/cm³. Kui suure ruumalaga kolbi ta vajab?'],
+  key:2,ask:'Võtmevastus: kolvi ruumala',unit:'cm³',keys:['6op79b'],show:'160 cm³',
+  hint:'Ülesandes 3 leia kõigepealt lahuse mass (vastavusega), siis ruumala.',breakAfter:true},
+ {t:'4. etapp: Küllastunud või küllastumata?',
+  note:'Lahustuvus näitab, mitu grammi ainet lahustub antud temperatuuril maksimaalselt 100 g vees. Küllastumata lahuses saab ainet veel lahustada, küllastunud lahuses enam mitte. NaCl lahustuvus 20 °C juures on 36 g / 100 g vees.',
+  tasks:['Professor lisas 20 °C juures 100 g veele 30 g NaCl. Kas lahus on küllastunud või küllastumata? Mitu grammi NaCl saaks veel lahustada?',
+         '50 g veele (20 °C) lisati 20 g NaCl. Kas kõik lahustub? Mitu grammi jääb anuma põhja?',
+         'Mitu grammi NaCl lahustub maksimaalselt 250 g vees temperatuuril 20 °C?'],
+  key:2,ask:'Võtmevastus: NaCl mass 250 g vees',unit:'g',keys:['199jyzf'],show:'90 g',
+  hint:'Kui vett on 2 korda vähem kui 100 g, lahustub ka ainet 2 korda vähem.'},
+ {t:'5. etapp: Lahustuvuskõverad',
+  note:'Avage õpikus lahustuvuskõverate joonis (teema „Ainete lahustuvus vees“).',
+  tasks:['Leidke graafikult NaNO₃ lahustuvus temperatuuril 50 °C. Kirjutage, kuidas te selle leidsite.',
+         'Mitu grammi NaNO₃ lahustub 150 g vees temperatuuril 50 °C?',
+         'Milliste ainete lahustuvus temperatuuri tõustes väheneb? Mis ained need on ja kuidas on need graafikul märgitud?',
+         'Arvutage temperatuuril 50 °C küllastunud NaNO₃ lahuse massiprotsent (ümardage täisarvuni).'],
+  key:3,ask:'Võtmevastus: küllastunud NaNO₃ lahuse massiprotsent',unit:'%',keys:['1c2m94d','1bsmnfe'],round:true,show:'53%',
+  hint:'Küllastunud lahuses on 100 g vett ja nii palju ainet, kui graafik näitab. Lahuse mass = vesi + aine.'}];
+const CODE=['200','5','160','90','53'];
+
+// ---------- olek (salvestub selles brauseris, kui võimalik) ----------
+const KEY='prof-lahus-kvest-v1';
+let S=load()||fresh();
+function fresh(){return {names:[],start:null,stage:-1,solved:[],tries:[0,0,0,0,0],onBreak:false,six:['',''],end:null}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const $=s=>document.querySelector(s);
+const el=(tag,props={},kids=[])=>{const e=document.createElement(tag);for(const k in props){const v=props[k];if(k==='text')e.textContent=v;else if(k==='cls')e.className=v;else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v)}kids.forEach(c=>c&&e.append(c));return e};
+const num=s=>{const m=String(s).replace(/\s/g,'').match(/-?\d+(?:[.,]\d+)?/);return m?Number(m[0].replace(',','.')):null};
+const clock=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+
+// ---------- uks ----------
+function drawDoor(){
+  const box=$('#slots');box.replaceChildren();
+  CODE.forEach((c,i)=>{const on=S.solved.includes(i);box.append(el('div',{cls:'slot'+(on?' on':'')},[document.createTextNode(on?c:'?'),el('small',{text:(i+1)+'. osa'})]))});
+  $('#who').textContent=S.names.length?S.names.join(', '):'';
+  $('#doorstate').textContent=S.end?'Labori uks · avatud':'Labori uks · lukus';
+}
+
+// ---------- vaated ----------
+function render(){
+  drawDoor();const v=$('#view');v.replaceChildren();
+  if(S.stage<0)return v.append(startView());
+  if(S.onBreak)return v.append(breakView());
+  if(S.stage<5)return v.append(stageView(S.stage));
+  if(!S.end)return v.append(sixView());
+  v.append(finalView());
+}
+function startView(){
+  const c=el('section',{cls:'card'});
+  c.append(el('p',{cls:'eye',text:'Alustame'}),el('h2',{text:'Kes on teie grupis?'}),
+    el('p',{text:'Grupis on 2–3 õpilast, üks telefon ja igaühel oma vihik. Kvestis on 6 etappi, iga järgmine on raskem. Järgmine etapp avaneb alles siis, kui võtmevastus on õige.'}));
+  const box=el('div',{cls:'names'});
+  [1,2,3].forEach(i=>box.append(el('input',{type:'text',placeholder:i+'. õpilase nimi'+(i===3?' (kui on)':''),'aria-label':i+'. õpilase nimi',autocomplete:'off'})));
+  const msg=el('div',{cls:'msg'});
+  const go=el('button',{cls:'btn',text:'Ava esimene etapp →'});
+  go.addEventListener('click',()=>{
+    const n=[...box.querySelectorAll('input')].map(x=>x.value.trim()).filter(Boolean);
+    if(n.length<1){msg.className='msg bad';msg.textContent='Kirjutage vähemalt üks nimi.';return}
+    S.names=n;S.start=Date.now();S.stage=0;save();render();window.scrollTo({top:0});
+  });
+  c.append(box,go,msg);return c;
+}
+function stageView(i){
+  const st=STAGES[i],c=el('section',{cls:'card'});
+  c.append(el('p',{cls:'eye',text:`Etapp ${i+1} / 6`+(st.sub?' · '+st.sub:'')}),el('h2',{text:st.t}),
+    el('div',{cls:'note'},[el('b',{text:'Meeldetuletus'}),document.createTextNode(st.note)]));
+  const ol=el('ol',{cls:'tasks'});
+  st.tasks.forEach((t,k)=>{const li=el('li',{cls:k===st.key?'key':''},[document.createTextNode(t)]);if(k===st.key)li.append(el('span',{cls:'tag',text:'→ võtmevastus'}));ol.append(li)});
+  c.append(ol);if(st.table)c.append(tableEl());
+  c.append(el('details',{cls:'hint'},[el('summary',{text:'Vihje'}),el('p',{text:st.hint})]));
+  const inp=el('input',{type:'text',inputmode:'decimal',autocomplete:'off',id:'key'+i});
+  const msg=el('div',{cls:'msg'}),btn=el('button',{cls:'btn',text:'Kontrolli'});
+  const tries=el('p',{cls:'tries',text:S.tries[i]?`Katseid: ${S.tries[i]}`:''});
+  const check=()=>{
+    const v=num(inp.value);
+    if(v===null){msg.className='msg bad';msg.textContent='Kirjutage ainult arv (ilma ühikuta), näiteks 12,5.';return}
+    S.tries[i]++;tries.textContent=`Katseid: ${S.tries[i]}`;
+    const cand=st.round?String(Math.round(v)):String(Math.round(v*1000)/1000);
+    if(st.keys.includes(H(cand))){
+      S.solved.push(i);S.stage=i+1;if(st.breakAfter)S.onBreak=true;save();
+      msg.className='msg ok';msg.textContent=`Õige! ${i+1}. koodiosa on avatud.`;drawDoor();
+      btn.disabled=true;inp.disabled=true;
+      const nx=el('button',{cls:'btn',text:st.breakAfter?'Edasi →':'Järgmine etapp →',style:'margin-top:12px'});
+      nx.addEventListener('click',()=>{render();window.scrollTo({top:0})});msg.after(nx);nx.focus();
+    }else{msg.className='msg bad';msg.textContent=S.tries[i]>=3?'Vale vastus. Avage vihje, kontrollige ühikuid ja arvutust – vajadusel vaadake õpikust.':'Vale vastus, kontrollige arvutust!';save()}
+  };
+  btn.addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  c.append(el('div',{cls:'ans'},[el('label',{for:'key'+i,text:st.ask}),el('div',{cls:'inrow'},[inp,el('span',{cls:'unit',text:st.unit}),btn]),msg,tries]));
+  return c;
+}
+function tableEl(){
+  // täidetav tabel: kontrollib jooksvalt, kuid ei ava etappi
+  const rows=[[80,100,20],[180,200,10],[380,400,5]];
+  const t=el('table'),hd=el('tr');['m(aine), g','m(vesi), g','m(lahus), g','p, %'].forEach(h=>hd.append(el('th',{text:h})));t.append(el('thead',{},[hd]));
+  const tb=el('tbody');
+  rows.forEach(r=>{const tr=el('tr');tr.append(el('td',{text:'20'}),el('td',{text:String(r[0])}));
+    [r[1],r[2]].forEach(want=>{const inp=el('input',{type:'text',inputmode:'decimal','aria-label':'tabeli lahter',autocomplete:'off'});
+      inp.addEventListener('input',()=>inp.classList.toggle('good',num(inp.value)===want));tr.append(el('td',{},[inp]))});tb.append(tr)});
+  t.append(tb);
+  return el('div',{style:'margin:0 0 16px'},[t,el('p',{cls:'small',text:'Õige lahter muutub roheliseks. Viimase rea p on võtmevastus.'})]);
+}
+function breakView(){
+  const c=el('section',{cls:'card break'});
+  c.append(el('div',{cls:'big',text:'5 min'}),el('p',{cls:'eye',text:'Vahepeatus'}),el('h2',{text:'Liikumispaus!'}),
+    el('p',{text:'Tõuske püsti, sirutage end, joonistage õhku vee molekul H₂O. Kui õpetaja ütleb, jätkake 4. etapiga.'}));
+  const b=el('button',{cls:'btn',text:'Jätkame →'});b.addEventListener('click',()=>{S.onBreak=false;save();render();window.scrollTo({top:0})});
+  c.append(b);return c;
+}
+function sixView(){
+  const c=el('section',{cls:'card final'});
+  c.append(el('p',{cls:'eye',text:'Etapp 6 / 6 · lõpuülesanne'}),el('h2',{text:'Kas professor eksis?'}),
+    el('div',{cls:'note'},[el('b',{text:'Professori märkmikust'}),document.createTextNode('„Valmistasin temperatuuril 50 °C 60%-lise NaNO₃ lahuse.“')]));
+  const q=['1. Kas see on võimalik? Põhjendage 5. etapi tulemuse abil.','2. Mida peaks professor tegema, et saada kontsentreeritum NaNO₃ lahus?'];
+  q.forEach((t,k)=>{const ta=el('textarea',{'aria-label':t});ta.value=S.six[k]||'';ta.addEventListener('input',()=>{S.six[k]=ta.value;save()});
+    c.append(el('p',{style:'font-weight:700;margin:14px 0 6px',text:t}),ta)});
+  c.append(el('p',{cls:'small',text:'Kirjutage vastused ka vihikusse.'}));
+  const inp=el('input',{type:'text',autocomplete:'off',id:'code',style:'width:100%;max-width:340px'}),msg=el('div',{cls:'msg'}),btn=el('button',{cls:'btn',text:'Ava uks'});
+  const open=()=>{
+    if(S.six.some(x=>!x||x.trim().length<10)){msg.className='msg bad';msg.textContent='Vastake enne mõlemale küsimusele (paari lausega).';return}
+    const parts=(inp.value.match(/\d+/g)||[]);
+    if(parts.join('-')===CODE.join('-')){S.end=Date.now();save();render();window.scrollTo({top:0})}
+    else{msg.className='msg bad';msg.textContent='Kood on vale – kontrollige oma võtmevastuseid vihikus!'}
+  };
+  btn.addEventListener('click',open);inp.addEventListener('keydown',e=>{if(e.key==='Enter')open()});
+  c.append(el('div',{cls:'ans',style:'margin-top:16px'},[el('label',{for:'code',text:'Sisestage labori ukse kood: kõik 5 võtmevastust järjest'}),el('div',{cls:'inrow'},[inp,btn]),msg]));
+  return c;
+}
+function finalView(){
+  const c=el('section',{cls:'card final'});
+  c.append(el('div',{style:'text-align:center',html:'<svg width="86" height="86" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28V18a12 12 0 0 1 23-5" fill="none" stroke="#0F7480" stroke-width="6" stroke-linecap="round"/><rect x="10" y="28" width="44" height="30" rx="7" fill="#D99A1E"/><circle cx="32" cy="42" r="5" fill="#1B2A3A"/></svg>'}),el('p',{cls:'eye',style:'text-align:center',text:'Labor on avatud!'}),
+    el('h2',{style:'text-align:center',text:'Uks on lahti – tubli töö!'}),
+    el('div',{cls:'code',text:CODE.join(' – ')}),
+    el('p',{style:'text-align:center;font-weight:700',text:`Kirjutage vihikusse lõppkood ja kellaaeg: ${clock(S.end)}`}));
+  const t=el('table',{cls:'stats'});
+  t.append(el('tr',{},[el('th',{text:'Grupp'}),el('td',{text:S.names.join(', ')})]),
+    el('tr',{},[el('th',{text:'Algus – lõpp'}),el('td',{text:`${clock(S.start)} – ${clock(S.end)} (${Math.max(1,Math.round((S.end-S.start)/60000))} min)`})]),
+    el('tr',{},[el('th',{text:'Katseid etappides 1–5'}),el('td',{text:S.tries.join(' · ')})]));
+  c.append(t,el('div',{cls:'note',style:'margin-top:16px'},[el('b',{text:'Lõpetasite varem?'}),
+    document.createTextNode('Jätkake töövihikus lahustuvuskõvera ülesandega – graafik ja 12 küsimust (teema „Ainete lahustuvus vees“, umbes lk 21).')]));
+  return c;
+}
+
+// ---------- otsast alustamine (kahe sammuga, ilma hüpikaknata) ----------
+let armed=false;
+$('#reset').addEventListener('click',()=>{
+  if(!armed){armed=true;$('#reset').textContent='Kindel? Kogu edasiminek kustub – vajuta uuesti';setTimeout(()=>{armed=false;$('#reset').textContent='Alusta otsast'},4000);return}
+  armed=false;$('#reset').textContent='Alusta otsast';S=fresh();save();render();window.scrollTo({top:0});
+});
+render();
+}
+</script>
+</body>
+</html>
