@@ -22,8 +22,13 @@
     .filter-btn { border: 2px solid #0072ce; background: #fff; color: #0072ce; padding: 7px 14px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
     .filter-btn:hover, .filter-btn.active { background: #0072ce; color: #fff; }
     
-    /* Teemade kaardid */
+    /* Teemade kaardid ja alajaotused */
     .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-bottom: 35px; }
+    
+    .section-divider { grid-column: 1 / -1; background: #eef6fc; border-left: 5px solid #10b981; padding: 12px 18px; border-radius: 8px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .section-divider h2 { margin: 0; font-size: 1.2rem; color: #065f46; }
+    .section-divider span { font-size: 0.85rem; font-weight: 700; color: #047857; background: #d1fae5; padding: 3px 10px; border-radius: 12px; }
+
     .topic-card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-top: 4px solid #0072ce; display: flex; flex-direction: column; justify-content: space-between; }
     .topic-card.keemia { border-top-color: #10b981; }
     .topic-card.fuusika { border-top-color: #3b82f6; }
@@ -36,12 +41,15 @@
     .badge-fuusika { background: #dbeafe; color: #1e40af; }
     .badge-special { background: #ede9fe; color: #5b21b6; }
     .badge-klass { background: #f3f4f6; color: #374151; }
+    .badge-sim { background: #e0f2fe; color: #0369a1; }
     .badge-wip { background: #fef3c7; color: #92400e; }
     
     .topic-card h3 { margin: 0 0 10px 0; font-size: 1.15rem; }
     .topic-card p { margin: 0 0 15px 0; font-size: 0.95rem; color: #555; }
     .btn-open { display: inline-block; text-align: center; text-decoration: none; background: #f3f4f6; color: #111; padding: 8px 12px; border-radius: 6px; font-weight: 600; transition: 0.2s; }
     .btn-open:hover { background: #e5e7eb; }
+    .btn-sim { background: #eef6fc; color: #005bb5; }
+    .btn-sim:hover { background: #dbeafe; }
     .btn-disabled { display: inline-block; text-align: center; background: #e2e8f0; color: #64748b; padding: 8px 12px; border-radius: 6px; font-weight: 600; cursor: default; }
 
     /* Autorist sektsioon */
@@ -55,9 +63,6 @@
     .contact-box { background: #eef6fc; padding: 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
     .btn-mail { background: #0072ce; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; }
     .btn-mail:hover { background: #005bb5; }
-
-    /* Jalus */
-    footer { text-align: center; color: #666; font-size: 0.9rem; padding: 15px 0; }
   </style>
 </head>
 <body>
@@ -88,8 +93,8 @@
     </div>
 
     <div class="library-grid">
-     <!-- 1. KEEMIA 8. KLASS -->
-      <div class="topic-card keemia" data-category="keemia-8">
+      <!-- 1. KEEMIA 8. KLASS -->
+      <div class="topic-card keemia filter-item" data-category="keemia-8">
         <div>
           <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">8. klass</span></div>
           <h3>1. Millega tegeleb keemia? Labor, reaktsioonid ja lahused</h3>
@@ -98,7 +103,7 @@
         <a href="keemia8_sissejuhatus.html" class="btn-open">Ava materjalid →</a>
       </div>
 
-      <div class="topic-card keemia" data-category="keemia-8">
+      <div class="topic-card keemia filter-item" data-category="keemia-8">
         <div>
           <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">8. klass</span></div>
           <h3>2. Aatomi ehitus ja perioodilisustabel</h3>
@@ -107,7 +112,7 @@
         <a href="keemia8_aatom.html" class="btn-open">Ava materjalid →</a>
       </div>
 
-      <div class="topic-card keemia" data-category="keemia-8">
+      <div class="topic-card keemia filter-item" data-category="keemia-8">
         <div>
           <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">8. klass</span></div>
           <h3>3. Lihtained, liitained ja segud. Metallid ja mittemetallid</h3>
@@ -116,7 +121,7 @@
         <a href="keemia8_ained.html" class="btn-open">Ava materjalid →</a>
       </div>
 
-      <div class="topic-card keemia" data-category="keemia-8">
+      <div class="topic-card keemia filter-item" data-category="keemia-8">
         <div>
           <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">8. klass</span></div>
           <h3>4. Keemiline side (kovalentne, iooniline ja metalliline)</h3>
@@ -125,18 +130,101 @@
         <a href="keemia8_side.html" class="btn-open">Ava materjalid →</a>
       </div>
 
-      <!-- 2. KEEMIA 9. KLASS -->
-      <div class="topic-card keemia" data-category="keemia-9">
+      <!-- 2. KEEMIA 9. KLASS — ALATEEMA 1: ANORGAANILISED AINED -->
+      <div class="section-divider filter-item" data-category="keemia-9">
+        <h2>🧪 1. Anorgaanilised ained</h2>
+        <span>Keemia 9. klass</span>
+      </div>
+
+      <div class="topic-card keemia filter-item" data-category="keemia-9">
         <div>
           <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">9. klass</span></div>
-          <h3>Anorgaaniliste ainete põhiklassid</h3>
+          <h3>Anorgaaniliste ainete põhiklassid (ülevaade)</h3>
           <p>Oksiidid, happed, alused ja soolad ning nendevahelised seosed.</p>
         </div>
         <a href="keemia9_klassid.html" class="btn-open">Ava materjalid →</a>
       </div>
 
+      <div class="topic-card keemia filter-item" data-category="keemia-9">
+        <div>
+          <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">9. klass</span><span class="badge badge-klass">📄 Esitlus (PDF)</span></div>
+          <h3>Oksiidid: nimetamine, valemid ja tüüpreaktsioonid</h3>
+          <p>Aluselised ja happelised oksiidid, rist-rästi meetod, kreeka eesliited ja reaktsioonivõrrandid.</p>
+        </div>
+        <a href="keemia9_oksiidid_keemia.pdf" target="_blank" class="btn-open">Ava PDF-esitlus →</a>
+      </div>
+
+      <div class="topic-card keemia filter-item" data-category="keemia-9">
+        <div>
+          <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">9. klass</span><span class="badge badge-klass">📄 Esitlus (PDF)</span></div>
+          <h3>Hapete keemilised omadused</h3>
+          <p>Tugevad ja nõrgad happed, pH ning reaktsioonid aluste, metallide ja aluseliste oksiididega.</p>
+        </div>
+        <a href="keemia9_happed_keemia.pdf" target="_blank" class="btn-open">Ava PDF-esitlus →</a>
+      </div>
+
+      <div class="topic-card keemia filter-item" data-category="keemia-9">
+        <div>
+          <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">9. klass</span><span class="badge badge-sim">📝 Tunnikontroll</span></div>
+          <h3>Tunnikontroll: Hapete keemilised omadused</h3>
+          <p>Interaktiivsed enesekontrolli ülesanded ja reaktsioonivõrrandid hapete teema kinnistamiseks.</p>
+        </div>
+        <a href="sim_tunnikontroll_haped.html" class="btn-open btn-sim">Alusta tunnikontrolli →</a>
+      </div>
+
+      <div class="topic-card keemia filter-item" data-category="keemia-9">
+        <div>
+          <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">9. klass</span><span class="badge badge-klass">📄 Esitlus (PDF)</span></div>
+          <h3>Aluste liigitamine ja keemilised omadused</h3>
+          <p>Tugevad alused ehk leelised ja rasklahustuvad hüdroksiidid, ohutus ning reaktsioonid.</p>
+        </div>
+        <a href="keemia9_alused_keemia.pdf" target="_blank" class="btn-open">Ava PDF-esitlus →</a>
+      </div>
+
+      <div class="topic-card keemia filter-item" data-category="keemia-9">
+        <div>
+          <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">9. klass</span><span class="badge badge-klass">📄 Esitlus (PDF)</span></div>
+          <h3>Kordamine: Anorgaanilised ained ja soolade saamine</h3>
+          <p>Seosed aineklasside vahel, soola valemi koostamine, võrrandite tasakaalustamine ja harjutused.</p>
+        </div>
+        <a href="keemia9_kordamine_soolad_keemia.pdf" target="_blank" class="btn-open">Ava PDF-esitlus →</a>
+      </div>
+
+      <div class="topic-card keemia filter-item" data-category="keemia-9">
+        <div>
+          <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">9. klass</span><span class="badge badge-sim">🎮 Simulatsioon</span></div>
+          <h3>Simulatsioon: Anorgaaniliste ainete põhiklassid ja soolad</h3>
+          <p>Ainete äratundmine, nimetamine, indikaatorid, soolade saamise 6 viisi ja harjutusülesanded.</p>
+        </div>
+        <a href="sim_anorgaaniline_sool.html" class="btn-open btn-sim">Ava simulatsioon →</a>
+      </div>
+
+      <!-- 2. KEEMIA 9. KLASS — ALATEEMA 2: LAHUSED -->
+      <div class="section-divider filter-item" data-category="keemia-9">
+        <h2>💧 2. Lahused ja lahustuvus</h2>
+        <span>Keemia 9. klass</span>
+      </div>
+
+      <div class="topic-card keemia filter-item" data-category="keemia-9">
+        <div>
+          <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">9. klass</span><span class="badge badge-sim">🎮 Simulatsioon</span></div>
+          <h3>Simulatsioon: Lahustuvus ja lahustuvuskõverad</h3>
+          <p>Küllastunud ja küllastumata lahus, lahuse jahutamine, kristallide teke ja graafiku lugemine.</p>
+        </div>
+        <a href="sim_lahustuvus.html" class="btn-open btn-sim">Ava simulatsioon →</a>
+      </div>
+
+      <div class="topic-card keemia filter-item" data-category="keemia-9">
+        <div>
+          <div class="badges"><span class="badge badge-keemia">Keemia</span><span class="badge badge-klass">9. klass</span><span class="badge badge-sim">🔐 Kvest / Ülesanded</span></div>
+          <h3>Kvest: Professor Lahuse labor (lahuste arvutusülesanded)</h3>
+          <p>6-etapiline põgenemistoa stiilis ülesannete lahendamine: lahuse mass, massiprotsent, tihedus ja lahustuvus.</p>
+        </div>
+        <a href="sim_professor.html" class="btn-open btn-sim">Ava kvest →</a>
+      </div>
+
       <!-- 3. FÜÜSIKA 8. KLASS -->
-      <div class="topic-card fuusika" data-category="fuusika-8">
+      <div class="topic-card fuusika filter-item" data-category="fuusika-8">
         <div>
           <div class="badges"><span class="badge badge-fuusika">Füüsika</span><span class="badge badge-klass">8. klass</span></div>
           <h3>Valgusõpetus (Optika)</h3>
@@ -146,7 +234,7 @@
       </div>
 
       <!-- 4. FÜÜSIKA 9. KLASS -->
-      <div class="topic-card fuusika" data-category="fuusika-9">
+      <div class="topic-card fuusika filter-item" data-category="fuusika-9">
         <div>
           <div class="badges"><span class="badge badge-fuusika">Füüsika</span><span class="badge badge-klass">9. klass</span></div>
           <h3>Elektriõpetus</h3>
@@ -156,7 +244,7 @@
       </div>
 
       <!-- 5. LOOV- JA UURIMISTÖÖD (Väljatöötamisel) -->
-      <div class="topic-card wip" data-category="loovtood">
+      <div class="topic-card wip filter-item" data-category="loovtood">
         <div>
           <div class="badges"><span class="badge badge-special">Loov- ja uurimistööd</span><span class="badge badge-wip">⏳ Koostamisel</span></div>
           <h3>Loov- ja uurimistööde teemad õpilastele</h3>
@@ -166,7 +254,7 @@
       </div>
 
       <!-- 6. HEV TUGI (Väljatöötamisel) -->
-      <div class="topic-card wip" data-category="hev">
+      <div class="topic-card wip filter-item" data-category="hev">
         <div>
           <div class="badges"><span class="badge badge-special">HEV tugi</span><span class="badge badge-wip">⏳ Koostamisel</span></div>
           <h3>Kohandatud materjalid ja tugikaardid</h3>
@@ -176,7 +264,7 @@
       </div>
 
       <!-- 7. SÕNASTIK / LAK (Väljatöötamisel) -->
-      <div class="topic-card wip" data-category="sonastik">
+      <div class="topic-card wip filter-item" data-category="sonastik">
         <div>
           <div class="badges"><span class="badge badge-special">Keeletundlik õpe</span><span class="badge badge-wip">⏳ Koostamisel</span></div>
           <h3>Keemia ja füüsika terminite sõnastik</h3>
@@ -223,15 +311,15 @@
     </div>
   </section>
 
- <footer style="margin-top: 40px; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.9rem; color: #555;">
-  <div>
-    <strong>© 2026 Kamilla Aisin</strong> • Tabasalu Kool • Keemia ja füüsika õpikeskkond
-  </div>
-  <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-    <a href="mailto:kamilla.aisin@gmail.com" style="color: #0072ce; text-decoration: none; font-weight: 600;">✉️ kamilla.aisin@gmail.com</a>
-    <a href="#" onclick="switchTab('about', document.querySelectorAll('.nav-btn')[1]); window.scrollTo({top: 0, behavior: 'smooth'}); return false;" style="color: #065f46; text-decoration: none; font-weight: 600;">👩‍🏫 Autorist →</a>
-  </div>
-</footer>
+  <footer style="margin-top: 40px; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.9rem; color: #555;">
+    <div>
+      <strong>© 2026 Kamilla Aisin</strong> • Tabasalu Kool • Keemia ja füüsika õpikeskkond
+    </div>
+    <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+      <a href="mailto:kamilla.aisin@gmail.com" style="color: #0072ce; text-decoration: none; font-weight: 600;">✉️ kamilla.aisin@gmail.com</a>
+      <a href="#" onclick="switchTab('about', document.querySelectorAll('.nav-btn')[1]); window.scrollTo({top: 0, behavior: 'smooth'}); return false;" style="color: #065f46; text-decoration: none; font-weight: 600;">👩‍🏫 Autorist →</a>
+    </div>
+  </footer>
 
   <script>
     function switchTab(tabName, btn) {
@@ -251,11 +339,11 @@
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      document.querySelectorAll('.topic-card').forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.style.display = 'flex';
+      document.querySelectorAll('.filter-item').forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'flex';
         } else {
-          card.style.display = 'none';
+          item.style.display = 'none';
         }
       });
     }
