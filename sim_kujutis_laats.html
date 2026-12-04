@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kujutis läätses samm-sammult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f6f8f5; --surface:#fdfdfb; --soft:#e6f1ee; --ink:#12322e; --muted:#3d5a55;
+  --teal:#0e7c6f; --on-teal:#f6f8f5; --mint:#7fd6c8; --line:#cfe3de;
+  --ray1:#c4661a; --ray2:#2f5fa8; --lens:#5aa9a0; --lens-fill:#d9efeb;
+  --pencil:#e8b923; --wood:#e9c89a; --zone:#fbe8d6;
+  --shadow:0 6px 0 rgba(18,50,46,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0f2522; --surface:#173430; --soft:#1d4a44; --ink:#eaf4f1; --muted:#b5ccc7;
+    --teal:#3fb8a6; --on-teal:#0f2522; --mint:#7fd6c8; --line:#2d5a53;
+    --ray1:#f0a060; --ray2:#86aef0; --lens:#7fd6c8; --lens-fill:#1f4f48;
+    --pencil:#e8b923; --wood:#c9a879; --zone:#4a3220;
+    --shadow:0 6px 0 rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0f2522; --surface:#173430; --soft:#1d4a44; --ink:#eaf4f1; --muted:#b5ccc7;
+  --teal:#3fb8a6; --on-teal:#0f2522; --mint:#7fd6c8; --line:#2d5a53;
+  --ray1:#f0a060; --ray2:#86aef0; --lens:#7fd6c8; --lens-fill:#1f4f48;
+  --pencil:#e8b923; --wood:#c9a879; --zone:#4a3220;
+  --shadow:0 6px 0 rgba(0,0,0,.25);
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Trebuchet MS',system-ui,sans-serif;font-size:18px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--ray1);outline-offset:3px;border-radius:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 20px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 14px}
+header h1{margin:0;font-size:clamp(22px,3vw,30px);font-weight:900}
+header p{margin:0;color:var(--muted);font-size:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tool{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;font-size:16px}
+.tool[aria-pressed="true"]{background:var(--teal);color:var(--on-teal);border-color:var(--teal)}
+nav.topics{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.topic{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:8px 14px 8px 8px;font-weight:700;font-size:15px}
+.topic .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--soft);font-weight:900}
+.topic[aria-current="true"]{border-color:var(--teal);background:var(--soft)}
+.topic[aria-current="true"] .n{background:var(--teal);color:var(--on-teal)}
+.board{background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:22px 24px 20px;box-shadow:var(--shadow)}
+.board h2{margin:0 0 4px;font-size:clamp(22px,2.6vw,30px);font-weight:900}
+.caption{display:flex;align-items:center;gap:14px;min-height:76px;margin:6px 0 14px;padding:12px 18px;border-radius:18px;background:var(--soft);font-size:clamp(19px,2.4vw,28px);font-weight:800}
+.caption .stepno{flex:none;display:inline-grid;place-items:center;min-width:48px;height:48px;padding:0 8px;border-radius:14px;background:var(--teal);color:var(--on-teal);font-size:22px}
+.stage-wrap{position:relative;width:100%;border-radius:20px;background:var(--bg);overflow:hidden}
+svg.stage{display:block;width:100%;height:auto}
+.traits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;min-height:96px}
+.trait{border:3px solid var(--line);border-radius:18px;padding:10px 14px;background:var(--surface);opacity:.35}
+.trait .k{font-size:16px;font-weight:700;color:var(--muted)}
+.trait .v{font-size:clamp(18px,2vw,24px);font-weight:900}
+.trait.on{opacity:1;border-color:var(--teal);background:var(--soft)}
+.trait.anim{animation:popin .5s ease both}
+.trait.wide{grid-column:1/-1;text-align:center}
+@keyframes popin{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.btn{border:none;border-radius:18px;padding:16px 26px;font-size:22px;font-weight:900;min-height:64px}
+.btn.back{background:var(--soft);color:var(--ink)}
+.btn.next{background:var(--teal);color:var(--on-teal);min-width:240px;box-shadow:var(--shadow)}
+.btn.again{background:transparent;border:2px solid var(--line);color:var(--muted);font-size:18px;min-height:56px;padding:12px 18px}
+.btn:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;flex:1}
+.dot{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);background:var(--surface);padding:0}
+.dot.done{background:var(--mint);border-color:var(--mint)}
+.dot.now{background:var(--teal);border-color:var(--teal);transform:scale(1.2)}
+.notes{display:none;margin-top:18px;border:2px dashed var(--line);border-radius:22px;padding:18px 22px;background:var(--surface)}
+.notes.show{display:block}
+.notes h3{margin:0 0 6px;font-size:18px;color:var(--muted)}
+.notes .stepnote{margin:0;font-size:19px;font-weight:600}
+.notes .pupil{margin:10px 0 0;padding:10px 14px;border-left:5px solid var(--teal);background:var(--soft);border-radius:0 12px 12px 0;font-size:18px}
+.notes .pupil:empty{display:none}
+.keys{margin-top:12px;color:var(--muted);font-size:15px}
+
+/* svg pieces */
+.axis{stroke:var(--muted);stroke-width:2}
+.tick{stroke:var(--ink);stroke-width:2.5}
+.ptlabel{fill:var(--ink);font-size:20px;font-weight:800;text-anchor:middle}
+.ptlabel,.raylabel,.small,.zonelabel{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.small{fill:var(--muted);font-size:15px;font-weight:700}
+.lensshape{fill:var(--lens-fill);stroke:var(--lens);stroke-width:3}
+.lensplane{stroke:var(--lens);stroke-width:1.5;stroke-dasharray:4 5}
+.pbody{fill:var(--pencil);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.ptip{fill:var(--wood);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.virt .pbody,.virt .ptip{stroke-dasharray:5 4;fill-opacity:.45}
+.zone{fill:var(--zone)}
+.zonelabel{fill:var(--ray1);font-size:17px;font-weight:800;text-anchor:middle}
+.ray{fill:none;stroke-width:3.5;stroke-linecap:round}
+.dash{fill:none;stroke-width:2.5;stroke-dasharray:8 7;stroke-linecap:round}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--dur,1s) ease-in-out forwards;animation-delay:var(--del,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fade .45s ease forwards;animation-delay:var(--del,0s)}
+@keyframes fade{to{opacity:1}}
+.grow{transform-box:view-box;transform:scaleY(0);animation:grow .8s ease-out forwards;animation-delay:var(--del,0s)}
+@keyframes grow{to{transform:scaleY(1)}}
+.ring{fill:none;stroke-width:3;opacity:0;animation:ring 1s ease-out 3;animation-delay:var(--del,0s)}
+@keyframes ring{0%{r:6px;opacity:1}100%{r:26px;opacity:0}}
+.raylabel{font-size:17px;font-weight:800}
+
+@media (prefers-reduced-motion: reduce){
+  .draw,.fade,.grow,.trait.anim{animation-duration:.01s!important;animation-delay:0s!important}
+  .ring{animation:none}
+}
+@media (max-width:700px){
+  .traits{grid-template-columns:1fr 1fr}
+  .btn.next{min-width:0;flex:1}
+  .dots{order:-1;flex-basis:100%}
+  .topic .t{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Kujutis läätses samm-sammult</h1>
+      <p>Töölehe ülesanded 1–7. Vajuta „Järgmine samm“ ja vaata, kuidas kiired joonistatakse.</p>
+    </div>
+    <div class="tools">
+      <button class="tool" id="speak" type="button">🔊 Loe ette</button>
+      <button class="tool" id="notesBtn" type="button" aria-pressed="false">Märkmed õpetajale</button>
+    </div>
+  </header>
+  <nav class="topics" id="topics" aria-label="Ülesanded"></nav>
+  <main class="board">
+    <h2 id="ttitle"></h2>
+    <div class="caption" aria-live="polite"><span class="stepno" id="stepno">1</span><span id="caption"></span></div>
+    <div class="stage-wrap">
+      <svg class="stage" id="svg" viewBox="0 0 760 400" role="img" aria-label="Läätse joonis">
+        <g id="under"></g><g id="base"></g><g id="layer"></g>
+      </svg>
+    </div>
+    <div class="traits" id="traits" aria-live="polite"></div>
+    <div class="controls">
+      <button class="btn back" id="back" type="button">◀ Tagasi</button>
+      <div class="dots" id="dots"></div>
+      <button class="btn again" id="again" type="button">↺ Uuesti</button>
+      <button class="btn next" id="next" type="button">Järgmine samm ▶</button>
+    </div>
+  </main>
+  <section class="notes" id="notes" aria-label="Märkmed õpetajale">
+    <h3>Для учителя</h3>
+    <p class="stepnote" id="nstep"></p>
+    <p class="pupil" id="npupil"></p>
+    <p class="keys">Клавиши: → или пробел — следующий шаг, ← — назад. Каждый шаг совпадает с тем, что ученик делает на листе.</p>
+  </section>
+</div>
+<script>
+var NS='http://www.w3.org/2000/svg';
+var AY=200, LX=380, F=80, W=760, H=400;
+var TASKS=[
+ {n:1,lens:'kumer',ox:140,oh:50,title:'Kumerlääts: pliiats on kaugemal kui 2F',short:'kaugemal kui 2F',zone:[24,220],zl:'kaugemal kui 2F',where:'läätse taga, F ja 2F vahel'},
+ {n:2,lens:'kumer',ox:220,oh:50,title:'Kumerlääts: pliiats on täpselt 2F peal',short:'2F peal',zone:[214,226],zl:'2F',where:'läätse taga, täpselt 2F peal'},
+ {n:3,lens:'kumer',ox:260,oh:50,title:'Kumerlääts: pliiats on F ja 2F vahel',short:'F ja 2F vahel',zone:[220,300],zl:'F ja 2F vahel',where:'läätse taga, kaugemal kui 2F'},
+ {n:4,lens:'kumer',ox:300,oh:50,title:'Kumerlääts: pliiats on täpselt F peal',short:'F peal',zone:[294,306],zl:'F',where:''},
+ {n:5,lens:'kumer',ox:330,oh:50,title:'Kumerlääts: pliiats on lähemal kui F',short:'lähemal kui F',zone:[300,380],zl:'lähemal kui F',where:'läätse ees, pliiatsist kaugemal'},
+ {n:6,lens:'nogus',ox:140,oh:70,title:'Nõguslääts: pliiats on kaugemal kui 2F',short:'nõgus, kaugel',zone:[24,220],zl:'kaugemal kui 2F',where:'läätse ees, F ja läätse vahel'},
+ {n:7,lens:'nogus',ox:330,oh:70,title:'Nõguslääts: pliiats on lähemal kui F',short:'nõgus, lähedal',zone:[300,380],zl:'lähemal kui F',where:'läätse ees, pliiatsi ja läätse vahel'}
+];
+
+function P(x,y){return {x:x,y:y};}
+function toEdge(A,B){
+ var dx=B.x-A.x, dy=B.y-A.y, t=Infinity;
+ if(dx>0)t=Math.min(t,(W-10-A.x)/dx); if(dx<0)t=Math.min(t,(10-A.x)/dx);
+ if(dy>0)t=Math.min(t,(H-10-A.y)/dy); if(dy<0)t=Math.min(t,(10-A.y)/dy);
+ return P(A.x+dx*t,A.y+dy*t);
+}
+
+/* build the steps for one task */
+function buildSteps(t){
+ var T=P(t.ox,AY-t.oh), Pl=P(LX,AY-t.oh), O=P(LX,AY), Fb=P(LX+F,AY), Ff=P(LX-F,AY), d=LX-t.ox;
+ var S=[], traits=null;
+ var lab1={k:'label',x:(t.ox+LX)/2,y:AY-t.oh-12,text:'1. kiir',cls:'r1'};
+ var r2pt=P(t.ox+(LX-t.ox)*.38, AY-t.oh+t.oh*.38);
+ var lab2={k:'label',x:r2pt.x-4,y:r2pt.y+26,text:'2. kiir',cls:'r2'};
+ if(d<=50){var ax=LX+120;lab2={k:'label',x:ax+14,y:AY+(t.oh/d)*120+10,text:'2. kiir',cls:'r2',anchor:'start'};}
+  S.push({cap:'Ülesanne '+t.n+'. Pliiats on '+(t.zl.length<4?'täpselt '+t.zl+' peal':t.zl)+'.',
+  note:'Покажите, где стоит карандаш: зона подсвечена оранжевым. Спросите класс, что будет с изображением, — пусть сначала предположат.',
+  pupil:'Ученики находят на листе задание '+t.n+' и смотрят на расположение карандаша.',
+  add:[{k:'zone',x1:t.zone[0],x2:t.zone[1],label:t.zl,only:true}]});
+ S.push({cap:'1. kiir: pliiatsi tipust paralleelselt peateljega läätseni.',
+  note:'Луч идёт от верхушки карандаша горизонтально (параллельно оси) до линзы. Стрелка посередине показывает направление луча.',
+  pupil:'Ученики по линейке проводят горизонтальную линию от кончика карандаша до пунктирной середины линзы.',
+  add:[{k:'pulse',p:T,c:'r1'},{k:'ray',a:T,b:Pl,c:'r1'},lab1]});
+
+ if(t.lens==='kumer'){
+  var E1=toEdge(Pl,Fb);
+  S.push({cap:'Läätses kiir murdub ja läheb läbi fookuse F.',
+   note:'В собирающей линзе луч преломляется и проходит через фокус F с другой стороны линзы.',
+   pupil:'Ученики соединяют точку на линзе с правым F и продолжают линию дальше.',
+   add:[{k:'pulse',p:Fb,c:'r1'},{k:'ray',a:Pl,b:E1,c:'r1'}]});
+  var E2=toEdge(T,O);
+  S.push({cap:'2. kiir: pliiatsi tipust läbi keskpunkti O. See kiir ei murdu.',
+   note:'Луч через оптический центр O идёт прямо, не преломляясь.',
+   pupil:'Ученики прикладывают линейку к кончику карандаша и точке O и проводят прямую через всю линзу.',
+   add:[{k:'pulse',p:O,c:'r2'},{k:'ray',a:T,b:E2,c:'r2'},lab2]});
+  if(d>F){
+   var dp=F*d/(d-F), I=P(LX+dp,AY+t.oh*dp/d);
+   S.push({cap:'Kiired lõikuvad siin. See on kujutise tipp.',
+    note:'Точка пересечения двух лучей — это верхушка изображения.',
+    pupil:'Ученики отмечают точку пересечения.',
+    add:[{k:'pulse',p:I,c:'ink'}]});
+   S.push({cap:'Joonistame kujutise: tipust kuni peateljeni.',
+    note:'Изображение рисуем от точки пересечения до оси. Оно перевёрнуто — верхушка внизу.',
+    pupil:'Ученики рисуют карандаш-изображение от точки до оси.',
+    add:[{k:'pencil',x:I.x,h:AY-I.y,virt:false},{k:'label',x:I.x,y:I.y+30,text:'kujutis',cls:'ink',anchor:'middle'}]});
+   var size=Math.abs(dp-d)<1?'sama suur':(dp>d?'suurendatud':'vähendatud');
+   traits=[['Suurus',size],['Asend','tagurpidine'],['Liik','tõeline'],['Asukoht',t.where]];
+  } else if(d<F){
+   var dv=F*d/(F-d), V=P(LX-dv,AY-t.oh*dv/d);
+   S.push({cap:'Kiired hajuvad. Läätse taga need ei lõiku!',
+    note:'После линзы лучи расходятся и не пересекаются. Значит, действительного изображения нет.',
+    pupil:'Ученики видят, что лучи справа не встречаются.',
+    add:[]});
+   S.push({cap:'Pikendame kiiri katkendjoonega tagasi.',
+    note:'Продолжаем лучи назад, в сторону карандаша, пунктиром. Пунктир — это не луч, а продолжение, поэтому стрелок на нём нет.',
+    pupil:'Ученики продолжают оба луча пунктиром влево, пока они не пересекутся.',
+    add:[{k:'dash',a:Pl,b:V,c:'r1'},{k:'dash',a:T,b:V,c:'r2'}]});
+   S.push({cap:'Pikendused lõikuvad siin. See on näiv kujutis.',
+    note:'Пересекаются только продолжения — поэтому изображение мнимое.',
+    pupil:'Ученики отмечают точку пересечения пунктиров.',
+    add:[{k:'pulse',p:V,c:'ink'}]});
+   S.push({cap:'Joonistame kujutise katkendjoonega.',
+    note:'Мнимое изображение рисуем пунктиром. Оно прямое и больше карандаша — так работает лупа.',
+    pupil:'Ученики рисуют изображение пунктиром.',
+    add:[{k:'pencil',x:V.x,h:AY-V.y,virt:true},{k:'label',x:V.x-14,y:V.y+40,text:'näiv kujutis',cls:'ink',anchor:'end'}]});
+   traits=[['Suurus','suurendatud'],['Asend','päripidine'],['Liik','näiv'],['Asukoht',t.where]];
+  } else {
+   S.push({cap:'Kiired on paralleelsed. Need ei lõiku kunagi.',
+    note:'Оба луча после линзы идут параллельно — они никогда не встретятся.',
+    pupil:'Ученики сравнивают наклон двух лучей: он одинаковый.',
+    add:[]});
+   S.push({cap:'Ka pikendused on paralleelsed. Kujutist ei teki.',
+    note:'Продолжения назад тоже параллельны. Изображения нет ни действительного, ни мнимого.',
+    pupil:'Ученики пишут на листе: «kujutist ei teki».',
+    add:[{k:'dash',a:Pl,b:toEdge(Pl,P(2*Pl.x-Fb.x,2*Pl.y-Fb.y)),c:'r1'},{k:'dash',a:T,b:toEdge(T,P(2*T.x-O.x,2*T.y-O.y)),c:'r2'}]});
+   traits='none';
+  }
+ } else {
+  var away=P(2*Pl.x-Ff.x,2*Pl.y-Ff.y), E1n=toEdge(Pl,away);
+  S.push({cap:'Nõgusläätses kiir hajub: nagu tuleks see eesmisest fookusest F.',
+   note:'В рассеивающей линзе луч отклоняется вверх — так, будто он вышел из фокуса F перед линзой (со стороны карандаша).',
+   pupil:'Ученики прикладывают линейку к левому F и точке на линзе и проводят луч вправо от линзы.',
+   add:[{k:'pulse',p:Ff,c:'r1'},{k:'ray',a:Pl,b:E1n,c:'r1'}]});
+  S.push({cap:'Pikendame seda kiirt katkendjoonega tagasi läbi F.',
+   note:'Продолжение назад рисуем пунктиром до фокуса F. Пунктир — не луч, стрелки на нём нет.',
+   pupil:'Ученики проводят пунктир от линзы до левого F.',
+   add:[{k:'dash',a:Pl,b:Ff,c:'r1'}]});
+  var E2n=toEdge(T,O);
+  S.push({cap:'2. kiir: pliiatsi tipust läbi keskpunkti O. See ei murdu.',
+   note:'Луч через центр O идёт прямо.',
+   pupil:'Ученики проводят прямую от кончика карандаша через O.',
+   add:[{k:'pulse',p:O,c:'r2'},{k:'ray',a:T,b:E2n,c:'r2'},lab2]});
+  var dn=F*d/(F+d), N=P(LX-dn,AY-t.oh*dn/d);
+  S.push({cap:'Katkendjoon ja 2. kiir lõikuvad siin. See on näiv kujutis.',
+   note:'Изображение там, где пунктир пересекает второй луч. Пересекается продолжение — значит, изображение мнимое.',
+   pupil:'Ученики отмечают точку пересечения.',
+   add:[{k:'pulse',p:N,c:'ink'}]});
+  S.push({cap:'Joonistame kujutise katkendjoonega.',
+   note:'Изображение прямое, меньше карандаша и находится между F и линзой. У рассеивающей линзы так всегда.',
+   pupil:'Ученики рисуют маленькое изображение пунктиром.',
+   add:[{k:'pencil',x:N.x,h:AY-N.y,virt:true},(d<=50?{k:'label',x:N.x+12,y:AY+58,text:'näiv kujutis',cls:'ink',anchor:'middle'}:{k:'label',x:N.x,y:AY+50,text:'näiv kujutis',cls:'ink',anchor:'middle'})]});
+  traits=[['Suurus','vähendatud'],['Asend','päripidine'],['Liik','näiv'],['Asukoht',t.where]];
+ }
+ S.push({cap:traits==='none'?'Kokkuvõte: kujutist ei teki.':'Kirjeldame kujutist. Ringita need sõnad töölehel.',
+  note:traits==='none'?'В таблице на листе ничего не обводим, пишем «kujutist ei teki». Спросите: «Miks?» — потому что лучи параллельны.':'Признаки появляются по одному. Спросите класс о каждом до того, как он появится: «Kas kujutis on suurem või väiksem?»',
+  pupil:'Ученики обводят правильные слова в таблице под рисунком.',
+  add:[],traits:true});
+ return {steps:S,traits:traits};
+}
+
+/* ---------- drawing ---------- */
+var base=document.getElementById('base'), layer=document.getElementById('layer'), under=document.getElementById('under');
+var maskN=0;
+function el(name,attrs,parent){var e=document.createElementNS(NS,name);for(var k in attrs)e.setAttribute(k,attrs[k]);(parent||layer).appendChild(e);return e;}
+function colorOf(c){return c==='r1'?'var(--ray1)':c==='r2'?'var(--ray2)':'var(--ink)';}
+function pencilShape(x,h,virt,parent,cls){
+ var g=el('g',{'class':(virt?'virt ':'')+(cls||'')},parent);
+ var w=12, tip=AY-h, b=AY-h*0.7;
+ el('path',{d:'M'+(x-w/2)+' '+AY+'L'+(x-w/2)+' '+b+'L'+(x+w/2)+' '+b+'L'+(x+w/2)+' '+AY+'Z','class':'pbody'},g);
+ el('path',{d:'M'+(x-w/2)+' '+b+'L'+x+' '+tip+'L'+(x+w/2)+' '+b+'Z','class':'ptip'},g);
+ return g;
+}
+function drawBase(t){
+ base.innerHTML='';
+ el('line',{x1:20,y1:AY,x2:740,y2:AY,'class':'axis'},base);
+ var lt=el('text',{x:740,y:AY-10,'class':'small','text-anchor':'end'},base);lt.textContent='optiline peatelg';
+ var lh=130;
+ if(t.lens==='kumer')el('path',{d:'M'+LX+' '+(AY-lh)+'Q'+(LX+34)+' '+AY+' '+LX+' '+(AY+lh)+'Q'+(LX-34)+' '+AY+' '+LX+' '+(AY-lh)+'Z','class':'lensshape'},base);
+ else el('path',{d:'M'+(LX-16)+' '+(AY-lh)+'L'+(LX+16)+' '+(AY-lh)+'Q'+LX+' '+AY+' '+(LX+16)+' '+(AY+lh)+'L'+(LX-16)+' '+(AY+lh)+'Q'+LX+' '+AY+' '+(LX-16)+' '+(AY-lh)+'Z','class':'lensshape'},base);
+ el('line',{x1:LX,y1:AY-lh,x2:LX,y2:AY+lh,'class':'lensplane'},base);
+ var ln=el('text',{x:LX,y:AY-lh-12,'class':'small','text-anchor':'middle'},base);ln.textContent=t.lens==='kumer'?'kumerlääts':'nõguslääts';
+ [[LX-2*F,'2F'],[LX-F,'F'],[LX+F,'F'],[LX+2*F,'2F']].forEach(function(p){
+  el('line',{x1:p[0],y1:AY-8,x2:p[0],y2:AY+8,'class':'tick'},base);
+  var tx=el('text',{x:p[0],y:AY+32,'class':'ptlabel'},base);tx.textContent=p[1];
+ });
+ var o=el('text',{x:LX+(t.lens==='kumer'?26:30),y:AY+30,'class':'ptlabel'},base);o.textContent='O';
+ pencilShape(t.ox,t.oh,false,base,'');
+ var pl=el('text',{x:t.ox-14,y:AY-t.oh/2+6,'class':'raylabel','text-anchor':'end',fill:'var(--ink)'},base);pl.textContent='pliiats';
+}
+function draw(e,anim,del){
+ var dur=0;
+ if(e.k==='zone'){
+  var g=el('g',{'class':anim?'fade':''}); g.style.setProperty('--del',del+'s');
+  el('rect',{x:e.x1,y:AY-110,width:e.x2-e.x1,height:110,rx:10,'class':'zone'},g);
+  var tz=el('text',{x:(e.x1+e.x2)/2,y:AY-118,'class':'zonelabel'},g);tz.textContent=e.label;
+  under.appendChild(g);
+  dur=.5;
+ }
+ else if(e.k==='pulse'){
+  var col=colorOf(e.c);
+  var dot=el('circle',{cx:e.p.x,cy:e.p.y,r:6,fill:col,'class':anim?'fade':''});dot.style.setProperty('--del',del+'s');
+  if(anim){var ring=el('circle',{cx:e.p.x,cy:e.p.y,r:6,stroke:col,'class':'ring'});ring.style.setProperty('--del',del+'s');}
+  dur=anim?.7:0;
+ }
+ else if(e.k==='ray'||e.k==='dash'){
+  var len=Math.hypot(e.b.x-e.a.x,e.b.y-e.a.y);
+  dur=Math.max(.6,Math.min(1.5,len/320));
+  var col2=colorOf(e.c), d='M'+e.a.x+' '+e.a.y+'L'+e.b.x+' '+e.b.y;
+  if(e.k==='ray'){
+   var pth=el('path',{d:d,stroke:col2,'class':'ray'+(anim?' draw':''),pathLength:1});
+   pth.style.setProperty('--dur',dur+'s');pth.style.setProperty('--del',del+'s');
+   var mx=(e.a.x+e.b.x)/2,my=(e.a.y+e.b.y)/2,ang=Math.atan2(e.b.y-e.a.y,e.b.x-e.a.x)*180/Math.PI;
+   var ar=el('path',{d:'M-9 -8L9 0L-9 8Z',fill:col2,transform:'translate('+mx+' '+my+') rotate('+ang+')','class':anim?'fade':''});
+   ar.style.setProperty('--del',(del+dur*.55)+'s');
+  } else {
+   var id='m'+(++maskN);
+   var mask=el('mask',{id:id,maskUnits:'userSpaceOnUse',x:0,y:0,width:W,height:H});
+   var mp=el('path',{d:d,stroke:'#fff','stroke-width':8,fill:'none',pathLength:1,'class':anim?'draw':''},mask);
+   mp.style.setProperty('--dur',dur+'s');mp.style.setProperty('--del',del+'s');
+   el('path',{d:d,stroke:col2,'class':'dash',mask:'url(#'+id+')'});
+  }
+ }
+ else if(e.k==='pencil'){
+  var gp=pencilShape(e.x,e.h,e.virt,layer,anim?'grow':'');
+  gp.style.transformOrigin=e.x+'px '+AY+'px';gp.style.setProperty('--del',del+'s');
+  dur=anim?.8:0;
+ }
+ else if(e.k==='label'){
+  var tl=el('text',{x:e.x,y:e.y,fill:colorOf(e.cls),'class':'raylabel'+(anim?' fade':''),'text-anchor':e.anchor||'middle'});
+  tl.textContent=e.text;tl.style.setProperty('--del',del+'s');
+  dur=0;
+ }
+ return anim?dur:0;
+}
+
+/* ---------- player ---------- */
+var cur=0, step=0, data=null;
+var topicsNav=document.getElementById('topics');
+TASKS.forEach(function(t,i){
+ var b=document.createElement('button');b.type='button';b.className='topic';
+ b.innerHTML='<span class="n">'+t.n+'</span><span class="t">'+t.short+'</span>';
+ b.setAttribute('aria-label','Ülesanne '+t.n+'. '+t.title);
+ b.addEventListener('click',function(){open(i);});
+ topicsNav.appendChild(b);
+});
+function open(i){
+ cur=i;step=0;data=buildSteps(TASKS[i]);drawBase(TASKS[i]);
+ try{history.replaceState(null,'','#ulesanne-'+TASKS[i].n);}catch(e){}
+ render(true);
+}
+function render(anim){
+ var t=TASKS[cur], S=data.steps, n=S.length;
+ document.getElementById('ttitle').textContent='Ülesanne '+t.n+'. '+t.title;
+ Array.prototype.forEach.call(topicsNav.children,function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+ document.getElementById('caption').textContent=S[step].cap;
+ document.getElementById('stepno').textContent=step+1;
+ document.getElementById('nstep').textContent='Шаг '+(step+1)+' из '+n+': '+S[step].note;
+ document.getElementById('npupil').textContent=S[step].pupil?'На листе: '+S[step].pupil:'';
+ layer.innerHTML='';under.innerHTML='';maskN=0;
+ var del=0;
+ for(var i=0;i<=step;i++){
+  S[i].add.forEach(function(e){
+   if(e.only&&i!==step)return;
+   var a=anim&&i===step;
+   var used=draw(e,a,del);
+   if(a)del+=used;
+  });
+ }
+ renderTraits(anim&&S[step].traits, step===n-1);
+ var dots=document.getElementById('dots');dots.innerHTML='';
+ for(var k=0;k<n;k++){
+  var d=document.createElement('button');d.type='button';
+  d.className='dot'+(k<step?' done':'')+(k===step?' now':'');
+  d.setAttribute('aria-label','Samm '+(k+1));
+  (function(k){d.addEventListener('click',function(){step=k;render(true);});})(k);
+  dots.appendChild(d);
+ }
+ document.getElementById('back').disabled=(step===0&&cur===0);
+ var nx=document.getElementById('next');
+ nx.textContent=step<n-1?'Järgmine samm ▶':(cur<TASKS.length-1?'Järgmine ülesanne ▶':'Algusesse ↺');
+}
+function renderTraits(anim,show){
+ var box=document.getElementById('traits');box.innerHTML='';
+ var tr=data.traits;
+ if(tr==='none'){
+  var c=document.createElement('div');c.className='trait wide'+(show?' on'+(anim?' anim':''):'');
+  c.innerHTML='<div class="k">Tulemus</div><div class="v">'+(show?'Kujutist ei teki':'?')+'</div>';
+  box.appendChild(c);return;
+ }
+ tr.forEach(function(p,i){
+  var c=document.createElement('div');c.className='trait'+(show?' on'+(anim?' anim':''):'');
+  if(anim&&show)c.style.animationDelay=(i*.7)+'s';
+  c.innerHTML='<div class="k">'+p[0]+'</div><div class="v">'+(show?p[1]:'?')+'</div>';
+  box.appendChild(c);
+ });
+}
+function next(){
+ if(step<data.steps.length-1){step++;render(true);}
+ else open(cur<TASKS.length-1?cur+1:0);
+}
+function back(){
+ if(step>0){step--;render(true);}
+ else if(cur>0){open(cur-1);step=data.steps.length-1;render(false);}
+}
+document.getElementById('next').addEventListener('click',next);
+document.getElementById('back').addEventListener('click',back);
+document.getElementById('again').addEventListener('click',function(){open(cur);});
+document.addEventListener('keydown',function(e){
+ if((e.key===' '||e.key==='Enter')&&e.target&&e.target.tagName==='BUTTON')return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();back();}
+});
+var notesBtn=document.getElementById('notesBtn'), notesEl=document.getElementById('notes');
+notesBtn.addEventListener('click',function(){
+ var on=notesBtn.getAttribute('aria-pressed')!=='true';
+ notesBtn.setAttribute('aria-pressed',on?'true':'false');notesEl.classList.toggle('show',on);
+ try{localStorage.setItem('notes',on?'1':'0');}catch(e){}
+});
+try{if(localStorage.getItem('notes')==='1')notesBtn.click();}catch(e){}
+var speakBtn=document.getElementById('speak');
+if(!('speechSynthesis' in window))speakBtn.style.display='none';
+speakBtn.addEventListener('click',function(){
+ try{
+  var u=new SpeechSynthesisUtterance(document.getElementById('caption').textContent.replace(/2F/g,'kaks F'));
+  u.lang='et-EE';u.rate=.85;
+  var v=speechSynthesis.getVoices().filter(function(v){return /^et/i.test(v.lang);})[0];if(v)u.voice=v;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+ }catch(e){}
+});
+function fromHash(){var m=/ulesanne-(\d)/.exec(location.hash||'');var n=m?+m[1]:1;return Math.max(0,Math.min(TASKS.length-1,n-1));}
+window.addEventListener('hashchange',function(){var i=fromHash();if(i!==cur)open(i);});
+open(fromHash());
+</script>
+</body>
+</html>

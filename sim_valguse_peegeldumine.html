@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valguse peegeldumine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: rahulik, näitlik – füüsika 8. klass, eriti neile, kellel on raskusi
+   IDEA: „optikalaud“ – üks suur joonis, mida saab käega muuta; all lühikesed ülesanded
+   PICTURE: suur SVG-katse; kõik arvud joonisel endal
+   COLOUR+TYPE: sari „Kamilla Aisin“: tumesinine #1B2A3A, birjuus #0F7480, oranž #D99A1E, rooste #C2571A; Nunito
+   LAYOUT: tumesinine päis → (vahelehed) → joonis + juhtnupud → ülesanded */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F7F6F1,#141d28);--ink:light-dark(#1B2A3A,#e8edf2);--mut:light-dark(#5b6675,#a9b4c0);
+  --teal:light-dark(#0F7480,#5fc0c8);--navy:#1B2A3A;--orange:#D99A1E;--rust:light-dark(#C2571A,#ef9a6a);--red:light-dark(#C0392B,#e8796c);--blue:light-dark(#2B5FB8,#86a9e6);
+  --pan:light-dark(#E9EEF1,#1c2836);--card:light-dark(#FDFDFB,#22303f);--line:light-dark(#D5DCE2,#33465a);
+  --yel:light-dark(#FBEFD9,#3a3020);--ok:light-dark(#e3f1f2,#173a3f);--bad:light-dark(#f8e3e0,#3e2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--navy);color:#fff;padding:26px max(4vw,calc((100% - 1200px)/2)) 0}
+header .eye{color:#F2A65A}
+.eye{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin:0 0 6px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.06;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.sub{color:#C8D1DA;margin:0 0 4px;max-width:820px}
+.byline{color:#8A9BB0;font-size:13px;margin:0 0 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:0;background:none;color:#C8D1DA;padding:12px 14px;min-height:48px;font-weight:700;border-bottom:4px solid transparent}
+.tab[aria-selected=true]{color:#fff;border-color:#F2A65A}
+header.notabs{padding-bottom:18px}
+main{max-width:1200px;margin:auto;padding:22px max(4vw,16px) 60px}
+main>section[hidden]{display:none}
+h2{font-size:24px;font-weight:800;margin:0 0 4px;line-height:1.2}
+h3{font-size:18px;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 14px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;touch-action:none}
+.stage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.lab{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--pan);border-radius:16px;padding:16px;display:grid;gap:14px}
+.panel label,.lbl{font-weight:800;display:block;margin-bottom:4px}
+.val{font-weight:800;color:var(--rust)}
+input[type=range]{width:100%;accent-color:#C2571A;height:32px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--rust);background:var(--yel)}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;min-height:46px;font-weight:800}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--rust);border-radius:14px;padding:14px 16px}
+.note{background:var(--yel);border-left:5px solid var(--orange);border-radius:10px;padding:10px 14px}
+.msg{border-radius:10px;padding:10px 14px;background:var(--card);border:1px solid var(--line);min-height:48px}
+.msg:empty{display:none}
+.msg.ok{background:var(--ok);border-color:transparent;border-left:5px solid var(--teal)}
+.msg.bad{background:var(--bad);border-color:transparent;border-left:5px solid var(--red)}
+.big{font-size:28px;font-weight:800;line-height:1.1}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.fact{background:var(--card);border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
+.fact b{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.fact span{font-size:19px;font-weight:800}
+.tasks{margin-top:22px}
+.qcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:16px;margin-bottom:12px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700}
+.opt.ok{border-color:var(--teal);background:var(--ok)}.opt.bad{border-color:var(--red);background:var(--bad)}
+.score{font-weight:800;color:var(--teal)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+</style>
+</head>
+<body>
+<header class="">
+  <p class="eye">Füüsika · 8. klass · simulatsioon</p>
+  <h1>Valguse peegeldumine: peeglid</h1>
+  <p class="sub">Langemisnurk = peegeldumisnurk. Proovi järele, lahenda laserimõistatused ja leia kujutis peeglis.</p>
+  <p class="byline">Kamilla Aisin • Tabasalu kool</p>
+  <nav class="tabs" role="tablist"><button class="tab" role="tab" data-t="t1" aria-selected="true">Peegeldumisseadus</button><button class="tab" role="tab" data-t="t2" aria-selected="false">Laserimõistatus</button><button class="tab" role="tab" data-t="t3" aria-selected="false">Kujutis tasapeeglis</button><button class="tab" role="tab" data-t="t4" aria-selected="false">Küsimused</button></nav>
+</header>
+<main>
+  <section id="t1">
+    <div class="lab">
+      <div><div class="stage"><svg id="sv" viewBox="0 0 1000 480" role="img" aria-label="Laserikiir peegeldub pinnalt"></svg></div>
+        <p style="font-size:14px;color:var(--mut);margin:8px 0 0">Lohista laserit. Nurki mõõdetakse <b>ristsirgest</b> – mitte peeglist!</p></div>
+      <div class="panel">
+        <div><label for="ang">Langemisnurk α: <span class="val" id="av"></span></label><input id="ang" type="range" min="0" max="80" value="35"></div>
+        <div><span class="lbl">Pind</span><div class="seg" id="surf"><button data-v="sile" aria-pressed="true">sile (peegel)</button><button data-v="kare" aria-pressed="false">kare (paber)</button></div></div>
+        <div class="facts"><div class="fact"><b>langemisnurk α</b><span id="fa"></span></div><div class="fact"><b>peegeldumisnurk β</b><span id="fb"></span></div></div>
+        <div class="card" style="border-top-color:var(--teal)"><p class="eye" style="color:var(--teal);margin-bottom:2px">Mis juhtub?</p><p id="expl" style="margin:0"></p></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:14px"><b>Nagu piljardis:</b> pall põrkab seinalt sama nurga all, nagu ta tuli. Valgusega on täpselt sama.</div>
+  </section>
+
+  <section id="t2" hidden>
+    <p class="eye">Mõistatus</p><h2>Suuna laser sihtmärki</h2>
+    <p class="lead">Klõpsa peeglitel, et neid pöörata. Laserikiir peab jõudma rohelise sihtmärgini. Hallid plokid ei lase valgust läbi.</p>
+    <div class="lab">
+      <div class="stage"><svg id="pz" viewBox="0 0 800 480" role="img" aria-label="Laserimõistatus ruudustikul"></svg></div>
+      <div class="panel">
+        <div><span class="lbl">Tase</span><div class="seg" id="lvls"></div></div>
+        <div class="msg" id="pmsg"></div>
+        <div class="note">Iga peegel muudab kiire suunda 90°. Vaata, kust kiir tuleb ja kuhu peab minema.</div>
+        <button class="btn alt" id="preset">Alusta taset uuesti</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="t3" hidden>
+    <p class="eye">Tasapeegel</p><h2>Kus on kujutis?</h2>
+    <p class="lead">Lohista eset (oranž) ja silma (sinine). Kiired peegelduvad peeglilt silma – silm arvab, et valgus tuleb peegli tagant.</p>
+    <div class="lab">
+      <div class="stage"><svg id="mm" viewBox="0 0 1000 480" role="img" aria-label="Ese, tasapeegel ja kujutis"></svg></div>
+      <div class="panel">
+        <div class="facts"><div class="fact"><b>ese peeglist</b><span id="d1"></span></div><div class="fact"><b>kujutis peeglist</b><span id="d2"></span></div></div>
+        <div class="card" style="border-top-color:var(--teal)"><p class="eye" style="color:var(--teal);margin-bottom:2px">Kujutis tasapeeglis on</p>
+          <p style="margin:0"><b>näiv</b> – tekib peegli taga, ekraanile seda saada ei saa<br><b>sama suur</b> kui ese<br><b>sama kaugel</b> peegli taga, kui ese on peegli ees</p></div>
+        <div class="note" id="seen"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t4" hidden>
+    <p class="eye">Kontroll</p><h2>Küsimused</h2><p class="lead">Õigeid vastuseid: <span class="score" id="qsc">0 / 6</span></p><div id="quiz"></div>
+  </section>
+</main>
+<script>
+// ühised abifunktsioonid
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const S=(tag,at={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e};
+const fmt=(v,d=1)=>{const r=Math.round(v*10**d)/10**d;return String(r).replace('.',',')};
+const deg=r=>r*180/Math.PI,rad=d=>d*Math.PI/180;
+const setMsg=(el,html,cls)=>{el.innerHTML=html;el.className='msg'+(cls?' '+cls:'')};
+function tabs(){$$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===b)));$$('main>section').forEach(s=>{s.hidden=s.id!==b.dataset.t});window.dispatchEvent(new Event('tabchange'))}))}
+// lohistamine SVG-s: kutsub cb(x,y) SVG koordinaatides
+function drag(svg,el,cb){
+  const pt=e=>{const p=svg.createSVGPoint();const t=e.touches?e.touches[0]:e;p.x=t.clientX;p.y=t.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+  let on=false;
+  el.addEventListener('pointerdown',e=>{on=true;el.setPointerCapture(e.pointerId);e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(on){const p=pt(e);cb(p.x,p.y)}});
+  el.addEventListener('pointerup',()=>on=false);el.addEventListener('pointercancel',()=>on=false);
+}
+// mitmikvalikuga küsimused: [{q,o:[...],a:index,e:'selgitus'}]
+function quiz(box,Q,scoreEl){
+  let sc=0;box.replaceChildren();
+  Q.forEach((it,i)=>{const c=document.createElement('div');c.className='qcard';
+    c.innerHTML=`<p class="eye" style="color:var(--teal)">Küsimus ${i+1}</p><h3></h3><div class="opts"></div><div class="msg"></div>`;
+    c.querySelector('h3').textContent=it.q;const o=c.querySelector('.opts'),m=c.querySelector('.msg');let done=false;
+    it.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.addEventListener('click',()=>{
+      if(done)return;if(k===it.a){done=true;b.classList.add('ok');if(!c.dataset.miss)sc++;if(scoreEl)scoreEl.textContent=`${sc} / ${Q.length}`;setMsg(m,'<strong>Õige!</strong> '+it.e,'ok')}
+      else{b.classList.add('bad');c.dataset.miss=1;setMsg(m,'Vaata veel kord joonist ja proovi uuesti.','bad')}});o.append(b)});
+    box.append(c)});
+}
+</script>
+<script>
+{
+tabs();
+// ---------- 1. seadus ----------
+const sv=$('#sv'),CX=500,MY=400,R=300;let a=35,rough=false;
+$('#ang').addEventListener('input',e=>{a=+e.target.value;draw()});
+$$('#surf button').forEach(b=>b.addEventListener('click',()=>{$$('#surf button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rough=b.dataset.v==='kare';draw()}));
+function arcA(g,r,a0,a1,col,lab,lx,ly){const p=t=>[CX+r*Math.cos(rad(t)),MY+r*Math.sin(rad(t))];const [x0,y0]=p(a0),[x1,y1]=p(a1);
+  g.append(S('path',{d:`M${x0} ${y0} A${r} ${r} 0 0 ${a1>a0?1:0} ${x1} ${y1}`,fill:'none',stroke:col,'stroke-width':3}),S('text',{x:lx,y:ly,'text-anchor':'middle','font-size':19,'font-weight':800,'font-family':'Nunito,sans-serif',fill:col},lab))}
+function draw(){
+  sv.replaceChildren();sv.append(S('rect',{x:0,y:0,width:1000,height:480,fill:'#fff'}));
+  if(!rough){sv.append(S('rect',{x:150,y:MY,width:700,height:22,fill:'#cfe3ea',stroke:'#6a8e9c','stroke-width':2}));for(let i=0;i<14;i++)sv.append(S('line',{x1:160+i*50,y1:MY+22,x2:180+i*50,y2:MY+40,stroke:'#6a8e9c','stroke-width':2}))}
+  else{let d=`M150 ${MY}`;for(let i=0;i<=70;i++)d+=` L${150+i*10} ${MY+(i%2?-7:5)*((i*7)%3+1)/2}`;d+=` L850 ${MY+30} L150 ${MY+30}Z`;sv.append(S('path',{d,fill:'#f1efe8',stroke:'#9aa3aa','stroke-width':2}))}
+  sv.append(S('line',{x1:CX,y1:60,x2:CX,y2:MY,stroke:'#1B2A3A','stroke-width':2,'stroke-dasharray':'8 7'}),S('text',{x:CX+8,y:76,'font-size':14,'font-family':'Nunito,sans-serif',fill:'#1B2A3A'},'ristsirge'));
+  const ar=rad(a),sx=CX-R*Math.sin(ar),sy=MY-R*Math.cos(ar);
+  sv.append(S('line',{x1:sx,y1:sy,x2:CX,y2:MY,stroke:'#e0262b','stroke-width':6,'stroke-linecap':'round'}));
+  if(!rough){sv.append(S('line',{x1:CX,y1:MY,x2:CX+R*Math.sin(ar),y2:MY-R*Math.cos(ar),stroke:'#e0262b','stroke-width':6,'stroke-linecap':'round'}));
+    if(a>0){arcA(sv,90,-90,-90-a,'#C2571A','α',CX-40-40*Math.sin(ar/2),MY-104);arcA(sv,90,-90,-90+a,'#0F7480','β',CX+40+40*Math.sin(ar/2),MY-104)}}
+  else{for(let i=0;i<9;i++){const t=rad(-80+i*20+((i*37)%11-5));sv.append(S('line',{x1:CX,y1:MY,x2:CX+190*Math.sin(t),y2:MY-190*Math.cos(t),stroke:'#e0262b','stroke-width':2.5,opacity:.6}))}}
+  const las=S('circle',{cx:sx,cy:sy,r:20,fill:'#C0392B',stroke:'#fff','stroke-width':4,style:'cursor:grab'});sv.append(las);
+  sv.append(S('text',{x:sx,y:sy-30,'text-anchor':'middle','font-size':14,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#C0392B'},'laser'));
+  drag(sv,las,(x,y)=>{a=Math.max(0,Math.min(80,Math.round(Math.abs(deg(Math.atan2(CX-x,MY-y))))));$('#ang').value=a;draw()});
+  $('#av').textContent=a+'°';$('#fa').textContent=a+'°';$('#fb').textContent=rough?'igas suunas':a+'°';
+  $('#expl').textContent=rough?'Kare pind koosneb väikestest erineva kaldega tükikestest. Valgus peegeldub igas suunas – see on HAJUS peegeldumine. Paberit näeme igast kohast, aga oma nägu paberis ei näe.':
+    (a===0?'Kiir langeb risti ja peegeldub otse tagasi samas suunas.':`Peegeldumisnurk on alati võrdne langemisnurgaga: β = α = ${a}°. Langev kiir, ristsirge ja peegeldunud kiir on ühel tasandil.`);
+}
+draw();
+
+// ---------- 2. mõistatus ----------
+const pz=$('#pz'),C=80,COLS=10,ROWS=6;
+// m: peeglid [x,y,algne] ('/'või'\\'), w: seinad, L: laser [x,y,suund], T: siht
+const LV=[
+ {L:[0,3,'R'],T:[5,0],m:[[5,3,'\\']],w:[]},
+ {L:[0,1,'R'],T:[9,4],m:[[4,1,'/'],[4,4,'/']],w:[[6,1],[6,2],[6,3]]},
+ {L:[0,5,'R'],T:[9,0],m:[[2,5,'\\'],[2,2,'\\'],[7,2,'/'],[7,0,'/']],w:[[4,5],[4,4],[4,3],[5,0],[5,1]]},
+ {L:[9,5,'L'],T:[0,0],m:[[6,5,'/'],[6,2,'/'],[2,2,'/'],[2,0,'/']],w:[[4,4],[4,3],[8,2],[1,2],[5,0],[3,5],[8,4]]}];
+let li=0,M=[],solved=new Set();
+const DIRS={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};
+const REF={'/':{R:'U',U:'R',L:'D',D:'L'},'\\':{R:'D',D:'R',L:'U',U:'L'}};
+$('#lvls').innerHTML=LV.map((_,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${i+1}</button>`).join('');
+$$('#lvls button').forEach(b=>b.addEventListener('click',()=>{li=+b.dataset.i;$$('#lvls button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));load()}));
+$('#preset').addEventListener('click',load);
+function load(){M=LV[li].m.map(([x,y,o])=>({x,y,o}));drawP()}
+function trace(){const lv=LV[li];let [x,y,d]=lv.L;const pts=[[x,y]];let hit=false;
+  for(let s=0;s<80;s++){x+=DIRS[d][0];y+=DIRS[d][1];if(x<0||y<0||x>=COLS||y>=ROWS){pts.push([x,y]);break}
+    if(lv.w.some(w=>w[0]===x&&w[1]===y)){pts.push([x-DIRS[d][0]*0.5,y-DIRS[d][1]*0.5]);break}
+    if(x===lv.T[0]&&y===lv.T[1]){pts.push([x,y]);hit=true;break}
+    const m=M.find(m=>m.x===x&&m.y===y);if(m){pts.push([x,y]);d=REF[m.o][d]}}
+  return {pts,hit}}
+function drawP(){
+  const lv=LV[li];pz.replaceChildren();pz.append(S('rect',{x:0,y:0,width:800,height:480,fill:'#fff'}));
+  for(let i=0;i<=COLS;i++)pz.append(S('line',{x1:i*C,y1:0,x2:i*C,y2:480,stroke:'#eef1f3'}));for(let j=0;j<=ROWS;j++)pz.append(S('line',{x1:0,y1:j*C,x2:800,y2:j*C,stroke:'#eef1f3'}));
+  lv.w.forEach(([x,y])=>pz.append(S('rect',{x:x*C+6,y:y*C+6,width:C-12,height:C-12,rx:8,fill:'#9aa3aa'})));
+  const cc=(x,y)=>[x*C+C/2,y*C+C/2];
+  const [tx,ty]=cc(...lv.T);pz.append(S('circle',{cx:tx,cy:ty,r:28,fill:'#e3f1f2',stroke:'#0F7480','stroke-width':5}),S('circle',{cx:tx,cy:ty,r:12,fill:'#0F7480'}));
+  const {pts,hit}=trace();
+  pz.append(S('polyline',{points:pts.map(p=>cc(...p).join(',')).join(' '),fill:'none',stroke:'#e0262b','stroke-width':6,'stroke-linejoin':'round','stroke-linecap':'round'}));
+  const [lx,ly]=cc(lv.L[0],lv.L[1]);const rot={R:0,D:90,L:180,U:270}[lv.L[2]];
+  pz.append(S('g',{transform:`translate(${lx} ${ly}) rotate(${rot})`},),);
+  const lg=pz.lastChild;lg.append(S('rect',{x:-30,y:-16,width:46,height:32,rx:6,fill:'#1B2A3A'}),S('rect',{x:16,y:-8,width:12,height:16,fill:'#C0392B'}));
+  M.forEach(m=>{const [x,y]=cc(m.x,m.y);const g=S('g',{style:'cursor:pointer',tabindex:'0',role:'button','aria-label':'Pööra peeglit'});
+    g.append(S('rect',{x:x-C/2+4,y:y-C/2+4,width:C-8,height:C-8,rx:10,fill:'#fbefd9',stroke:'#D99A1E','stroke-width':2}));
+    const s=m.o==='/'?1:-1;g.append(S('line',{x1:x-26,y1:y+26*s,x2:x+26,y2:y-26*s,stroke:'#2B5FB8','stroke-width':9,'stroke-linecap':'round'}));
+    const rotate=()=>{m.o=m.o==='/'?'\\':'/';drawP()};g.addEventListener('click',rotate);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rotate()}});pz.append(g)});
+  if(hit){solved.add(li);setMsg($('#pmsg'),`<strong>Tabamus!</strong> Lahendatud ${solved.size} / ${LV.length}. ${li<LV.length-1?'Vali järgmine tase.':'Kõik tasemed läbitud!'}`,'ok')}
+  else setMsg($('#pmsg'),`Tase ${li+1}: kiir ei jõua veel sihtmärgini. Klõpsa peeglitel.`);
+}
+load();
+
+// ---------- 3. tasapeegel ----------
+const mm=$('#mm'),MX=600;let ob={x:330,y:330},eye={x:180,y:150};
+function drawM(){
+  mm.replaceChildren();mm.append(S('rect',{x:0,y:0,width:1000,height:480,fill:'#fff'}),S('rect',{x:MX,y:0,width:400,height:480,fill:'#f2f4f6'}));
+  mm.append(S('text',{x:MX+200,y:34,'text-anchor':'middle','font-size':15,'font-family':'Nunito,sans-serif',fill:'#5b6675'},'„peegli taga“ – sinna valgus tegelikult ei jõua'));
+  mm.append(S('rect',{x:MX-6,y:70,width:12,height:360,fill:'#cfe3ea',stroke:'#6a8e9c','stroke-width':2}));
+  mm.append(S('text',{x:MX,y:456,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#1B2A3A'},'peegel'));
+  const im={x:2*MX-ob.x,y:ob.y},H=100,tops=[[ob.y-H,im.y-H],[ob.y,im.y]];
+  let seen=0;
+  tops.forEach(([yo,yi],k)=>{const t=(MX-eye.x)/(im.x-eye.x),my=eye.y+(yi-eye.y)*t;
+    if(my<70||my>430)return;seen++;
+    mm.append(S('line',{x1:ob.x,y1:yo,x2:MX,y2:my,stroke:'#D99A1E','stroke-width':3.5}),S('line',{x1:MX,y1:my,x2:eye.x,y2:eye.y,stroke:'#D99A1E','stroke-width':3.5}),S('line',{x1:MX,y1:my,x2:im.x,y2:yi,stroke:'#D99A1E','stroke-width':2,'stroke-dasharray':'7 6'}))});
+  mm.append(S('line',{x1:ob.x,y1:ob.y+30,x2:im.x,y2:ob.y+30,stroke:'#9aa3aa','stroke-width':1.5,'stroke-dasharray':'4 5'}));
+  // ese ja kujutis (küünal)
+  const candle=(x,y,op,dash)=>{mm.append(S('rect',{x:x-14,y:y-H+22,width:28,height:H-22,fill:op?'#F3E6C4':'none',stroke:'#C2571A','stroke-width':3,'stroke-dasharray':dash?'6 5':'none'}),S('path',{d:`M${x} ${y-H} q-10 14 0 22 q10 -8 0 -22z`,fill:op?'#F2B84B':'none',stroke:'#D99A1E','stroke-width':3,'stroke-dasharray':dash?'5 4':'none'}))};
+  candle(im.x,im.y,false,true);mm.append(S('text',{x:im.x,y:im.y+26,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#8E3B12'},'kujutis (näiv)'));
+  candle(ob.x,ob.y,true,false);const oh=S('circle',{cx:ob.x,cy:ob.y,r:20,fill:'#D99A1E',stroke:'#fff','stroke-width':4,style:'cursor:grab'});mm.append(oh);
+  mm.append(S('text',{x:ob.x,y:ob.y+40,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#7a5208'},'ese'));
+  mm.append(S('ellipse',{cx:eye.x,cy:eye.y,rx:30,ry:18,fill:'#fff',stroke:'#1B2A3A','stroke-width':3}));const eh=S('circle',{cx:eye.x+6,cy:eye.y,r:11,fill:'#2B5FB8',style:'cursor:grab'});mm.append(eh);
+  mm.append(S('text',{x:eye.x,y:eye.y-28,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#1B2A3A'},'silm'));
+  drag(mm,oh,(x,y)=>{ob={x:Math.max(60,Math.min(MX-60,x)),y:Math.max(150,Math.min(440,y))};drawM()});
+  drag(mm,eh,(x,y)=>{eye={x:Math.max(40,Math.min(MX-50,x)),y:Math.max(40,Math.min(440,y))};drawM()});
+  const cmv=fmt((MX-ob.x)/10,0)+' cm';$('#d1').textContent=cmv;$('#d2').textContent=cmv;
+  $('#seen').textContent=seen===2?'Silm näeb kogu küünla kujutist peeglis.':seen===1?'Silm näeb ainult osa kujutisest – peegel on liiga väike või silm vales kohas.':'Silm ei näe kujutist: peegeldunud kiired ei jõua silma. Liiguta silma!';
+}
+drawM();
+
+quiz($('#quiz'),[
+ {q:'Kuidas on seotud langemisnurk ja peegeldumisnurk?',o:['need on võrdsed','peegeldumisnurk on 2 korda suurem','need annavad kokku 90°'],a:0,e:'Peegeldumisseadus: β = α.'},
+ {q:'Millest mõõdetakse langemisnurka?',o:['ristsirgest','peegli pinnast','laserist'],a:0,e:'Lõks! Nurk mõõdetakse alati ristsirgest.'},
+ {q:'Miks me ei näe oma nägu valgel paberil?',o:['paber peegeldab hajusalt','paber neelab kogu valguse','paber on läbipaistev'],a:0,e:'Kare pind peegeldab valgust igas suunas – kujutist ei teki.'},
+ {q:'Ese on peeglist 2 m kaugusel. Kui kaugel peeglist on kujutis?',o:['2 m peegli taga','4 m peegli taga','1 m peegli taga'],a:0,e:'Kujutis on peegli taga sama kaugel, kui ese on peegli ees.'},
+ {q:'Milline on kujutis tasapeeglis?',o:['näiv ja sama suur','tõeline ja suurendatud','näiv ja vähendatud'],a:0,e:'Tasapeegel annab näiva, sama suure kujutise.'},
+ {q:'Kiir langeb peeglile risti. Kuhu ta peegeldub?',o:['otse tagasi','paralleelselt peegliga','45° nurga all'],a:0,e:'α = 0°, seega ka β = 0°.'}],$('#qsc'));
+}
+</script>
+</body>
+</html>

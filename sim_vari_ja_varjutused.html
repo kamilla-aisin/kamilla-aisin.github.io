@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vari ja varjutused</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: rahulik, näitlik – füüsika 8. klass, eriti neile, kellel on raskusi
+   IDEA: „optikalaud“ – üks suur joonis, mida saab käega muuta; all lühikesed ülesanded
+   PICTURE: suur SVG-katse; kõik arvud joonisel endal
+   COLOUR+TYPE: sari „Kamilla Aisin“: tumesinine #1B2A3A, birjuus #0F7480, oranž #D99A1E, rooste #C2571A; Nunito
+   LAYOUT: tumesinine päis → (vahelehed) → joonis + juhtnupud → ülesanded */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F7F6F1,#141d28);--ink:light-dark(#1B2A3A,#e8edf2);--mut:light-dark(#5b6675,#a9b4c0);
+  --teal:light-dark(#0F7480,#5fc0c8);--navy:#1B2A3A;--orange:#D99A1E;--rust:light-dark(#C2571A,#ef9a6a);--red:light-dark(#C0392B,#e8796c);--blue:light-dark(#2B5FB8,#86a9e6);
+  --pan:light-dark(#E9EEF1,#1c2836);--card:light-dark(#FDFDFB,#22303f);--line:light-dark(#D5DCE2,#33465a);
+  --yel:light-dark(#FBEFD9,#3a3020);--ok:light-dark(#e3f1f2,#173a3f);--bad:light-dark(#f8e3e0,#3e2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--navy);color:#fff;padding:26px max(4vw,calc((100% - 1200px)/2)) 0}
+header .eye{color:#F2A65A}
+.eye{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin:0 0 6px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.06;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.sub{color:#C8D1DA;margin:0 0 4px;max-width:820px}
+.byline{color:#8A9BB0;font-size:13px;margin:0 0 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:0;background:none;color:#C8D1DA;padding:12px 14px;min-height:48px;font-weight:700;border-bottom:4px solid transparent}
+.tab[aria-selected=true]{color:#fff;border-color:#F2A65A}
+header.notabs{padding-bottom:18px}
+main{max-width:1200px;margin:auto;padding:22px max(4vw,16px) 60px}
+main>section[hidden]{display:none}
+h2{font-size:24px;font-weight:800;margin:0 0 4px;line-height:1.2}
+h3{font-size:18px;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 14px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;touch-action:none}
+.stage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.lab{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--pan);border-radius:16px;padding:16px;display:grid;gap:14px}
+.panel label,.lbl{font-weight:800;display:block;margin-bottom:4px}
+.val{font-weight:800;color:var(--rust)}
+input[type=range]{width:100%;accent-color:#C2571A;height:32px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--rust);background:var(--yel)}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;min-height:46px;font-weight:800}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--rust);border-radius:14px;padding:14px 16px}
+.note{background:var(--yel);border-left:5px solid var(--orange);border-radius:10px;padding:10px 14px}
+.msg{border-radius:10px;padding:10px 14px;background:var(--card);border:1px solid var(--line);min-height:48px}
+.msg:empty{display:none}
+.msg.ok{background:var(--ok);border-color:transparent;border-left:5px solid var(--teal)}
+.msg.bad{background:var(--bad);border-color:transparent;border-left:5px solid var(--red)}
+.big{font-size:28px;font-weight:800;line-height:1.1}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.fact{background:var(--card);border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
+.fact b{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.fact span{font-size:19px;font-weight:800}
+.tasks{margin-top:22px}
+.qcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:16px;margin-bottom:12px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700}
+.opt.ok{border-color:var(--teal);background:var(--ok)}.opt.bad{border-color:var(--red);background:var(--bad)}
+.score{font-weight:800;color:var(--teal)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+</style>
+</head>
+<body>
+<header class="">
+  <p class="eye">Füüsika · 8. klass · simulatsioon</p>
+  <h1>Vari ja varjutused</h1>
+  <p class="sub">Muuda valgusallikat ja keha – vaata, millal tekib täisvari ja millal poolvari. Siis vaata, kuidas Kuu ja Maa varjud teevad varjutusi.</p>
+  <p class="byline">Kamilla Aisin • Tabasalu kool</p>
+  <nav class="tabs" role="tablist"><button class="tab" role="tab" data-t="t1" aria-selected="true">Varjulabor</button><button class="tab" role="tab" data-t="t2" aria-selected="false">Päikese- ja kuuvarjutus</button><button class="tab" role="tab" data-t="t3" aria-selected="false">Miks mitte iga kuu?</button><button class="tab" role="tab" data-t="t4" aria-selected="false">Küsimused</button></nav>
+</header>
+<main>
+  <section id="t1">
+    <div class="lab">
+      <div>
+        <div class="stage"><svg id="sv" viewBox="0 0 1000 480" role="img" aria-label="Valgusallikas, keha ja ekraan varjuga"></svg></div>
+        <p style="font-size:14px;color:var(--mut);margin:8px 0 0">Lohista keha (hall kera) vasakule-paremale. Ekraanil paremal: <b>must</b> = täisvari, <b>hall</b> = poolvari.</p>
+      </div>
+      <div class="panel">
+        <div><span class="lbl">Valgusallikas</span><div class="seg" id="mode"><button data-v="1" aria-pressed="true">väike (punkt)</button><button data-v="2" aria-pressed="false">kaks väikest</button><button data-v="3" aria-pressed="false">suur</button></div></div>
+        <div id="sizeRow"><label for="ssize">Allika suurus: <span class="val" id="ssv"></span></label><input id="ssize" type="range" min="20" max="160" value="100"></div>
+        <div><label for="obx">Keha asukoht: <span class="val" id="obv"></span></label><input id="obx" type="range" min="300" max="760" value="480"></div>
+        <div><span class="lbl">Vari ekraanil (vaade eest)</span>
+          <svg id="front" viewBox="0 0 240 240" style="width:100%;max-width:240px;background:#fff;border-radius:12px;display:block;margin:auto" aria-label="Vari ekraanil eestvaates"></svg></div>
+        <div class="card" style="border-top-color:var(--teal)"><p id="expl" style="margin:0"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t2" hidden>
+    <p class="lead">Joonis ei ole mõõtkavas – päriselt on Päike palju suurem ja kaugemal. Lohista Kuud tema orbiidil või vajuta „Mängi“.</p>
+    <div class="lab">
+      <div class="stage"><svg id="ec" viewBox="0 0 1000 520" role="img" aria-label="Päike, Maa ja Kuu varjudega"></svg></div>
+      <div class="panel">
+        <div class="row"><button class="btn" id="play">▶ Mängi</button><button class="btn alt" id="toSolar">Päikesevarjutus</button><button class="btn alt" id="toLunar">Kuuvarjutus</button></div>
+        <div><span class="lbl">Vaade Maalt</span><svg id="view" viewBox="0 0 240 240" style="width:100%;max-width:240px;border-radius:12px;display:block;margin:auto" aria-label="Mida näeb inimene Maal"></svg></div>
+        <div class="card" style="border-top-color:var(--teal)"><p class="eye" style="color:var(--teal);margin-bottom:2px" id="etitle"></p><p id="eexpl" style="margin:0"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t3" hidden>
+    <p class="eye">Mõtle</p><h2>Miks ei ole varjutust igas kuus?</h2>
+    <p class="lead">Kuu orbiit on Maa orbiidi suhtes umbes 5° <b>kaldu</b>. Külgvaates on näha: enamasti läheb Kuu Päikese–Maa joonest üles- või allapoolt mööda. Vajuta „Järgmine kuu“ ja loe, mitu varjutust aasta jooksul tuleb.</p>
+    <div class="lab">
+      <div class="stage"><svg id="tilt" viewBox="0 0 1000 420" role="img" aria-label="Külgvaade: Kuu orbiit on kaldu"></svg></div>
+      <div class="panel">
+        <div class="big" id="month"></div>
+        <div class="row"><button class="btn" id="next">Järgmine kuu →</button><button class="btn alt" id="treset">Otsast</button></div>
+        <table class="t"><thead><tr><th>Kuu</th><th>Noorkuu</th><th>Täiskuu</th></tr></thead><tbody id="tlog"></tbody></table>
+        <div class="note">Varjutus tuleb ainult siis, kui noor- või täiskuu satub <b>sõlme</b> lähedale – kohta, kus Kuu orbiit lõikab Maa orbiidi tasandit.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t4" hidden>
+    <p class="eye">Kontroll</p><h2>Küsimused</h2><p class="lead">Õigeid vastuseid: <span class="score" id="qsc">0 / 6</span></p><div id="quiz"></div>
+  </section>
+</main>
+<script>
+// ühised abifunktsioonid
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const S=(tag,at={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e};
+const fmt=(v,d=1)=>{const r=Math.round(v*10**d)/10**d;return String(r).replace('.',',')};
+const deg=r=>r*180/Math.PI,rad=d=>d*Math.PI/180;
+const setMsg=(el,html,cls)=>{el.innerHTML=html;el.className='msg'+(cls?' '+cls:'')};
+function tabs(){$$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===b)));$$('main>section').forEach(s=>{s.hidden=s.id!==b.dataset.t});window.dispatchEvent(new Event('tabchange'))}))}
+// lohistamine SVG-s: kutsub cb(x,y) SVG koordinaatides
+function drag(svg,el,cb){
+  const pt=e=>{const p=svg.createSVGPoint();const t=e.touches?e.touches[0]:e;p.x=t.clientX;p.y=t.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+  let on=false;
+  el.addEventListener('pointerdown',e=>{on=true;el.setPointerCapture(e.pointerId);e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(on){const p=pt(e);cb(p.x,p.y)}});
+  el.addEventListener('pointerup',()=>on=false);el.addEventListener('pointercancel',()=>on=false);
+}
+// mitmikvalikuga küsimused: [{q,o:[...],a:index,e:'selgitus'}]
+function quiz(box,Q,scoreEl){
+  let sc=0;box.replaceChildren();
+  Q.forEach((it,i)=>{const c=document.createElement('div');c.className='qcard';
+    c.innerHTML=`<p class="eye" style="color:var(--teal)">Küsimus ${i+1}</p><h3></h3><div class="opts"></div><div class="msg"></div>`;
+    c.querySelector('h3').textContent=it.q;const o=c.querySelector('.opts'),m=c.querySelector('.msg');let done=false;
+    it.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.addEventListener('click',()=>{
+      if(done)return;if(k===it.a){done=true;b.classList.add('ok');if(!c.dataset.miss)sc++;if(scoreEl)scoreEl.textContent=`${sc} / ${Q.length}`;setMsg(m,'<strong>Õige!</strong> '+it.e,'ok')}
+      else{b.classList.add('bad');c.dataset.miss=1;setMsg(m,'Vaata veel kord joonist ja proovi uuesti.','bad')}});o.append(b)});
+    box.append(c)});
+}
+</script>
+<script>
+{
+tabs();
+// ---------- 1. varjulabor ----------
+const sv=$('#sv'),SX=120,SCR=900,CY=240,OR=55;let mode=1,ssz=100,obx=480;
+$$('#mode button').forEach(b=>b.addEventListener('click',()=>{$$('#mode button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));mode=+b.dataset.v;draw()}));
+$('#ssize').addEventListener('input',e=>{ssz=+e.target.value;draw()});
+$('#obx').addEventListener('input',e=>{obx=+e.target.value;draw()});
+function sources(){if(mode===1)return [{x:SX,y:CY,l:'A'}];if(mode===2)return [{x:SX,y:CY-ssz/2,l:'A'},{x:SX,y:CY+ssz/2,l:'B'}];
+  const n=25,a=[];for(let i=0;i<n;i++)a.push({x:SX,y:CY-ssz/2+ssz*i/(n-1)});return a}
+const blocked=(s,px,py)=>{// lõik s→(px,py) lõikab kera?
+  const dx=px-s.x,dy=py-s.y,t=Math.max(0,Math.min(1,((obx-s.x)*dx+(CY-s.y)*dy)/(dx*dx+dy*dy)));const cx=s.x+t*dx,cy=s.y+t*dy;return Math.hypot(cx-obx,cy-CY)<OR};
+function profile(){const src=sources(),prof=[];for(let y=0;y<=480;y+=4){let v=0;src.forEach(s=>{if(!blocked(s,SCR,y))v++});prof.push(v/src.length)}return prof}
+function tangents(s){const d=Math.hypot(obx-s.x,CY-s.y),base=Math.atan2(CY-s.y,obx-s.x),da=Math.asin(OR/d);return [base-da,base+da].map(a=>{const t=(SCR-s.x)/Math.cos(a);return [SCR,s.y+t*Math.sin(a)]})}
+function draw(){
+  sv.replaceChildren();sv.append(S('rect',{x:0,y:0,width:1000,height:480,fill:'#fffdf6'}));
+  const src=sources(),prof=profile();
+  // valgustatud ala ekraanil
+  prof.forEach((v,i)=>{const g=Math.round(30+v*225);sv.append(S('rect',{x:SCR,y:i*4,width:26,height:4,fill:`rgb(${g},${g},${g})`}))});
+  sv.append(S('rect',{x:SCR,y:0,width:26,height:480,fill:'none',stroke:'#6a8e9c','stroke-width':2}));
+  // äärmuslikud kiired
+  const ext=mode===3?[src[0],src[src.length-1]]:src,cols=['#D99A1E','#C2571A'];
+  ext.forEach((s,k)=>tangents(s).forEach(([x,y])=>sv.append(S('line',{x1:s.x,y1:s.y,x2:x,y2:y,stroke:cols[k%2],'stroke-width':2.5,opacity:.85}))));
+  // allikad
+  if(mode===3){sv.append(S('rect',{x:SX-16,y:CY-ssz/2,width:32,height:ssz,rx:16,fill:'#F7C15A',stroke:'#D99A1E','stroke-width':3}))}
+  else src.forEach((s,k)=>{sv.append(S('circle',{cx:s.x,cy:s.y,r:13,fill:'#F7C15A',stroke:'#D99A1E','stroke-width':3}),S('text',{x:s.x-24,y:s.y+6,'text-anchor':'end','font-size':18,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#7a5208'},s.l))});
+  // keha
+  const ob=S('circle',{cx:obx,cy:CY,r:OR,fill:'#5b6675',stroke:'#1B2A3A','stroke-width':3,style:'cursor:ew-resize'});sv.append(ob);
+  sv.append(S('text',{x:obx,y:CY+OR+26,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#1B2A3A'},'keha ↔'));
+  sv.append(S('text',{x:SCR-10,y:24,'text-anchor':'end','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#1B2A3A'},'ekraan'));
+  drag(sv,ob,x=>{obx=Math.max(300,Math.min(760,Math.round(x)));$('#obx').value=obx;draw()});
+  // sildid täis/poolvari
+  let umb=prof.filter(v=>v===0).length*4,pen=prof.filter(v=>v>0&&v<1).length*4;
+  // eestvaade: radiaalne profiil
+  const fr=$('#front');fr.replaceChildren();fr.append(S('rect',{x:0,y:0,width:240,height:240,fill:'#fff'}));
+  for(let r=118;r>=0;r-=2){const idx=Math.round((CY+r*2)/4),v=prof[Math.min(prof.length-1,idx)];const g=Math.round(30+v*225);fr.append(S('circle',{cx:120,cy:120,r,fill:`rgb(${g},${g},${g})`}))}
+  $('#ssv').textContent=ssz;$('#obv').textContent=obx<=400?'allika lähedal':obx>=680?'ekraani lähedal':'keskel';
+  $('#sizeRow').style.display=mode===1?'none':'block';
+  let t;
+  if(mode===1)t='Väike (punkt)valgusallikas annab ainult TÄISVARJU – selgete piirjoontega musta varju. Poolvarju ei teki.';
+  else if(mode===2)t=`Kaks allikat: kus ei paista kumbki (A ega B) – täisvari; kus paistab ainult üks – poolvari. ${umb?'':'Praegu täisvarju ei olegi – keha on liiga lähedal ekraanile? Proovi!'}`;
+  else t=umb>0?'Suur valgusallikas: keskel täisvari, ümber laialivalguv poolvari. Mida lähemal keha on ALLIKALE, seda laiem on poolvari ja väiksem täisvari.':'Täisvarju ei ole – ainult poolvari! Nii juhtub, kui allikas on suurem kui keha ja keha on ekraanist kaugel.';
+  $('#expl').textContent=t;
+}
+draw();
+
+// ---------- 2. varjutused ----------
+const ec=$('#ec'),SUN={x:110,y:260,r:95},EA={x:560,y:260,r:42},MO=180,MR=16;let ang=40,playing=null;
+function cone(g,b,col,len,op){ // täisvarju koonus keha b taha (Päikesest eemale)
+  const L=len,tipx=b.x+L;g.append(S('path',{d:`M${b.x} ${b.y-b.r} L${tipx} ${b.y} L${b.x} ${b.y+b.r}Z`,fill:col,opacity:op}))}
+function drawE(){
+  ec.replaceChildren();ec.append(S('rect',{x:0,y:0,width:1000,height:520,fill:'#0f1b2b'}));
+  for(let i=0;i<70;i++)ec.append(S('circle',{cx:(i*373+i*i*7)%1000,cy:(i*197+i*i*13)%520,r:1.2,fill:'#fff',opacity:.5}));
+  const mx=EA.x+MO*Math.cos(rad(ang)),my=EA.y-MO*Math.sin(rad(ang));
+  // valgus ja varjud
+  ec.append(S('path',{d:`M${SUN.x} ${SUN.y-SUN.r} L1000 ${SUN.y-SUN.r-120} L1000 ${SUN.y+SUN.r+120} L${SUN.x} ${SUN.y+SUN.r}Z`,fill:'#F7C15A',opacity:.07}));
+  // Maa vari
+  ec.append(S('path',{d:`M${EA.x} ${EA.y-EA.r} L1000 ${EA.y-EA.r-40} L1000 ${EA.y+EA.r+40} L${EA.x} ${EA.y+EA.r}Z`,fill:'#000',opacity:.35}));
+  cone(ec,EA,'#000',300,.55);
+  // Kuu vari (suunaga Päikesest eemale)
+  const dir=Math.atan2(my-SUN.y,mx-SUN.x),len=200;
+  const px=Math.cos(dir+Math.PI/2)*MR,py=Math.sin(dir+Math.PI/2)*MR;
+  ec.append(S('path',{d:`M${mx+px} ${my+py} L${mx+Math.cos(dir)*len} ${my+Math.sin(dir)*len} L${mx-px} ${my-py}Z`,fill:'#000',opacity:.6}));
+  ec.append(S('path',{d:`M${mx+px} ${my+py} L${mx+Math.cos(dir)*len+Math.cos(dir+Math.PI/2)*60} ${my+Math.sin(dir)*len+Math.sin(dir+Math.PI/2)*60} L${mx+Math.cos(dir)*len-Math.cos(dir+Math.PI/2)*60} ${my+Math.sin(dir)*len-Math.sin(dir+Math.PI/2)*60} L${mx-px} ${my-py}Z`,fill:'#000',opacity:.25}));
+  // orbiit
+  ec.append(S('circle',{cx:EA.x,cy:EA.y,r:MO,fill:'none',stroke:'#8A9BB0','stroke-width':1.5,'stroke-dasharray':'5 6'}));
+  // Päike, Maa
+  ec.append(S('circle',{cx:SUN.x,cy:SUN.y,r:SUN.r,fill:'#F7C15A'}),S('circle',{cx:SUN.x,cy:SUN.y,r:SUN.r-18,fill:'#FBD983'}));
+  ec.append(S('text',{x:SUN.x,y:SUN.y+6,'text-anchor':'middle','font-size':20,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#7a5208'},'Päike'));
+  ec.append(S('circle',{cx:EA.x,cy:EA.y,r:EA.r,fill:'#2B5FB8'}),S('path',{d:`M${EA.x} ${EA.y-EA.r} A${EA.r} ${EA.r} 0 0 1 ${EA.x} ${EA.y+EA.r}Z`,fill:'#0b1a33',opacity:.55}));
+  ec.append(S('text',{x:EA.x,y:EA.y+EA.r+24,'text-anchor':'middle','font-size':17,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#cfe3ea'},'Maa'));
+  // Kuu
+  const a360=((ang%360)+360)%360,near=x=>Math.min(Math.abs(a360-x),360-Math.abs(a360-x));
+  // Kuu on Maast vasakul (Päikese poole), kui nurk 180? – meie joonisel Päike vasakul: noorkuu = 180°
+  const newMoon=near(180)<10,fullMoon=near(0)<10;
+  const mc=fullMoon?'#a8432c':'#d9d9d9';
+  const moon=S('circle',{cx:mx,cy:my,r:MR,fill:mc,stroke:'#fff','stroke-width':2,style:'cursor:grab'});ec.append(moon);
+  ec.append(S('text',{x:mx,y:my-MR-8,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#fff'},'Kuu'));
+  drag(ec,moon,(x,y)=>{ang=deg(Math.atan2(EA.y-y,x-EA.x));drawE()});
+  // vaade Maalt
+  const v=$('#view');v.replaceChildren();
+  if(newMoon){const off=(near(180))*6;v.append(S('rect',{x:0,y:0,width:240,height:240,fill:near(180)<3?'#0f1b2b':'#4b7fb8'}));
+    v.append(S('circle',{cx:120,cy:120,r:70,fill:'#F7C15A'}),S('circle',{cx:120+off*(a360<180?-1:1),cy:120,r:72,fill:'#111'}));
+    if(near(180)<3)v.append(S('circle',{cx:120,cy:120,r:86,fill:'none',stroke:'#fff3cf','stroke-width':6,opacity:.6}));
+    $('#etitle').textContent='Päikesevarjutus';$('#eexpl').textContent='Kuu on Päikese ja Maa vahel. Kuu vari langeb Maale: täisvarjus on täielik, poolvarjus osaline päikesevarjutus. Juhtub ainult noorkuu ajal.'}
+  else if(fullMoon){v.append(S('rect',{x:0,y:0,width:240,height:240,fill:'#0f1b2b'}),S('circle',{cx:120,cy:120,r:70,fill:near(0)<4?'#a8432c':'#c98d78'}));
+    $('#etitle').textContent='Kuuvarjutus';$('#eexpl').textContent='Maa on Päikese ja Kuu vahel. Kuu satub Maa varju. Täielikul varjutusel on Kuu punakas – Maa atmosfäär murrab natuke valgust varju sisse. Juhtub ainult täiskuu ajal.'}
+  else{v.append(S('rect',{x:0,y:0,width:240,height:240,fill:'#4b7fb8'}),S('circle',{cx:60,cy:80,r:34,fill:'#F7C15A'}),S('circle',{cx:170,cy:150,r:24,fill:'#e8e8e8'}));
+    $('#etitle').textContent='Varjutust ei ole';$('#eexpl').textContent='Päike, Maa ja Kuu ei ole ühel joonel. Liiguta Kuud Päikese ja Maa vahele või Maa taha.'}
+}
+function animate(){ang=(ang+0.6)%360;drawE();playing=requestAnimationFrame(animate)}
+$('#play').addEventListener('click',()=>{if(playing){cancelAnimationFrame(playing);playing=null;$('#play').textContent='▶ Mängi'}else{$('#play').textContent='❚❚ Peata';animate()}});
+$('#toSolar').addEventListener('click',()=>{ang=180;drawE()});$('#toLunar').addEventListener('click',()=>{ang=0;drawE()});
+window.addEventListener('tabchange',()=>{if(playing){cancelAnimationFrame(playing);playing=null;$('#play').textContent='▶ Mängi'}});
+drawE();
+
+// ---------- 3. kaldega orbiit ----------
+const ti=$('#tilt');let mon=0;const LOGS=[];
+// sõlmede suund nihkub Päikese suhtes ~ 30° kuus (lihtsustus); varjutus kui |kõrvalekalle| väike
+const offs=m=>{const node=rad(25+m*31);return {nw:Math.sin(node)*90,fl:-Math.sin(node)*90}};
+function drawT(){
+  ti.replaceChildren();ti.append(S('rect',{x:0,y:0,width:1000,height:420,fill:'#0f1b2b'}));
+  ti.append(S('line',{x1:0,y1:210,x2:1000,y2:210,stroke:'#8A9BB0','stroke-width':1.5,'stroke-dasharray':'6 6'}));
+  ti.append(S('text',{x:150,y:236,'text-anchor':'start','font-size':14,'font-family':'Nunito,sans-serif',fill:'#C8D1DA'},'Päikese–Maa joon (Maa orbiidi tasand)'));
+  ti.append(S('circle',{cx:70,cy:210,r:60,fill:'#F7C15A'}),S('circle',{cx:600,cy:210,r:34,fill:'#2B5FB8'}));
+  ti.append(S('path',{d:'M600 176 L1000 196 L1000 224 L600 244Z',fill:'#000',opacity:.45}));
+  const o=offs(mon);
+  ti.append(S('line',{x1:420,y1:210-o.nw,x2:780,y2:210-o.fl,stroke:'#cfe3ea','stroke-width':2,'stroke-dasharray':'4 6'}));
+  const mk=(x,y,lab,ec)=>{ti.append(S('circle',{cx:x,cy:y,r:16,fill:ec?'#F2A65A':'#d9d9d9',stroke:ec?'#fff':'none','stroke-width':3}),S('text',{x,y:y+(y<210?-26:38),'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#fff'},lab))};
+  const ns=Math.abs(o.nw)<22,fs=Math.abs(o.fl)<22;
+  mk(420,210-o.nw,ns?'noorkuu – PÄIKESEVARJUTUS':'noorkuu',ns);mk(780,210-o.fl,fs?'täiskuu – KUUVARJUTUS':'täiskuu',fs);
+  $('#month').textContent=`${mon+1}. kuu`;
+  return {ns,fs};
+}
+function step(){const r=drawT();LOGS[mon]=r;$('#tlog').innerHTML=LOGS.map((r,i)=>r?`<tr><td>${i+1}.</td><td>${r.ns?'<b style="color:var(--rust)">varjutus</b>':'–'}</td><td>${r.fs?'<b style="color:var(--rust)">varjutus</b>':'–'}</td></tr>`:'').join('')}
+$('#next').addEventListener('click',()=>{if(mon<11){mon++;step()}});
+$('#treset').addEventListener('click',()=>{mon=0;LOGS.length=0;step()});
+step();
+
+quiz($('#quiz'),[
+ {q:'Mis on vari?',o:['ruumipiirkond, kuhu valgus ei levi või levib osaliselt','valguse peegeldus','must värv'],a:0,e:'Vari tekib, sest valgus levib sirgjooneliselt ja läbipaistmatu keha takistab seda.'},
+ {q:'Milline valgusallikas annab ainult täisvarju?',o:['väga väike (punkt)allikas','suur allikas','kaks allikat'],a:0,e:'Punktallikast lähtuvad kiired on kas takistatud või mitte – vahepealset ei ole.'},
+ {q:'Mis on poolvari?',o:['piirkond, kuhu jõuab osa valgust','piirkond, kuhu ei jõua üldse valgust','varju keskosa'],a:0,e:'Poolvarju jõuab valgus ainult osast valgusallikast.'},
+ {q:'Millal saab toimuda päikesevarjutus?',o:['noorkuu ajal','täiskuu ajal','igal ööl'],a:0,e:'Kuu peab olema Päikese ja Maa vahel – see on noorkuu.'},
+ {q:'Miks on täielikult varjutatud Kuu punakas?',o:['Maa atmosfäär murrab punast valgust varju sisse','Kuu kuumeneb','Kuu kiirgab ise punast valgust'],a:0,e:'Atmosfäär hajutab sinist valgust, punane jõuab murdudes Kuuni.'},
+ {q:'Miks ei ole varjutust iga kuu?',o:['Kuu orbiit on Maa orbiidi suhtes kaldu','Kuu on liiga väike','Päike on liiga kaugel'],a:0,e:'Enamasti läheb Kuu varjust üles- või allapoolt mööda.'}],$('#qsc'));
+}
+</script>
+</body>
+</html>

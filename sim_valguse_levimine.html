@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valguse levimine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: rahulik, näitlik – füüsika 8. klass, eriti neile, kellel on raskusi
+   IDEA: „optikalaud“ – üks suur joonis, mida saab käega muuta; all lühikesed ülesanded
+   PICTURE: suur SVG-katse; kõik arvud joonisel endal
+   COLOUR+TYPE: sari „Kamilla Aisin“: tumesinine #1B2A3A, birjuus #0F7480, oranž #D99A1E, rooste #C2571A; Nunito
+   LAYOUT: tumesinine päis → (vahelehed) → joonis + juhtnupud → ülesanded */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F7F6F1,#141d28);--ink:light-dark(#1B2A3A,#e8edf2);--mut:light-dark(#5b6675,#a9b4c0);
+  --teal:light-dark(#0F7480,#5fc0c8);--navy:#1B2A3A;--orange:#D99A1E;--rust:light-dark(#C2571A,#ef9a6a);--red:light-dark(#C0392B,#e8796c);--blue:light-dark(#2B5FB8,#86a9e6);
+  --pan:light-dark(#E9EEF1,#1c2836);--card:light-dark(#FDFDFB,#22303f);--line:light-dark(#D5DCE2,#33465a);
+  --yel:light-dark(#FBEFD9,#3a3020);--ok:light-dark(#e3f1f2,#173a3f);--bad:light-dark(#f8e3e0,#3e2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--navy);color:#fff;padding:26px max(4vw,calc((100% - 1200px)/2)) 0}
+header .eye{color:#F2A65A}
+.eye{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin:0 0 6px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.06;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.sub{color:#C8D1DA;margin:0 0 4px;max-width:820px}
+.byline{color:#8A9BB0;font-size:13px;margin:0 0 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:0;background:none;color:#C8D1DA;padding:12px 14px;min-height:48px;font-weight:700;border-bottom:4px solid transparent}
+.tab[aria-selected=true]{color:#fff;border-color:#F2A65A}
+header.notabs{padding-bottom:18px}
+main{max-width:1200px;margin:auto;padding:22px max(4vw,16px) 60px}
+main>section[hidden]{display:none}
+h2{font-size:24px;font-weight:800;margin:0 0 4px;line-height:1.2}
+h3{font-size:18px;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 14px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;touch-action:none}
+.stage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.lab{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--pan);border-radius:16px;padding:16px;display:grid;gap:14px}
+.panel label,.lbl{font-weight:800;display:block;margin-bottom:4px}
+.val{font-weight:800;color:var(--rust)}
+input[type=range]{width:100%;accent-color:#C2571A;height:32px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--rust);background:var(--yel)}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;min-height:46px;font-weight:800}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--rust);border-radius:14px;padding:14px 16px}
+.note{background:var(--yel);border-left:5px solid var(--orange);border-radius:10px;padding:10px 14px}
+.msg{border-radius:10px;padding:10px 14px;background:var(--card);border:1px solid var(--line);min-height:48px}
+.msg:empty{display:none}
+.msg.ok{background:var(--ok);border-color:transparent;border-left:5px solid var(--teal)}
+.msg.bad{background:var(--bad);border-color:transparent;border-left:5px solid var(--red)}
+.big{font-size:28px;font-weight:800;line-height:1.1}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.fact{background:var(--card);border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
+.fact b{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.fact span{font-size:19px;font-weight:800}
+.tasks{margin-top:22px}
+.qcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:16px;margin-bottom:12px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700}
+.opt.ok{border-color:var(--teal);background:var(--ok)}.opt.bad{border-color:var(--red);background:var(--bad)}
+.score{font-weight:800;color:var(--teal)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+</style>
+</head>
+<body>
+<header class="">
+  <p class="eye">Füüsika · 8. klass · simulatsioon</p>
+  <h1>Valguse levimine</h1>
+  <p class="sub">Valgus levib sirgjooneliselt ja väga kiiresti. Miks me valguskiirt ise ei näe – ja kui kaua tuleb valgus tähtedelt?</p>
+  <p class="byline">Kamilla Aisin • Tabasalu kool</p>
+  <nav class="tabs" role="tablist"><button class="tab" role="tab" data-t="t1" aria-selected="true">Laser ja udu</button><button class="tab" role="tab" data-t="t2" aria-selected="false">Valgusvihud</button><button class="tab" role="tab" data-t="t3" aria-selected="false">Valguse võidujooks</button><button class="tab" role="tab" data-t="t4" aria-selected="false">Valgusaasta</button><button class="tab" role="tab" data-t="t5" aria-selected="false">Küsimused</button></nav>
+</header>
+<main>
+  <section id="t1">
+    <div class="lab">
+      <div class="stage"><svg id="fog" viewBox="0 0 1000 420" role="img" aria-label="Laser pimedas ruumis"></svg></div>
+      <div class="panel">
+        <div><label for="fg">Udu / tolm õhus: <span class="val" id="fgv"></span></label><input id="fg" type="range" min="0" max="100" value="0"></div>
+        <div class="card" style="border-top-color:var(--teal)"><p id="fexp" style="margin:0"></p></div>
+        <div class="note">Valgus liigub meist <b>mööda</b>. Me näeme ainult seda valgust, mis jõuab <b>meie silma</b>: valgusallikat ja pinda, millele valgus langeb – või tolmukübemeid, mis hajutavad valgust meie poole.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t2" hidden>
+    <div class="lab">
+      <div class="stage"><svg id="bm" viewBox="0 0 1000 420" role="img" aria-label="Valgusvihu tüübid"></svg></div>
+      <div class="panel">
+        <div><span class="lbl">Valgusvihk</span><div class="seg" id="btype"><button data-v="p" aria-pressed="true">paralleelne</button><button data-v="k" aria-pressed="false">koonduv</button><button data-v="h" aria-pressed="false">hajuv</button></div></div>
+        <div class="card" style="border-top-color:var(--teal)"><p class="eye" id="bn" style="color:var(--teal);margin-bottom:2px"></p><p id="bd" style="margin:0"></p></div>
+        <div class="qcard" style="margin:0"><h3>Milline valgusvihk on…</h3><p id="bq" style="font-weight:800;font-size:19px;margin:4px 0"></p><div class="opts" id="bo"></div><div class="msg" id="bmsg"></div><p class="score" id="bsc"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t3" hidden>
+    <p class="lead">Neli valguskiirt startivad korraga ja läbivad sama vahemaa (60 cm) erinevas keskkonnas. Animatsioon on <b>miljardeid kordi aeglustatud</b>!</p>
+    <div class="stage"><svg id="race" viewBox="0 0 1000 340" role="img" aria-label="Valguse võidujooks eri keskkondades"></svg></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="rgo">▶ Start</button><span id="rres" style="font-weight:700"></span></div>
+    <div class="note" style="margin-top:12px"><b>Miks?</b> Mida tihedamalt on aineosakesed koos (suurem optiline tihedus), seda rohkem takistusi – valgus liigub aeglasemalt. Kõige kiirem on valgus vaakumis: 300 000 km/s.</div>
+  </section>
+
+  <section id="t4" hidden>
+    <div class="lab">
+      <div class="stage"><svg id="ly" viewBox="0 0 1000 380" role="img" aria-label="Valgus liigub tähelt Maale"></svg></div>
+      <div class="panel">
+        <div><span class="lbl">Vali taevakeha</span><div class="seg" id="star"></div></div>
+        <div class="facts"><div class="fact"><b>kaugus</b><span id="lyd"></span></div><div class="fact"><b>valgus teel</b><span id="lyt"></span></div></div>
+        <div class="card" style="border-top-color:var(--teal)"><p id="lye" style="margin:0"></p></div>
+        <div class="note"><b>Valgusaasta</b> on vahemaa, mille valgus läbib vaakumis ühe aastaga: umbes 9,46 · 10¹² km. See on <b>pikkuse</b> ühik, mitte aja!</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t5" hidden>
+    <p class="eye">Kontroll</p><h2>Küsimused</h2><p class="lead">Õigeid vastuseid: <span class="score" id="qsc">0 / 6</span></p><div id="quiz"></div>
+  </section>
+</main>
+<script>
+// ühised abifunktsioonid
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const S=(tag,at={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e};
+const fmt=(v,d=1)=>{const r=Math.round(v*10**d)/10**d;return String(r).replace('.',',')};
+const deg=r=>r*180/Math.PI,rad=d=>d*Math.PI/180;
+const setMsg=(el,html,cls)=>{el.innerHTML=html;el.className='msg'+(cls?' '+cls:'')};
+function tabs(){$$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===b)));$$('main>section').forEach(s=>{s.hidden=s.id!==b.dataset.t});window.dispatchEvent(new Event('tabchange'))}))}
+// lohistamine SVG-s: kutsub cb(x,y) SVG koordinaatides
+function drag(svg,el,cb){
+  const pt=e=>{const p=svg.createSVGPoint();const t=e.touches?e.touches[0]:e;p.x=t.clientX;p.y=t.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+  let on=false;
+  el.addEventListener('pointerdown',e=>{on=true;el.setPointerCapture(e.pointerId);e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(on){const p=pt(e);cb(p.x,p.y)}});
+  el.addEventListener('pointerup',()=>on=false);el.addEventListener('pointercancel',()=>on=false);
+}
+// mitmikvalikuga küsimused: [{q,o:[...],a:index,e:'selgitus'}]
+function quiz(box,Q,scoreEl){
+  let sc=0;box.replaceChildren();
+  Q.forEach((it,i)=>{const c=document.createElement('div');c.className='qcard';
+    c.innerHTML=`<p class="eye" style="color:var(--teal)">Küsimus ${i+1}</p><h3></h3><div class="opts"></div><div class="msg"></div>`;
+    c.querySelector('h3').textContent=it.q;const o=c.querySelector('.opts'),m=c.querySelector('.msg');let done=false;
+    it.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.addEventListener('click',()=>{
+      if(done)return;if(k===it.a){done=true;b.classList.add('ok');if(!c.dataset.miss)sc++;if(scoreEl)scoreEl.textContent=`${sc} / ${Q.length}`;setMsg(m,'<strong>Õige!</strong> '+it.e,'ok')}
+      else{b.classList.add('bad');c.dataset.miss=1;setMsg(m,'Vaata veel kord joonist ja proovi uuesti.','bad')}});o.append(b)});
+    box.append(c)});
+}
+</script>
+<script>
+{
+tabs();
+// ---------- 1. udu ----------
+let fog=0;$('#fg').addEventListener('input',e=>{fog=+e.target.value;drawF()});
+function drawF(){const g=$('#fog');g.replaceChildren();g.append(S('rect',{x:0,y:0,width:1000,height:420,fill:'#0c121b'}));
+  g.append(S('rect',{x:900,y:40,width:40,height:340,fill:'#2a3442'}));
+  // osakesed
+  for(let i=0;i<Math.round(fog*2.2);i++){const x=(i*271+i*i*13)%880+20,y=(i*157+i*i*7)%380+20,near=Math.abs(y-210)<10;g.append(S('circle',{cx:x,cy:y,r:near?3:1.6,fill:near?'#ff5a4f':'#7c8794',opacity:near?.95:.45}))}
+  if(fog>0)g.append(S('line',{x1:110,y1:210,x2:900,y2:210,stroke:'#ff3b30','stroke-width':6,opacity:fog/140}));
+  g.append(S('circle',{cx:900,cy:210,r:12,fill:'#ff3b30'}),S('circle',{cx:900,cy:210,r:28,fill:'#ff3b30',opacity:.25}));
+  g.append(S('rect',{x:40,y:192,width:70,height:36,rx:6,fill:'#5b6675'}),S('rect',{x:110,y:202,width:10,height:16,fill:'#C0392B'}));
+  g.append(S('text',{x:75,y:252,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#C8D1DA'},'laser'),S('text',{x:920,y:30,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#C8D1DA'},'sein'));
+  // silm all
+  g.append(S('ellipse',{cx:500,cy:380,rx:30,ry:16,fill:'#fff'}),S('circle',{cx:500,cy:376,r:9,fill:'#2B5FB8'}));
+  $('#fgv').textContent=fog===0?'puhas õhk':fog<40?'natuke tolmu':'paks udu';
+  $('#fexp').textContent=fog===0?'Puhas õhk: valguskiirt ei näe! Näeme ainult laserit ja punast täppi seinal. Valgus liigub sirgjooneliselt meist mööda.':'Udu ja tolm hajutavad osa valgust igas suunas – ka meie silma poole. Nüüd paistab kogu kiire teekond (sirge joon!).';}
+drawF();
+
+// ---------- 2. vihud ----------
+const BT={p:['Paralleelne valgusvihk','Kiirte kaugus üksteisest ei muutu.'],k:['Koonduv valgusvihk','Kiired lähenevad üksteisele – nt läätsega (luubiga) kogutud päikesevalgus.'],h:['Hajuv valgusvihk','Kiired eemalduvad üksteisest – nt taskulamp, lambipirn.']};
+let bt='p';$$('#btype button').forEach(b=>b.addEventListener('click',()=>{$$('#btype button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));bt=b.dataset.v;drawB()}));
+function drawB(){const g=$('#bm');g.replaceChildren();g.append(S('rect',{x:0,y:0,width:1000,height:420,fill:'#0c121b'}));
+  const ys=[-90,-45,0,45,90];
+  if(bt==='p'){g.append(S('rect',{x:40,y:100,width:80,height:220,rx:10,fill:'#5b6675'}));ys.forEach(y=>g.append(S('line',{x1:120,y1:210+y,x2:960,y2:210+y,stroke:'#F7C15A','stroke-width':4})))}
+  if(bt==='k'){g.append(S('path',{d:'M300 90 Q340 210 300 330 Q260 210 300 90Z',fill:'#cfe7f2',opacity:.6}));ys.forEach(y=>{g.append(S('line',{x1:20,y1:210+y,x2:300,y2:210+y,stroke:'#F7C15A','stroke-width':4}),S('line',{x1:300,y1:210+y,x2:620,y2:210,stroke:'#F7C15A','stroke-width':4}),S('line',{x1:620,y1:210,x2:960,y2:210-y*1.06,stroke:'#F7C15A','stroke-width':2,opacity:.35}))});g.append(S('circle',{cx:620,cy:210,r:9,fill:'#fff'}))}
+  if(bt==='h'){g.append(S('circle',{cx:120,cy:210,r:22,fill:'#F7C15A'}));[-60,-30,-12,0,12,30,60].forEach(a=>g.append(S('line',{x1:120,y1:210,x2:120+880*Math.cos(rad(a/2.2)),y2:210+880*Math.sin(rad(a/2.2)),stroke:'#F7C15A','stroke-width':4})))}
+  $('#bn').textContent=BT[bt][0];$('#bd').textContent=BT[bt][1];}
+const BQ=[['laserikiir','p'],['taskulamp','h'],['päikesevalgus luubi taga','k'],['autotule valgus','h'],['kauge tähe valgus','p'],['lambipirn laes','h']];let bqi=0,bsc=0;
+function showBQ(){$('#bq').textContent=BQ[bqi][0];setMsg($('#bmsg'),'');const box=$('#bo');box.replaceChildren();let tried=false;
+  [['p','paralleelne'],['k','koonduv'],['h','hajuv']].forEach(([k,n])=>{const b=document.createElement('button');b.className='opt';b.textContent=n;b.addEventListener('click',()=>{
+    if(k===BQ[bqi][1]){b.classList.add('ok');if(!tried)bsc++;$('#bsc').textContent=`Õigeid: ${bsc} / ${BQ.length}`;setMsg($('#bmsg'),'Õige!','ok');setTimeout(()=>{if(bqi<BQ.length-1){bqi++;showBQ()}else setMsg($('#bmsg'),'Kõik tehtud!','ok')},900)}
+    else{b.classList.add('bad');tried=true;setMsg($('#bmsg'),'Vaata joonist ja mõtle, kas kiired lähenevad, eemalduvad või jäävad paralleelseks.','bad')}});box.append(b)})}
+drawB();showBQ();
+
+// ---------- 3. võidujooks ----------
+const LN=[['vaakum / õhk',3e8,'#e8eef2'],['vesi',2.25e8,'#cde8f4'],['klaas',2e8,'#d8efe7'],['teemant',1.24e8,'#e6ddf5']];let rr=null;
+function drawR(p){const g=$('#race');g.replaceChildren();g.append(S('rect',{x:0,y:0,width:1000,height:340,fill:'#fff'}));
+  LN.forEach(([n,v,c],i)=>{const y=20+i*78,fr=Math.min(1,p*v/3e8);g.append(S('rect',{x:160,y,width:780,height:60,rx:8,fill:c}),S('text',{x:20,y:y+36,'font-size':16,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#1B2A3A'},n));
+    const x=160+fr*780;g.append(S('line',{x1:160,y1:y+30,x2:x,y2:y+30,stroke:'#e0262b','stroke-width':5}),S('circle',{cx:x,cy:y+30,r:9,fill:'#ff3b30'}));
+    if(fr>=1)g.append(S('text',{x:925,y:y+54,'text-anchor':'end','font-size':14,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#1B2A3A'},`${fmt(0.6/v*1e9,1)} ns`))});
+  g.append(S('line',{x1:940,y1:10,x2:940,y2:330,stroke:'#1B2A3A','stroke-width':3,'stroke-dasharray':'8 6'}));}
+$('#rgo').addEventListener('click',()=>{if(rr)cancelAnimationFrame(rr);const t0=performance.now();const f=now=>{const p=(now-t0)/2200;drawR(p);if(p<2.5)rr=requestAnimationFrame(f);else{rr=null;$('#rres').textContent='Võitis vaakum (õhk)! Teemandis on valgus peaaegu 2,5 korda aeglasem.'}};rr=requestAnimationFrame(f)});
+drawR(0);
+
+// ---------- 4. valgusaasta ----------
+const ST=[['Kuu',1.28/31557600,'1,3 sekundit'],['Päike',500/31557600,'8 min 20 s'],['Proxima Centauri',4.2,'4,2 aastat'],['Siirius',8.6,'8,6 aastat'],['Põhjanael',440,'umbes 440 aastat']];
+let si=2;$('#star').innerHTML=ST.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===si}">${s[0]}</button>`).join('');
+$$('#star button').forEach(b=>b.addEventListener('click',()=>{si=+b.dataset.i;$$('#star button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawLY()}));
+function drawLY(){const g=$('#ly');g.replaceChildren();g.append(S('rect',{x:0,y:0,width:1000,height:380,fill:'#0c121b'}));
+  for(let i=0;i<60;i++)g.append(S('circle',{cx:(i*373+i*i*7)%1000,cy:(i*197+i*i*13)%380,r:1.2,fill:'#fff',opacity:.5}));
+  g.append(S('circle',{cx:90,cy:190,r:40,fill:'#2B5FB8'}),S('text',{x:90,y:252,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#C8D1DA'},'Maa'));
+  const s=ST[si],dist=si<2?300:si<4?600:870;
+  g.append(S('circle',{cx:dist,cy:190,r:si===0?18:si===1?44:14,fill:si===0?'#d9d9d9':'#F7C15A'}),S('text',{x:dist,y:252,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Nunito,sans-serif',fill:'#C8D1DA'},s[0]));
+  g.append(S('line',{x1:dist-30,y1:190,x2:140,y2:190,stroke:'#F7C15A','stroke-width':3,'stroke-dasharray':'10 8'}));
+  const year=new Date().getFullYear();
+  $('#lyd').textContent=s[1]<0.01?(si===0?'384 000 km':'150 mln km'):fmt(s[1],1)+' valgusaastat';$('#lyt').textContent=s[2];
+  $('#lye').textContent=s[1]<0.01?`Valgus on ${s[0]==='Kuu'?'Kuult':'Päikeselt'} meieni teel ${s[2]}. Me näeme ${s[0]==='Kuu'?'Kuud':'Päikest'} alati natuke minevikus.`:`Valgus, mida sa täna näed, lahkus tähelt umbes aastal ${Math.round(year-s[1])}. Me näeme tähte sellisena, nagu ta oli siis!`;}
+drawLY();
+
+quiz($('#quiz'),[
+ {q:'Kuidas levib valgus ühtlases keskkonnas?',o:['sirgjooneliselt','lainetades üles-alla','ringikujuliselt'],a:0,e:'Seepärast tekivad ka teravate servadega varjud.'},
+ {q:'Miks me ei näe laserikiirt puhtas õhus?',o:['valgus liigub meist mööda, meie silma ei jõua','laser on liiga nõrk','valgus on nähtamatu'],a:0,e:'Näeme ainult valgust, mis jõuab silma.'},
+ {q:'Milline valgusvihk on taskulambi valgus?',o:['hajuv','koonduv','paralleelne'],a:0,e:'Kiired eemalduvad üksteisest.'},
+ {q:'Kus on valguse kiirus kõige suurem?',o:['vaakumis','vees','teemandis'],a:0,e:'Vaakumis umbes 300 000 km/s.'},
+ {q:'Mis on valgusaasta?',o:['vahemaa, mille valgus läbib aastaga','aeg, mille jooksul valgus kustub','aasta, mil leiutati lamp'],a:0,e:'See on pikkuse ühik.'},
+ {q:'Põhjanael on 440 valgusaasta kaugusel. Mida me näeme?',o:['tähte sellisena, nagu ta oli 440 aastat tagasi','tähte praegu','tähe tulevikku'],a:0,e:'Valgus oli 440 aastat teel.'}],$('#qsc'));
+}
+</script>
+</body>
+</html>
