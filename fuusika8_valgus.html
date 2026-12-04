@@ -1,1 +1,165 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Valgus ja valguse sirgjooniline levimine | Füüsika 8. klass</title>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --pdf-btn: #2b6cb0;
+      --pdf-btn-hover: #1e4e8c;
+      --sim-btn: #68b88e;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .top-nav { margin-bottom: 1.5rem; }
+    .btn-back {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card-bg);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .btn-back:hover { background: #f1f5f9; }
+    header {
+      background: var(--card-bg);
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      border-left: 6px solid var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+    }
+    header .badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    header h1 { margin: 0.3rem 0 0.5rem; font-size: 1.75rem; }
+    header p { margin: 0; color: var(--muted); }
+    h2 { font-size: 1.35rem; margin: 2rem 0 1rem; }
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .pdf-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .pdf-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .pdf-card p { margin: 0 0 1.25rem; font-size: 0.9rem; color: var(--muted); }
+    .btn-pdf {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--pdf-btn);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-pdf:hover { background-color: var(--pdf-btn-hover); }
+    .sim-placeholder {
+      background: var(--card-bg);
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="btn-back">← Tagasi avalehele</a>
+    </nav>
 
+    <header>
+      <div class="badge">⚡ Füüsika • 8. klass • Optika</div>
+      <h1>1. Valgus ja valguse sirgjooniline levimine</h1>
+      <p>Valgusallikad, elektromagnetlainete spekter, valguse kiirus ning varjude ja varjutuste tekkimine.</p>
+    </header>
+
+    <section>
+      <h2>📄 Esitlused ja konspektid</h2>
+      <div class="pdf-grid">
+        <article class="pdf-card">
+          <div>
+            <h3>Valgusallikad ja Päike</h3>
+            <p>Soojuslikud ja külmad valgusallikad, bioluminestsents, Päikese ehitus ja päikesetuul.</p>
+          </div>
+          <a href="fuusika8_valgusallikad_paike.pdf" target="_blank" class="btn-pdf">Ava esitlus (PDF)</a>
+        </article>
+
+        <article class="pdf-card">
+          <div>
+            <h3>Nähtav ja nähtamatu valgus</h3>
+            <p>Aatomi mudel, footon ja laine, lainepikkus, elektromagnetlainete skaala ning RGB-värvisüsteem.</p>
+          </div>
+          <a href="fuusika8_nahtav_valgus.pdf" target="_blank" class="btn-pdf">Ava esitlus (PDF)</a>
+        </article>
+
+        <article class="pdf-card">
+          <div>
+            <h3>Valguse sirgjooneline levimine</h3>
+            <p>Valguskiir ja valgusvihud, valguse kiirus erinevates keskkondades, valgusaasta ning ülesanded.</p>
+          </div>
+          <a href="fuusika8_valguse_levimine.pdf" target="_blank" class="btn-pdf">Ava esitlus (PDF)</a>
+        </article>
+
+        <article class="pdf-card">
+          <div>
+            <h3>Vari ja varjutused</h3>
+            <p>Täisvari ja poolvari, Päikesevarjutus ja Kuuvarjutus ning Kuu orbiidi kalle.</p>
+          </div>
+          <a href="fuusika_vari_ja_varjutused.pdf" target="_blank" class="btn-pdf">Ava esitlus (PDF)</a>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>🎮 Interaktiivsed õpirakendused</h2>
+      <div class="sim-placeholder">
+        Interaktiivsed simulatsioonid ja harjutused on väljatöötamisel...
+      </div>
+    </section>
+
+    <footer>
+      Koostanud: Kamilla Aisin • Füüsika- ja keemiaõpetaja
+    </footer>
+  </div>
+</body>
+</html>
