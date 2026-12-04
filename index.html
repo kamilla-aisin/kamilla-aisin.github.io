@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Füüsika ja Keemia — Õppematerjalid ja kursused</title>
+  
+  <!-- MathJax valemite ja keemiliste võrrandite kuvamiseks -->
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <!-- Stiilid -->
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #222; background-color: #fafafa; }
+    header { background: #fff; border-bottom: 3px solid #0072ce; padding: 20px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    header h1 { margin: 0 0 8px 0; color: #0072ce; }
+    nav { margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; }
+    nav a { text-decoration: none; background: #eef6fc; color: #0072ce; padding: 8px 14px; border-radius: 6px; font-weight: 600; transition: 0.2s; }
+    nav a:hover { background: #0072ce; color: #fff; }
+    .card { background: #fff; border-left: 4px solid #0072ce; padding: 20px; margin-bottom: 20px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .course-box { background: #fff; border: 1px solid #e0e0e0; padding: 15px; border-radius: 6px; }
+    .course-box h3 { margin-top: 0; color: #333; }
+    iframe { width: 100%; border: 1px solid #ddd; border-radius: 6px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Füüsika ja Keemia Õpikeskkond</h1>
+    <p>Ülesanded, videod, esitlused, kursused ja interaktiivsed simulatsioonid</p>
+    <nav>
+      <a href="#fuusika">Füüsika</a>
+      <a href="#keemia">Keemia</a>
+      <a href="#kursused">Kursused</a>
+      <a href="#simulatsioonid">Simulatsioonid</a>
+    </nav>
+  </header>
+
+  <section id="kursused">
+    <h2>Kursused ja teemad</h2>
+    <div class="grid">
+      <div class="course-box">
+        <h3>⚛️ Keemia alused</h3>
+        <p>Aatomi ehitus, perioodilisustabel, keemiline side ja reaktsioonivõrrandid.</p>
+      </div>
+      <div class="course-box">
+        <h3>⚡ Mehaanika ja energia</h3>
+        <p>Liikumine, jõud, töö, võimsus ja energia jäävuse seadus.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" id="fuusika">
+    <h2>Näidisülesanded (valemite tugi)</h2>
+    <p><strong>Füüsika:</strong> Leia keha kineetiline energia, kui keha mass on $m = 2\text{ kg}$ ja kiirus $v = 5\text{ м/s}$:</p>
+    $$E_k = \frac{mv^2}{2}$$
+    
+    <p id="keemia"><strong>Keemia:</strong> Tasakaalusta metaani põlemise reaktsioonivõrrand:</p>
+    $$\text{CH}_4 + 2\text{O}_2 \rightarrow \text{CO}_2 + 2\text{H}_2\text{O}$$
+  </div>
+
+  <div class="card" id="simulatsioonid">
+    <h2>Interaktiivne simulatsioon: Ehita aatom (PhET)</h2>
+    <p>Katseta, kuidas prootonite, neutronite ja elektronide arv muudab keemilist elementi ja laengut.</p>
+    <!-- PhET eestikeelne versioon -->
+    <iframe src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_et.html" height="520" allowfullscreen></iframe>
+  </div>
+
+</body>
+</html>
