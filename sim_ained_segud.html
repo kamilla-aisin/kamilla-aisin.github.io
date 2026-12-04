@@ -1,0 +1,443 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lihtained, liitained ja segud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F3; --surface:#FCFDFD; --ink:#1C2836; --muted:#4F5C6C; --line:#C9D3DC; --soft:#E0E7ED;
+  --pure:#0E7C86; --pure-soft:#D5F0F2;     /* puhas aine */
+  --mix:#B5541B; --mix-soft:#FBE6D6;       /* segu */
+  --simple:#2860C4; --simple-soft:#DCE7FA; /* lihtaine */
+  --comp:#6A3FC2; --comp-soft:#ECE4FA;     /* liitaine */
+  --ok:#1B7F53; --ok-soft:#DCF2E6; --bad:#C2332A; --bad-soft:#FBE2DF;
+  --box:#FFFFFF;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  font-size:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A23; --surface:#1A2531; --ink:#E8EEF4; --muted:#A9B6C4; --line:#33414F; --soft:#24313E;
+    --pure:#4CC3CC; --pure-soft:#133236; --mix:#F0945C; --mix-soft:#3A2416; --simple:#7EA6F2; --simple-soft:#1D2B45; --comp:#B096F2; --comp-soft:#2A2244;
+    --ok:#4CC28A; --ok-soft:#173326; --bad:#F0756A; --bad-soft:#3A1F1E; --box:#223140; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121A23; --surface:#1A2531; --ink:#E8EEF4; --muted:#A9B6C4; --line:#33414F; --soft:#24313E;
+  --pure:#4CC3CC; --pure-soft:#133236; --mix:#F0945C; --mix-soft:#3A2416; --simple:#7EA6F2; --simple-soft:#1D2B45; --comp:#B096F2; --comp-soft:#2A2244;
+  --ok:#4CC28A; --ok-soft:#173326; --bad:#F0756A; --bad-soft:#3A1F1E; --box:#223140; color-scheme:dark;
+}
+:root.big{font-size:22px}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,Tahoma,sans-serif;line-height:1.5;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--simple);outline-offset:3px;border-radius:6px}
+sub{font-size:.68em;line-height:0}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:2px solid var(--line)}
+.topbar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1rem}
+.brand{font-weight:800;white-space:nowrap}
+.steps{display:flex;gap:.35rem;overflow-x:auto;flex:1;padding:.2rem;scrollbar-width:thin}
+.steps button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:.3rem .8rem;font-size:.85rem;white-space:nowrap;display:flex;gap:.4rem;align-items:center}
+.steps button b{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--soft);font-size:.8rem}
+.steps button[aria-current="step"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.steps button[aria-current="step"] b{background:var(--surface);color:var(--ink)}
+.tools button{border:2px solid var(--line);background:transparent;border-radius:10px;padding:.3rem .6rem;font-weight:800;min-width:2.6rem}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+main{max-width:1240px;margin:0 auto;padding:1.5rem 1rem 7rem}
+h1{font-size:2.4rem;line-height:1.15;margin:.2rem 0 .6rem;font-weight:800}
+h2{font-size:1.75rem;line-height:1.2;margin:0 0 .4rem;font-weight:800}
+h3{font-size:1.2rem;margin:.2rem 0 .5rem;font-weight:800}
+.lead{font-size:1.15rem;max-width:44rem;margin:0 0 1rem}
+.instr{display:inline-block;background:var(--soft);border-radius:10px;padding:.45rem .9rem;margin:.2rem 0 1.2rem;font-weight:700}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+@media (max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+@media (max-width:520px){.grid4,.grid3{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:1.2rem}
+.say{font-size:1.2rem;line-height:1.45;margin:.2rem 0 .6rem}
+.def{border-radius:14px;padding:.8rem 1rem;margin:.6rem 0;font-size:1.15rem;background:var(--soft)}
+.note{border-left:6px solid #E5A21A;background:#FDF0D3;color:#1C2836;padding:.7rem 1rem;border-radius:0 12px 12px 0;margin:.8rem 0}
+.good{border-left:6px solid var(--ok);background:var(--ok-soft);padding:.7rem 1rem;border-radius:0 12px 12px 0;margin:.8rem 0}
+.badw{border-left:6px solid var(--bad);background:var(--bad-soft);padding:.7rem 1rem;border-radius:0 12px 12px 0;margin:.8rem 0}
+
+.tag{display:inline-block;border-radius:999px;padding:.12rem .7rem;font-weight:800;font-size:.9rem;color:var(--surface);background:var(--c)}
+.t-pure{--c:var(--pure)} .t-mix{--c:var(--mix)} .t-simple{--c:var(--simple)} .t-comp{--c:var(--comp)}
+.cp{color:var(--pure);font-weight:800} .cm{color:var(--mix);font-weight:800} .cs{color:var(--simple);font-weight:800} .cc{color:var(--comp);font-weight:800}
+.f{font-weight:800;white-space:nowrap}
+.big-f{font-size:3rem;font-weight:800}
+
+/* concept tree */
+.tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;position:relative}
+.node{border-radius:14px;padding:.6rem .8rem;text-align:center;font-weight:800;border:3px solid var(--c);background:var(--b)}
+.n-all{--c:var(--ink);--b:var(--surface);grid-column:1/-1}
+.n-pure{--c:var(--pure);--b:var(--pure-soft)} .n-mix{--c:var(--mix);--b:var(--mix-soft)}
+.n-simple{--c:var(--simple);--b:var(--simple-soft)} .n-comp{--c:var(--comp);--b:var(--comp-soft)}
+.node small{display:block;font-weight:700;color:var(--muted)}
+.sub2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}
+.node.on{box-shadow:0 0 0 4px var(--c)}
+
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.chip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:.35rem .9rem;font-weight:800}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.btn{border:none;border-radius:14px;padding:.75rem 1.3rem;font-weight:800;font-size:1.05rem;background:var(--ink);color:var(--surface);min-height:48px}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+
+.molbox{display:flex;justify-content:center}
+.molbox svg{width:min(300px,80vw);height:auto}
+.pbox{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center}
+.pbox svg{width:100%;max-width:240px;height:auto;border:3px solid var(--ink);border-radius:6px;background:var(--box)}
+.pbox .cap{font-weight:700;font-size:.95rem}
+.comp-row{display:flex;gap:.6rem;align-items:center;padding:.35rem 0;border-bottom:2px solid var(--soft);font-size:1.1rem}
+.dot{width:1.3rem;height:1.3rem;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex-shrink:0}
+.idx{display:flex;flex-direction:column;gap:.5rem;margin:.6rem 0}
+.idx div{font-size:1.15rem}
+.idx b{font-size:1.4rem}
+
+/* decision */
+.flow{display:flex;flex-direction:column;gap:.6rem}
+.fq{border:2px solid var(--line);border-radius:14px;padding:.7rem .9rem;background:var(--surface)}
+.fq .q{font-weight:800;font-size:1.1rem}
+.fq .h{color:var(--muted);font-size:.95rem}
+.fq.yes{border-color:var(--ok)} .fq.no{border-color:var(--mix)}
+.yn{display:flex;gap:.5rem;margin-top:.5rem}
+.res{border-radius:14px;padding:.8rem 1rem;font-size:1.3rem;font-weight:800;color:var(--surface);background:var(--c)}
+
+/* quiz */
+.opts{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.opt{min-height:3.2rem;border:3px solid var(--line);background:var(--surface);border-radius:14px;font-size:1.15rem;font-weight:800;padding:.4rem 1rem}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.75}
+.stars{font-size:1.2rem;font-weight:800}
+
+/* myths */
+.myth{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.myth .claim{font-weight:800;font-size:1.1rem}
+.myth .claim::before{content:"„"} .myth .claim::after{content:"“"}
+.verdict{display:inline-block;font-weight:800;border-radius:8px;padding:.05rem .55rem;color:var(--surface);background:var(--bad)}
+.verdict.ok{background:var(--ok)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+
+table.t{border-collapse:collapse;width:100%;background:var(--surface)}
+table.t th,table.t td{padding:.45rem .7rem;border-bottom:2px solid var(--soft);text-align:left;vertical-align:top}
+table.t th{background:var(--soft);font-size:.9rem}
+
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:2px solid var(--line);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));z-index:5}
+nav.bottom .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+nav.bottom .where{color:var(--muted);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{header,nav.bottom,.noprint{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+  <div class="brand">Ained ja segud</div>
+  <div class="steps" id="steps" role="navigation" aria-label="Sammud"></div>
+  <div class="tools"><button id="bigBtn" aria-pressed="false" title="Suurem kiri">A+</button></div>
+</div></header>
+<main id="stage" tabindex="-1"></main>
+<nav class="bottom" aria-label="Liikumine"><div class="in">
+  <button class="btn alt" id="prevBtn">‹ Tagasi</button><span class="where" id="where"></span><button class="btn" id="nextBtn">Edasi ›</button>
+</div></nav>
+<script>
+(function(){
+const root=document.documentElement;
+try{ if(localStorage.getItem('as2-big')==='1') root.classList.add('big'); }catch(e){}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const subs=s=>s.replace(/(\d+)/g,'<sub>$1</sub>');
+const fm=s=>`<span class="f">${s.split(' + ').map(subs).join(' + ')}</span>`;
+
+/* ---------- elements & molecules ---------- */
+const EL={H:{name:'vesinik',gen:'vesiniku',c:'#F3F3F3'},O:{name:'hapnik',gen:'hapniku',c:'#E0322F'},N:{name:'lämmastik',gen:'lämmastiku',c:'#3F6FD8'},
+ C:{name:'süsinik',gen:'süsiniku',c:'#3A3A3A'},S:{name:'väävel',gen:'väävli',c:'#F2D23A'},Cl:{name:'kloor',gen:'kloori',c:'#3DB33D'},P:{name:'fosfor',gen:'fosfori',c:'#F08A24'},
+ He:{name:'heelium',gen:'heeliumi',c:'#6DD3E0'},Ar:{name:'argoon',gen:'argooni',c:'#E39A3B'},Ne:{name:'neoon',gen:'neooni',c:'#F06BA8'},
+ Fe:{name:'raud',gen:'raua',c:'#2E7D8C'},Cu:{name:'vask',gen:'vase',c:'#C87533'},Au:{name:'kuld',gen:'kulla',c:'#E3B23C'},
+ F:{name:'fluor',gen:'fluori',c:'#A6E35A'},Br:{name:'broom',gen:'broomi',c:'#8B2A1F'},I:{name:'jood',gen:'joodi',c:'#6B3FA0'},Na:{name:'naatrium',gen:'naatriumi',c:'#9D7BDB'}};
+const dia=(e,r,d)=>[[e,-d,0,r],[e,d,0,r]];
+const MOL={
+ He:{f:'He',name:'heelium',a:[['He',0,0,1]]}, Ar:{f:'Ar',name:'argoon',a:[['Ar',0,0,1.1]]}, Ne:{f:'Ne',name:'neoon',a:[['Ne',0,0,1]]},
+ Fe:{f:'Fe',name:'raud',a:[['Fe',0,0,1.1]]}, Cu:{f:'Cu',name:'vask',a:[['Cu',0,0,1.1]]}, Au:{f:'Au',name:'kuld',a:[['Au',0,0,1.1]]},
+ O2:{f:'O2',name:'hapnik',a:dia('O',1,.72)}, N2:{f:'N2',name:'lämmastik',a:dia('N',1,.72)}, H2:{f:'H2',name:'vesinik',a:dia('H',.72,.5)},
+ Cl2:{f:'Cl2',name:'kloor',a:dia('Cl',1.15,.85)}, F2:{f:'F2',name:'fluor',a:dia('F',.95,.7)}, Br2:{f:'Br2',name:'broom',a:dia('Br',1.2,.9)}, I2:{f:'I2',name:'jood',a:dia('I',1.3,1)},
+ H2O:{f:'H2O',name:'vesi',a:[['H',-.85,.55,.7],['H',.85,.55,.7],['O',0,0,1]]},
+ CO2:{f:'CO2',name:'süsihappegaas',a:[['O',-1.35,0,1],['O',1.35,0,1],['C',0,0,1]]},
+ NH3:{f:'NH3',name:'ammoniaak',a:[['H',-.9,.55,.7],['H',.9,.55,.7],['H',0,-1,.7],['N',0,.05,1]]},
+ CH4:{f:'CH4',name:'metaan',a:[['H',-.85,-.85,.7],['H',.85,-.85,.7],['H',-.85,.85,.7],['H',.85,.85,.7],['C',0,0,1]]},
+ H2SO4:{f:'H2SO4',name:'väävelhape',a:[['H',-2.15,0,.65],['H',2.15,0,.65],['O',-1.3,0,.95],['O',1.3,0,.95],['O',0,-1.3,.95],['O',0,1.3,.95],['S',0,0,1.05]]},
+ S8:{f:'S8',name:'väävel',a:Array.from({length:8},(_,i)=>['S',1.55*Math.cos(i*Math.PI/4),1.55*Math.sin(i*Math.PI/4),.82])},
+ P4:{f:'P4',name:'fosfor',a:[['P',0,-1,.95],['P',-.95,.55,.95],['P',.95,.55,.95],['P',0,.1,.95]]},
+ CO:{f:'CO',name:'süsinikoksiid',a:[['C',-.7,0,1],['O',.7,0,1]]}};
+function elementsOf(f){const out=[];const re=/([A-Z][a-z]?)(\d*)/g;let m;while((m=re.exec(f))){if(!m[1])continue;out.push([m[1],+(m[2]||1)]);}return out;}
+function gradDefs(){return '<defs>'+Object.entries(EL).map(([k,e])=>`<radialGradient id="g-${k}" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".25" stop-color="${e.c}"/><stop offset="1" stop-color="${shade(e.c)}"/></radialGradient>`).join('')+'</defs>';}
+function shade(hex){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const k=.62;return `rgb(${Math.round(r*k)},${Math.round(g*k)},${Math.round(b*k)})`;}
+function molShapes(key,s,cx,cy,rot){
+  const M=MOL[key]; const c=Math.cos(rot), si=Math.sin(rot);
+  return M.a.map(([e,x,y,r])=>{const X=cx+s*(x*c-y*si), Y=cy+s*(x*si+y*c);return `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(s*r).toFixed(1)}" fill="url(#g-${e})" stroke="rgba(0,0,0,.28)" stroke-width="${Math.max(.6,s*.03).toFixed(1)}"/>`;}).join('');
+}
+function molSVG(key,label){return `<svg viewBox="-150 -110 300 220" role="img" aria-label="${label||MOL[key].name+' molekuli mudel'}">${gradDefs()}${molShapes(key,38,0,0,0)}</svg>`;}
+/* particle box */
+function rng(seed){let s=seed>>>0||1;return ()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return ((s>>>0)%10000)/10000;};}
+function boxSVG(content,seed,label){
+  const R=rng(seed||7); const list=[]; content.forEach(([k,n])=>{for(let i=0;i<n;i++)list.push(k);});
+  for(let i=list.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
+  const cols=list.length>9?4:3, rows=Math.ceil(list.length/cols), cw=220/cols, rh=220/rows;
+  let s=`<svg viewBox="0 0 240 240" role="img" aria-label="${label||'osakeste mudel'}">${gradDefs()}`;
+  list.forEach((k,i)=>{const cx=10+cw*(i%cols)+cw/2+(R()-.5)*cw*.35, cy=10+rh*Math.floor(i/cols)+rh/2+(R()-.5)*rh*.35;
+    const big=MOL[k].a.length>4?6.5:9; s+=molShapes(k,big,cx,cy,R()*Math.PI*2);});
+  return s+'</svg>';
+}
+function boxClass(content){ if(content.length>1) return 'mix'; return elementsOf(MOL[content[0][0]].f).length===1?'simple':'comp'; }
+const CN={pure:'puhas aine',mix:'segu',simple:'lihtaine',comp:'liitaine'};
+const tag=k=>`<span class="tag t-${k}">${CN[k]}</span>`;
+function fClass(f){ if(f.includes(' + ')) return 'mix'; return new Set(elementsOf(f).map(x=>x[0])).size===1?'simple':'comp'; }
+
+/* sample boxes */
+const BOX={
+ Ar:{c:[['Ar',9]],t:'Lihtaine aatomid (Ar)'}, He:{c:[['He',10]],t:'Lihtaine aatomid (He)'},
+ O2:{c:[['O2',9]],t:'Lihtaine molekulid (O₂)'}, N2:{c:[['N2',9]],t:'Lihtaine molekulid (N₂)'}, H2:{c:[['H2',10]],t:'Lihtaine molekulid (H₂)'}, Cl2:{c:[['Cl2',8]],t:'Lihtaine molekulid (Cl₂)'},
+ H2O:{c:[['H2O',9]],t:'Liitaine molekulid (H₂O)'}, CO2:{c:[['CO2',8]],t:'Liitaine molekulid (CO₂)'}, NH3:{c:[['NH3',8]],t:'Liitaine molekulid (NH₃)'}, CH4:{c:[['CH4',8]],t:'Liitaine molekulid (CH₄)'},
+ air:{c:[['N2',7],['O2',3]],t:'Segu: õhk (N₂ + O₂)'}, O2NH3:{c:[['O2',5],['NH3',5]],t:'Segu: O₂ + NH₃'}, H2OCO2:{c:[['H2O',6],['CO2',3]],t:'Segu: H₂O + CO₂ (mullivesi)'},
+ HeAr:{c:[['He',5],['Ar',4]],t:'Segu: He + Ar'}, H2O2mix:{c:[['H2',6],['O2',3]],t:'Segu: H₂ + O₂'}, CH4O2:{c:[['CH4',4],['O2',5]],t:'Segu: CH₄ + O₂'}};
+function pbox(key,seed,showCap=true){const b=BOX[key];return `<div class="pbox">${boxSVG(b.c,seed||key.length*31+7,b.t)}${showCap?`<span class="cap">${b.t}</span>`:''}</div>`;}
+
+/* ---------- state & views ---------- */
+const VIEWS=[{id:'start',name:'Algus'},{id:'molekul',name:'Molekul'},{id:'valem',name:'Valem ja indeks'},{id:'lihtained',name:'Lihtained'},{id:'liitained',name:'Liitained'},
+ {id:'segud',name:'Puhas aine või segu'},{id:'otsusta',name:'Kuidas otsustada'},{id:'vead',name:'Levinud vead'},{id:'harjuta',name:'Harjuta'},{id:'kokkuvote',name:'Kokkuvõte'}];
+const S={view:'start',mol:'H2O',val:'H2SO4',ot:'air',otA:[],seed:3,q:{cur:null,stars:0,total:0,first:0,tries:0,wrong:new Set(),solved:false}};
+const V={};
+
+const tree=(on)=>`<div class="tree" aria-label="Ainete liigitus">
+ <div class="node n-all">AINED</div>
+ <div><div class="node n-pure ${on==='pure'||on==='simple'||on==='comp'?'on':''}">PUHTAD AINED<small>ühe aine osakesed</small></div>
+   <div class="sub2"><div class="node n-simple ${on==='simple'?'on':''}">LIHTAINED<small>üks element</small></div><div class="node n-comp ${on==='comp'?'on':''}">LIITAINED<small>mitu elementi</small></div></div></div>
+ <div class="node n-mix ${on==='mix'?'on':''}" style="align-self:start">SEGUD<small>mitme aine osakesed</small></div></div>`;
+
+V.start=()=>`<div class="grid2" style="align-items:center"><div>
+ <h1>Puhas aine või segu?<br>Lihtaine või liitaine?</h1>
+ <p class="lead">Õpime aineid liigitama nende <b>koostise</b> järgi. Vaatame osakeste mudeleid ja valemeid ning harjutame palju näidete peal.</p>
+ <p>Värvid on igal pool samad:</p>
+ <p><span class="tag t-pure">puhas aine</span> <span class="tag t-mix">segu</span> <span class="tag t-simple">lihtaine</span> <span class="tag t-comp">liitaine</span></p>
+ <div class="btns"><button class="btn" data-act="go" data-v="molekul">Alusta</button></div>
+</div><div class="panel">${tree()}<div class="grid2" style="margin-top:1rem;gap:.6rem">${pbox('O2',11)}${pbox('air',5)}</div></div></div>`;
+
+const MOLCHIPS=['He','O2','N2','H2','Cl2','H2O','CO2','NH3','CH4','H2SO4','S8','P4'];
+V.molekul=()=>{
+  const M=MOL[S.mol], parts=elementsOf(M.f), total=parts.reduce((a,b)=>a+b[1],0), k=fClass(M.f), single=M.a.length===1;
+  return `<h2>Mis on molekul?</h2>
+  <div class="def"><b>Molekul</b> on aineosake, mis koosneb aatomitest. See on aine väikseim osake, millel on sellele ainele iseloomulik koostis.</div>
+  <div class="instr">Vali aine ja vaata selle osakest.</div>
+  <div class="grid2"><div class="panel">
+   <div class="chips">${MOLCHIPS.map(m=>`<button class="chip" data-act="mol" data-k="${m}" aria-pressed="${S.mol===m}">${fm(MOL[m].f)}</button>`).join('')}</div>
+   <div class="molbox">${molSVG(S.mol)}</div>
+   <p style="text-align:center" class="big-f">${fm(M.f)}</p>
+  </div><div class="panel">
+   <p class="say"><b>${M.name[0].toUpperCase()+M.name.slice(1)}</b> ${tag(k)}</p>
+   ${parts.map(([e,n])=>`<div class="comp-row"><span class="dot" style="background:${EL[e].c}"></span><b>${e}</b> – ${EL[e].name}: <b>${n}</b> ${n===1?'aatom':'aatomit'}</div>`).join('')}
+   <p class="say" style="margin-top:.8rem">${single?`Siin on <b>üksik aatom</b> – väärisgaasid esinevad üksikute aatomitena.`:`Osakeses on kokku <b>${total} aatomit</b>, elemente on <b>${parts.length}</b>.`}</p>
+   <div class="${k==='simple'?'good':'note'}">${k==='simple'?`Kõik aatomid on <b>ühe elemendi</b> omad (üks värv) → <span class="cs">lihtaine</span>.${M.a.length>1?' Kuigi aatomeid on mitu, on see ikkagi lihtaine!':''}`:`Aatomid on <b>${parts.length} erineva elemendi</b> omad (mitu värvi) → <span class="cc">liitaine</span>.`}</div>
+   ${S.mol==='S8'||S.mol==='P4'?`<div class="note">Väävel esineb molekulina S<sub>8</sub> ja fosfor P<sub>4</sub>, kuid kokkuleppeliselt kirjutatakse nende valemiks lihtsalt <b>S</b> ja <b>P</b>.</div>`:''}
+  </div></div>`;
+};
+
+const VALCHIPS=['O2','H2O','CO2','NH3','CH4','H2SO4','C6H12O6','Fe','S8'];
+V.valem=()=>{
+  const f=S.val, parts=elementsOf(f), total=parts.reduce((a,b)=>a+b[1],0);
+  return `<h2>Mida näitab aine valem?</h2>
+  <div class="def"><b>Summaarne valem</b> näitab, milliste elementide aatomid on aine koostises ja mitu ühegi elemendi aatomit molekulis on.<br><b>Indeks</b> (väike number all paremal) näitab elemendi aatomite arvu molekulis.</div>
+  <div class="grid2"><div class="panel">
+   <div class="chips">${VALCHIPS.map(m=>`<button class="chip" data-act="val" data-k="${m}" aria-pressed="${S.val===m}">${fm(m)}</button>`).join('')}</div>
+   <p class="big-f" style="text-align:center">${parts.map(([e,n])=>`<span style="border-bottom:5px solid ${EL[e].c==='#F3F3F3'?'#AAB4BF':EL[e].c}">${e}${n>1?`<sub>${n}</sub>`:''}</span>`).join('')}</p>
+   <div class="idx">${parts.map(([e,n])=>`<div><span class="dot" style="display:inline-block;vertical-align:middle;background:${EL[e].c}"></span> <b>${e}${n>1?`<sub>${n}</sub>`:''}</b> → ${n} ${EL[e].gen} ${n===1?'aatom':'aatomit'}${n===1?' <span style="color:var(--muted)">(indeksit 1 ei kirjutata)</span>':''}</div>`).join('')}</div>
+   <p class="say">Kokku: <b>${total}</b> aatomit, <b>${parts.length}</b> ${parts.length===1?'element':'elementi'} → ${tag(fClass(f))}</p>
+   ${MOL[f]?`<div class="molbox">${molSVG(f)}</div>`:''}
+  </div><div class="panel">
+   <h3>Ära sega: indeks ja arv valemi ees</h3>
+   <div class="grid3" style="gap:.6rem">
+    <div class="pbox"><svg viewBox="0 0 140 110" style="border:none;background:transparent;max-width:140px">${gradDefs()}${molShapes('H2',22,70,55,0)}</svg><span class="f" style="font-size:1.6rem">H<sub>2</sub></span><span class="cap">1 molekul, milles 2 aatomit</span></div>
+    <div class="pbox"><svg viewBox="0 0 140 110" style="border:none;background:transparent;max-width:140px">${gradDefs()}${molShapes('He',0,0,0,0).replace(/.*/,'')}<circle cx="42" cy="55" r="16" fill="url(#g-H)" stroke="rgba(0,0,0,.3)"/><circle cx="98" cy="55" r="16" fill="url(#g-H)" stroke="rgba(0,0,0,.3)"/></svg><span class="f" style="font-size:1.6rem">2H</span><span class="cap">2 eraldi aatomit</span></div>
+    <div class="pbox"><svg viewBox="0 0 140 110" style="border:none;background:transparent;max-width:140px">${gradDefs()}${molShapes('H2',16,70,30,0)}${molShapes('H2',16,70,80,0)}</svg><span class="f" style="font-size:1.6rem">2H<sub>2</sub></span><span class="cap">2 molekuli</span></div>
+   </div>
+   <div class="note">Indeks on <b>all paremal</b> ja käib ainult tema ees oleva elemendi kohta: H<sub>2</sub><b>O</b> – indeks 2 käib vesiniku kohta, hapnikku on 1.</div>
+  </div></div>`;
+};
+
+V.lihtained=()=>`<h2>Lihtained</h2>
+<div class="def"><b class="cs">Lihtained</b> koosnevad <b>ühest</b> keemilisest elemendist. Mudelil on kõik kerakesed <b>ühte värvi</b>.</div>
+<div class="grid3">
+ <div class="panel"><h3>Üksikud aatomid</h3><p>Metallide ja väärisgaaside valemiks on elemendi sümbol: <b>Fe, Au, Cu, C, Ar</b>.</p>${pbox('Ar',4)}</div>
+ <div class="panel"><h3>Kaheaatomilised molekulid</h3><p>${['O2','H2','N2','Cl2','F2','Br2','I2'].map(fm).join(', ')}</p>${pbox('O2',9)}<div class="note">Mälureegel: neid on 7 – <b>HON</b> + halogeenid (F, Cl, Br, I).</div></div>
+ <div class="panel"><h3>Suuremad molekulid</h3><div class="grid2" style="gap:.4rem"><div class="molbox">${molSVG('S8')}</div><div class="molbox">${molSVG('P4')}</div></div><p>Väävel S<sub>8</sub> ja fosfor P<sub>4</sub> – valemiks kirjutame lihtsalt <b>S</b> ja <b>P</b>.</p></div>
+</div>
+<div class="good" style="margin-top:1rem">Lihtained jagunevad <b>metallideks</b> (Fe, Cu, Au), <b>mittemetallideks</b> (O<sub>2</sub>, S, C) ja <b>väärisgaasideks</b> (He, Ne, Ar).</div>`;
+
+V.liitained=()=>`<h2>Liitained ehk keemilised ühendid</h2>
+<div class="def"><b class="cc">Liitained</b> koosnevad <b>mitmest erinevast</b> keemilisest elemendist. Mudelil on osakeses <b>mitut värvi</b> kerakesi, valemis on mitme elemendi tähised.</div>
+<div class="grid4">${['H2O','CO2','NH3','CH4'].map((k,i)=>`<div class="panel"><div class="molbox">${molSVG(k)}</div><p class="big-f" style="text-align:center;font-size:2rem">${fm(k)}</p><p style="text-align:center">${MOL[k].name}</p></div>`).join('')}</div>
+<div class="grid2" style="margin-top:1rem"><div class="panel"><h3>Liitaine osakeste kast</h3><div class="grid2" style="gap:.6rem">${pbox('H2O',13)}${pbox('CO2',8)}</div></div>
+<div class="panel"><h3>Veel liitaineid</h3><table class="t"><tr><th>Valem</th><th>Aine</th><th>Elemendid</th></tr>
+ <tr><td>${fm('H2SO4')}</td><td>väävelhape</td><td>H, S, O</td></tr><tr><td>${fm('C6H12O6')}</td><td>glükoos</td><td>C, H, O</td></tr><tr><td>${fm('NaCl')}</td><td>naatriumkloriid (sool)</td><td>Na, Cl</td></tr><tr><td>${fm('CO')}</td><td>süsinikoksiid</td><td>C, O</td></tr></table>
+ <div class="note">Liitaines on elemendid <b>keemiliselt seotud</b>: liitaine omadused on hoopis teistsugused kui tema elementidel. Vesi ei ole nagu vesinik ega hapnik!</div></div></div>`;
+
+V.segud=()=>`<h2>Puhas aine või segu?</h2>
+<div class="def"><b class="cp">Puhas aine</b> koosneb ainult <b>ühe aine</b> osakestest – kõik osakesed on ühesugused.<br><b class="cm">Segu</b> koosneb <b>mitme aine</b> osakestest – osakesi on mitut sorti.</div>
+<div class="grid4">
+ <div class="panel">${pbox('Ar',4)}<p style="text-align:center">${tag('pure')} ${tag('simple')}</p></div>
+ <div class="panel">${pbox('O2',9)}<p style="text-align:center">${tag('pure')} ${tag('simple')}</p></div>
+ <div class="panel">${pbox('H2O',13)}<p style="text-align:center">${tag('pure')} ${tag('comp')}</p></div>
+ <div class="panel">${pbox('O2NH3',6)}<p style="text-align:center">${tag('mix')}</p></div>
+</div>
+<h3 style="margin-top:1.2rem">Segu võib koosneda erinevatest komponentidest</h3>
+<div class="grid3">
+ <div class="panel">${pbox('air',5)}<p style="text-align:center">mitu <b>lihtainet</b></p></div>
+ <div class="panel">${pbox('H2OCO2',3)}<p style="text-align:center">mitu <b>liitainet</b></p></div>
+ <div class="panel">${pbox('CH4O2',2)}<p style="text-align:center"><b>lihtaine</b> ja <b>liitaine</b></p></div>
+</div>
+<div class="grid2" style="margin-top:1rem"><div class="panel"><h3>Igapäevaelus: puhtad ained</h3><p>destilleeritud vesi, hapnik balloonis, suhkur, puhas kuld, vasktraat, süsihappegaas balloonis</p></div>
+<div class="panel"><h3>Igapäevaelus: segud</h3><p>õhk, kraanivesi, merevesi, piim, limonaad, tee suhkruga, graniit, teras</p></div></div>`;
+
+/* decision */
+const OTKEYS=['air','O2','H2O','HeAr','CH4','N2','H2OCO2','Ar','H2O2mix','NH3'];
+V.otsusta=()=>{
+  const b=BOX[S.ot], cls=boxClass(b.c), A=S.otA;
+  const q1yes=b.c.length===1; const q2yes=cls==='simple';
+  let flow=`<div class="fq ${A.length>0?(q1yes?'yes':'no'):''}"><div class="q">1. Kas kõik osakesed on ühesugused?</div><div class="h">Vaata osakeste kuju ja värve.</div>
+   ${A.length===0?`<div class="yn"><button class="btn" data-act="ot" data-a="1">Jah</button><button class="btn alt" data-act="ot" data-a="0">Ei</button></div>`:`<p><b>${A[0]?'Jah':'Ei'}</b> ${A[0]===q1yes?'✓':'✗ – vaata uuesti!'}</p>`}</div>`;
+  if(A.length>0&&A[0]===q1yes){
+    if(!q1yes) flow+=`<div class="res" style="--c:var(--mix)">→ SEGU: osakesi on mitut sorti</div>`;
+    else{
+      flow+=`<div class="res" style="--c:var(--pure)">→ PUHAS AINE</div>
+      <div class="fq ${A.length>1?(q2yes?'yes':'no'):''}"><div class="q">2. Kas osakeses on ainult ühe elemendi aatomid?</div><div class="h">Kas kõik kerakesed on ühte värvi?</div>
+       ${A.length===1?`<div class="yn"><button class="btn" data-act="ot" data-a="1">Jah</button><button class="btn alt" data-act="ot" data-a="0">Ei</button></div>`:`<p><b>${A[1]?'Jah':'Ei'}</b> ${A[1]===q2yes?'✓':'✗ – vaata uuesti!'}</p>`}</div>`;
+      if(A.length>1&&A[1]===q2yes) flow+=q2yes?`<div class="res" style="--c:var(--simple)">→ LIHTAINE</div>`:`<div class="res" style="--c:var(--comp)">→ LIITAINE</div>`;
+    }
+  }
+  return `<h2>Kuidas otsustada? Kaks küsimust</h2>
+  <div class="instr">Vali kast ja vasta küsimustele järjest.</div>
+  <div class="grid2"><div class="panel">
+   <div class="chips">${OTKEYS.map((k,i)=>`<button class="chip" data-act="otsel" data-k="${k}" aria-pressed="${S.ot===k}">Kast ${i+1}</button>`).join('')}</div>
+   <div class="pbox">${boxSVG(b.c,S.ot.length*17+3,b.t)}</div>
+   <p style="text-align:center;font-weight:700">${A.length&&((A[0]===q1yes&&!q1yes)||(A.length>1&&A[1]===q2yes))?b.t:'Mis see on?'}</p>
+  </div><div class="panel"><div class="flow" aria-live="polite">${flow}</div>
+   <div class="btns"><button class="btn alt" data-act="otreset">Alusta otsast</button></div>
+   <div class="note" style="margin-top:1rem"><b>Valemiga:</b> üks valem → puhas aine; valemis üks elemendi tähis → lihtaine (O<sub>2</sub>, Fe); mitu tähist → liitaine (H<sub>2</sub>O); mitu valemit koos (O<sub>2</sub> + N<sub>2</sub>) → segu.</div>
+  </div></div>`;
+};
+
+/* misconceptions */
+const MYTHS=[
+ {c:'O₂ on liitaine, sest selles on kaks aatomit.',ok:false,e:'Mõlemad aatomid on <b>hapniku</b> omad. Oluline on elementide arv, mitte aatomite arv → <span class="cs">lihtaine</span>.',v:`<div class="molbox">${molSVG('O2')}</div>`},
+ {c:'Liitaine ja segu on sama asi – mõlemas on mitu elementi.',ok:false,e:'Liitaines on elemendid <b>seotud ühes osakeses</b> (H₂O). Segus on <b>eri ainete osakesed</b> lihtsalt koos (H₂ + O₂). Vaata – samad elemendid, aga täiesti erinevad pildid:',v:`<div class="pair">${pbox('H2O',13)}${pbox('H2O2mix',4)}</div>`},
+ {c:'Segu võib koosneda ainult liitainetest.',ok:false,e:'Õhk on segu, kuigi selles on peamiselt <b>lihtained</b> N₂ ja O₂. Segus võivad olla lihtained, liitained või mõlemad.',v:pbox('air',5)},
+ {c:'Puhas aine tähendab, et aine on puhas ja ilma mustuseta.',ok:false,e:'Keemias tähendab „puhas aine“, et aines on <b>ainult ühe aine osakesed</b>. Selge kraanivesi näeb puhas välja, aga on <span class="cm">segu</span> – selles on lahustunud soolad ja gaasid.',v:''},
+ {c:'Vesi on lihtaine, sest see on igapäevane aine.',ok:false,e:'H₂O valemis on kaks elemendi tähist: H ja O → <span class="cc">liitaine</span>.',v:`<div class="molbox">${molSVG('H2O')}</div>`},
+ {c:'Puhas aine võib olla nii lihtaine kui ka liitaine.',ok:true,e:'Õige! Hapnik O₂ on puhas lihtaine, destilleeritud vesi H₂O on puhas liitaine.',v:''}];
+V.vead=()=>`<h2>Levinud vead</h2>
+<div class="instr">Loe väide ja mõtle enne, kas see on õige. Siis vaata selgitust.</div>
+<div class="grid2">${MYTHS.map((m,i)=>`<div class="myth"><span class="claim">${m.c}</span>
+ <details><summary style="font-weight:800;cursor:pointer">Vaata vastust</summary><p><span class="verdict ${m.ok?'ok':''}">${m.ok?'ÕIGE':'VALE'}</span> ${m.e}</p>${m.v}</details></div>`).join('')}</div>`;
+
+/* practice */
+const FORMS=['O2','H2O','Fe','S8','CO2','N2','NH3','He','H2SO4','C6H12O6','O2 + N2','H2O + NaCl','Cl2','CH4','H2 + O2','Ar + N2','Au','CO2 + H2O','I2','NaCl','P4','CO'];
+const DAILY=[['õhk','mix','Õhus on lämmastik N₂, hapnik O₂, argoon, süsihappegaas jt.'],['destilleeritud vesi','pure','Ainult H₂O molekulid – puhas liitaine.'],['kraanivesi','mix','Vees on lahustunud soolad ja gaasid.'],
+ ['merevesi','mix','Vesi + lahustunud soolad.'],['hapnik balloonis','pure','Ainult O₂ molekulid – puhas lihtaine.'],['suhkur','pure','Ainult suhkru molekulid – puhas liitaine.'],['piim','mix','Vesi, rasv, valgud, suhkur …'],
+ ['limonaad','mix','Vesi, suhkur, süsihappegaas, maitseained.'],['puhas kuld','pure','Ainult kulla aatomid – puhas lihtaine.'],['graniit','mix','Mitu erinevat mineraali – terad on näha.'],['süsihappegaas balloonis','pure','Ainult CO₂ molekulid – puhas liitaine.'],
+ ['tee suhkruga','mix','Vesi, suhkur ja teest lahustunud ained.'],['vasktraat','pure','Ainult vase aatomid – puhas lihtaine.'],['teras','mix','Raua ja süsiniku (ning teiste metallide) segu – sulam.']];
+const TF=[['Indeks näitab elemendi aatomite arvu molekulis.',true,'Õige: H₂O – indeks 2 näitab kahte vesiniku aatomit.'],['Kõik molekulid on liitained.',false,'Vale: O₂, N₂, H₂ on molekulid, aga lihtained.'],
+ ['Õhk on segu, kuigi selles on peamiselt lihtained.',true,'Õige: N₂ ja O₂ on lihtained, kuid neid on mitu → segu.'],['H₂O valemis on 3 elementi.',false,'Vale: 3 aatomit, aga 2 elementi (H ja O).'],
+ ['Liitaine on alati puhas aine.',true,'Õige: liitaine on üks kindel aine, nt H₂O.'],['Segus on kõik osakesed ühesugused.',false,'Vale: segus on mitut sorti osakesi.'],['Väävli valemiks kirjutatakse S.',true,'Õige: molekul on S₈, kuid kokkuleppeliselt kirjutame S.'],
+ ['2H₂ tähendab üht molekuli, milles on 4 aatomit.',false,'Vale: 2H₂ on kaks H₂ molekuli.']];
+const BOXQ=['Ar','He','O2','N2','H2','Cl2','H2O','CO2','NH3','CH4','air','O2NH3','H2OCO2','HeAr','H2O2mix','CH4O2'];
+function genQ(){
+  const t=pick(['box','box','box','form','form','daily','tf']);
+  const opt3=['simple','comp','mix'].map(k=>({label:CN[k].replace('lihtaine','puhas lihtaine').replace('liitaine','puhas liitaine'),k}));
+  if(t==='box'){const k=pick(BOXQ),b=BOX[k],cls=boxClass(b.c),seed=Math.floor(Math.random()*9999)+1;
+    const why=cls==='mix'?'Osakesi on mitut sorti → <b>segu</b>.':cls==='simple'?'Kõik osakesed on ühesugused ja kerakesed ühte värvi → <b>puhas lihtaine</b>.':'Kõik osakesed on ühesugused, kuid osakeses on mitut värvi kerakesi → <b>puhas liitaine</b>.';
+    return {q:'Mis on kastis?',show:`<div class="pbox">${boxSVG(b.c,seed,'osakeste kast')}</div>`,opts:opt3.map(o=>({...o,ok:o.k===cls})),why:why+` <br>(${b.t})`,hint:'Vihje: 1) Kas kõik osakesed on ühesugused? 2) Kas osakeses on ainult üht värvi kerakesi?'};}
+  if(t==='form'){const f=pick(FORMS),cls=fClass(f),n=new Set(elementsOf(f.split(' + ')[0]).map(x=>x[0])).size;
+    const why=cls==='mix'?'Mitu erinevat valemit koos → <b>segu</b>.':cls==='simple'?`Üks valem ja selles ainult üks elemendi tähis → <b>puhas lihtaine</b>.`:`Üks valem, milles on ${n} erinevat elemendi tähist → <b>puhas liitaine</b>.`;
+    return {q:'Millega on tegu?',show:`<p class="big-f" style="text-align:center">${fm(f)}</p>`,opts:opt3.map(o=>({...o,ok:o.k===cls})),why:why+(f==='S8'||f==='P4'?' (Valemiks kirjutatakse tavaliselt lihtsalt S või P.)':''),hint:'Vihje: loe kokku valemid ja erinevad elemendi tähised (suur täht = uus element).'};}
+  if(t==='daily'){const [n,cls,e]=pick(DAILY);return {q:'Kas see on puhas aine või segu?',show:`<p class="big-f" style="text-align:center;font-size:2.2rem">${n}</p>`,opts:[{label:'puhas aine',ok:cls==='pure'},{label:'segu',ok:cls==='mix'}],why:e,hint:'Vihje: kas selles on ainult ühe aine osakesed?'};}
+  const [c,ok,e]=pick(TF); return {q:'Kas väide on õige?',show:`<p class="say" style="font-size:1.5rem;text-align:center;font-weight:800">„${c}“</p>`,opts:[{label:'Õige',ok:ok},{label:'Vale',ok:!ok}],why:e,hint:'Vihje: mõtle, kas loed aatomeid või elemente.'};
+}
+V.harjuta=()=>{
+  const Q=S.q; if(!Q.cur) Q.cur=genQ(); const c=Q.cur;
+  return `<h2>Harjuta</h2>
+  <div class="instr">Vasta küsimusele. Kui eksid, saad vihje.</div>
+  <div class="grid2"><div class="panel">
+   <p class="say" style="font-weight:800">${c.q}</p>${c.show}
+   <div class="opts" role="group">${c.opts.map((o,i)=>`<button class="opt ${Q.solved&&o.ok?'right':''} ${Q.wrong.has(i)?'wrong':''}" data-act="ans" data-i="${i}" ${Q.wrong.has(i)||Q.solved?'disabled':''}>${o.label}</button>`).join('')}</div>
+   <div aria-live="polite">${!Q.solved&&Q.wrong.size?`<div class="note">Proovi uuesti. ${c.hint}</div>`:''}${Q.solved?`<div class="good"><b>Õige!</b> ${c.why}</div><div class="btns"><button class="btn" data-act="nextq">Järgmine küsimus</button></div>`:''}</div>
+  </div><div class="panel">
+   <p class="stars">⭐ ${Q.stars}</p><p>Vastatud: ${Q.total} · kohe õigesti: ${Q.first}</p>
+   ${tree()}
+   <p style="color:var(--muted);margin-top:.8rem">Kaks küsimust: <b>1)</b> Kas kõik osakesed on ühesugused? <b>2)</b> Kas osakeses on ainult üks element?</p>
+  </div></div>`;
+};
+
+V.kokkuvote=()=>`<h2>Kokkuvõte</h2>
+<div class="grid2"><div class="panel">${tree()}
+ <table class="t" style="margin-top:1rem"><tr><th></th><th>Osakesed</th><th>Valem</th><th>Näide</th></tr>
+ <tr><td>${tag('simple')}</td><td>üks sort, üks värv</td><td>üks elemendi tähis</td><td>${fm('O2')}, Fe, He</td></tr>
+ <tr><td>${tag('comp')}</td><td>üks sort, mitu värvi</td><td>mitu elemendi tähist</td><td>${fm('H2O')}, ${fm('CO2')}</td></tr>
+ <tr><td>${tag('mix')}</td><td>mitu sorti</td><td>mitu valemit</td><td>${fm('O2 + N2')} (õhk)</td></tr></table>
+</div><div class="panel"><ol style="font-size:1.1rem;line-height:1.55;padding-left:1.4rem">
+ <li><b>Molekul</b> on aineosake, mis koosneb aatomitest.</li>
+ <li><b>Aine summaarne valem</b> näitab, milliste elementide aatomid kuuluvad aine koostisse ja mitu ühegi elemendi aatomit molekulis on.</li>
+ <li><b>Indeks</b> näitab elemendi aatomite arvu molekulis või aatomite arvude suhet aines.</li>
+ <li><b>Lihtained</b> koosnevad ühest keemilisest elemendist.</li>
+ <li><b>Liitained</b> ehk keemilised ühendid koosnevad mitmest erinevast keemilisest elemendist.</li>
+ <li><b>Puhas aine</b> koosneb ainult ühe aine osakestest, <b>segu</b> aga mitme aine osakestest.</li></ol>
+ <div class="btns noprint"><button class="btn alt" data-act="print">Prindi kokkuvõte</button></div></div></div>`;
+
+/* ---------- render & events ---------- */
+const stage=document.getElementById('stage');
+function render(focus){
+  stage.innerHTML=V[S.view]();
+  document.getElementById('steps').innerHTML=VIEWS.map((v,i)=>`<button data-act="go" data-v="${v.id}" ${v.id===S.view?'aria-current="step"':''}><b>${i}</b>${v.name}</button>`).join('');
+  const idx=VIEWS.findIndex(v=>v.id===S.view);
+  document.getElementById('prevBtn').disabled=idx===0; document.getElementById('nextBtn').disabled=idx===VIEWS.length-1;
+  document.getElementById('where').textContent=`${idx} / ${VIEWS.length-1}`;
+  if(focus){stage.focus({preventScroll:true});window.scrollTo({top:0});const cur=document.querySelector('.steps [aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});}
+}
+function go(id){ if(!VIEWS.some(v=>v.id===id)) id='start'; S.view=id; if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id); render(true); }
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act, k=b.dataset.k;
+  if(a==='go') return go(b.dataset.v);
+  if(a==='mol'){S.mol=k;return render();}
+  if(a==='val'){S.val=k;return render();}
+  if(a==='otsel'){S.ot=k;S.otA=[];return render();}
+  if(a==='ot'){const v=b.dataset.a==='1';const bx=BOX[S.ot];const correct=S.otA.length===0?bx.c.length===1:boxClass(bx.c)==='simple';
+    if(v===correct) S.otA.push(v); else { S.otA.push(v); render(); setTimeout(()=>{S.otA.pop();render();},1400); return; } return render();}
+  if(a==='otreset'){S.otA=[];return render();}
+  if(a==='ans'){const Q=S.q,o=Q.cur.opts[+b.dataset.i]; if(o.ok){Q.solved=true;Q.total++;Q.stars++;if(Q.tries===0)Q.first++;} else {Q.tries++;Q.wrong.add(+b.dataset.i);} return render();}
+  if(a==='nextq'){Object.assign(S.q,{cur:genQ(),tries:0,wrong:new Set(),solved:false});return render();}
+  if(a==='print') return window.print();
+});
+document.getElementById('prevBtn').addEventListener('click',()=>{const i=VIEWS.findIndex(v=>v.id===S.view);if(i>0)go(VIEWS[i-1].id);});
+document.getElementById('nextBtn').addEventListener('click',()=>{const i=VIEWS.findIndex(v=>v.id===S.view);if(i<VIEWS.length-1)go(VIEWS[i+1].id);});
+const bigBtn=document.getElementById('bigBtn');
+function syncTools(){bigBtn.setAttribute('aria-pressed',root.classList.contains('big'));}
+bigBtn.addEventListener('click',()=>{root.classList.toggle('big');try{localStorage.setItem('as2-big',root.classList.contains('big')?'1':'0')}catch(e){}syncTools();});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==S.view)go(h);});
+syncTools();
+const h0=location.hash.slice(1); S.view=VIEWS.some(v=>v.id===h0)?h0:'start'; render(false);
+})();
+</script>
+</body>
+</html>
+
+</body></html>

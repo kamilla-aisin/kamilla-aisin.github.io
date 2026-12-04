@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keemiline side</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rahulik, lühike, julgustav – üks samm korraga (HEV)
+   IDEA: tahvel nagu tunnis: elektronvalem → kattuvad ringid → struktuurivalem
+   PICTURE: suur samm-sammuline animatsioon; iga aatomi elektronid oma värvi
+   COLOUR and TYPE: metall = sinine, mittemetall = oranž; Atkinson Hyperlegible
+   LAYOUT: 3 sakki (Reegel, Labor, Mäng), üks veerg, suured nupud */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1622);--ink:light-dark(#142033,#e9eef6);--soft:light-dark(#8a96a8,#6f8098);
+--card:light-dark(#f1f5fb,#18233a);--line:light-dark(#d5deea,#2b3a55);
+--metal:light-dark(#2563c9,#5b9bff);--non:light-dark(#e2511f,#ff8a5c);--el:#f5c518;
+--e1:light-dark(#d62828,#ff6b6b);--e2:light-dark(#1e6fe0,#6aa8ff);
+--ok:light-dark(#1d8a4e,#4fd18a);--bad:light-dark(#c0392b,#ff7b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0 0 12px}
+p{margin:0 0 12px;max-width:65ch}
+.m{color:var(--metal);font-weight:700}.n{color:var(--non);font-weight:700}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+nav a{flex:1 1 150px;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid transparent;border-radius:16px;padding:12px 14px;font-weight:700;font-size:20px}
+nav a[aria-current=page]{border-color:var(--ink)}
+nav a span{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+button{font:inherit;font-weight:700;min-height:52px;border-radius:14px;border:3px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 18px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--el);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+button.main{background:var(--ink);color:var(--bg)}
+.say{border-width:2px;min-height:44px;font-size:16px;font-weight:400}
+section[hidden]{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:16px 0 26px}
+.card{background:var(--card);border-radius:20px;padding:18px}
+.card svg{width:100%;height:110px;display:block}
+.card h3{margin:8px 0 4px;font-size:22px}
+.card p{margin:0;font-size:17px}
+.why{background:var(--card);border-radius:16px;padding:14px 18px;margin:0 0 20px;font-size:19px}
+.tree{display:grid;gap:12px;max-width:760px}
+.q{background:var(--card);border-radius:16px;padding:14px 18px;font-weight:700;font-size:20px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ans{border-radius:16px;padding:14px 18px;border:3px solid;font-size:19px}
+.ans b{display:block;font-size:15px;color:var(--soft)}
+.ans.kov{border-color:var(--non)}.ans.ioon{border-color:var(--ink)}.ans.met{border-color:var(--metal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:12px;font-weight:700;font-size:20px}
+.chip.m{background:var(--metal);color:#fff}.chip.n{background:var(--non);color:#fff}
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.pal button{min-width:76px;font-size:22px;border-width:2px;border-color:var(--line);padding:6px 12px}
+.pal button[aria-pressed=true]{border-color:var(--ink);border-width:3px;background:var(--card)}
+.pal sub,.formula sub,.res sub{font-size:.6em}
+.stage{background:var(--card);border-radius:22px;overflow:hidden;margin-top:14px}
+.stage svg{display:block;width:100%;height:auto;aspect-ratio:800/400}
+.cap{font-size:clamp(19px,2.4vw,23px);padding:4px 20px 6px;min-height:64px;margin:0;max-width:none}
+.okc{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px;min-height:44px}
+.okc span{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);font-weight:700;border-radius:10px;padding:6px 12px}
+.res{font-size:clamp(20px,2.8vw,28px);font-weight:700;padding:12px 20px 0;min-height:52px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px 20px}
+.dots{display:flex;gap:6px;margin-inline-start:auto}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.mv{transition:transform 1.3s ease-in-out,opacity .6s}
+.fade{transition:opacity .6s}
+.sym{font:700 38px "Atkinson Hyperlegible",sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.symw{font:700 17px "Atkinson Hyperlegible",sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.chg{font:700 30px "Atkinson Hyperlegible",sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.lbl{font:400 20px "Atkinson Hyperlegible",sans-serif;fill:var(--ink);text-anchor:middle}
+.pl{font:400 34px "Atkinson Hyperlegible",sans-serif;fill:var(--soft);text-anchor:middle;dominant-baseline:central}
+.quiz{background:var(--card);border-radius:22px;padding:clamp(16px,3vw,30px)}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:17px}
+.formula{font-size:clamp(64px,13vw,120px);font-weight:700;text-align:center;margin:10px 0}
+.plain .formula span{color:var(--ink)!important}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.opts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;min-height:130px;font-size:20px}
+.opts svg{width:110px;height:60px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opts button.wrong{border-color:var(--bad);opacity:.6}
+.fb{min-height:80px;margin-top:16px;font-size:20px}
+.fb .t{font-weight:700;font-size:24px}
+.fb .t.ok{color:var(--ok)}.fb .t.no{color:var(--bad)}
+.stars{font-size:22px;letter-spacing:2px;color:var(--el)}
+label.tg{display:flex;align-items:center;gap:8px;cursor:pointer}
+label.tg input{width:24px;height:24px}
+.end{text-align:center;padding:20px 0}
+.end .big{font-size:clamp(48px,10vw,80px);font-weight:700}
+@media(max-width:600px){.br{grid-template-columns:minmax(0,1fr)}body{font-size:17px}.dots{margin-inline-start:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.mv,.fade{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Keemiline side: 3 sidet, 2 küsimust</h1>
+  <p><span class="m">Sinine = metall</span> · <span class="n">oranž = mittemetall</span> · täpid = väliskihi elektronid</p>
+  <nav>
+    <a href="#reegel" data-t="reegel">1. Reegel<span>kuidas ära tunda</span></a>
+    <a href="#labor" data-t="labor">2. Labor<span>vaata samm-sammult</span></a>
+    <a href="#mang" data-t="mang">3. Mäng<span>harjuta ise</span></a>
+  </nav>
+</div>
+
+<section id="reegel" class="band">
+  <div class="why"><b>Miks side tekib?</b> Iga aatom tahab, et väliskihis oleks <b>8 elektroni</b> (vesinikul 2). Selleks aatomid kas <b>jagavad</b> elektrone või <b>annavad / võtavad</b> neid.</div>
+  <h2>Kolm keemilise sideme liiki</h2>
+  <div class="cards">
+    <div class="card"><svg viewBox="0 0 220 110" id="icKov"></svg><h3 class="n">Kovalentne side</h3><p>mittemetall + mittemetall<br><b>ühised elektronipaarid</b><br>näiteks H₂, O₂, H₂O, CO₂</p></div>
+    <div class="card"><svg viewBox="0 0 220 110" id="icIoon"></svg><h3>Iooniline side</h3><p><span class="m">metall</span> + <span class="n">mittemetall</span><br><b>elektron läheb üle, + ja − tõmbuvad</b><br>näiteks NaCl, CaO, NaOH</p></div>
+    <div class="card"><svg viewBox="0 0 220 110" id="icMet"></svg><h3 class="m">Metalliline side</h3><p>ainult metall<br><b>vabad elektronid on kõigile ühised</b><br>läige, juhib elektrit ja soojust, plastiline<br>näiteks Fe, Cu, Al</p></div>
+  </div>
+  <h2>Kuidas ära tunda? Küsi kaks küsimust</h2>
+  <div class="tree">
+    <div class="q">1. Kas aines on <span class="m">metalli</span>?</div>
+    <div class="br">
+      <div class="ans kov"><b>EI – ainult mittemetallid</b>Kovalentne side</div>
+      <div class="q">JAH → 2. Kas on ka <span class="n">mittemetalli</span>?</div>
+    </div>
+    <div class="br">
+      <div class="ans ioon"><b>JAH – metall + mittemetall</b>Iooniline side</div>
+      <div class="ans met"><b>EI – ainult metall</b>Metalliline side</div>
+    </div>
+  </div>
+  <h2 style="margin-top:26px">Meie metallid ja mittemetallid</h2>
+  <div class="chips" id="chips"></div>
+  <p style="color:var(--soft);font-size:16px">Perioodilisustabelis on metallid vasakul ja keskel, mittemetallid paremal üleval. H on erand – ta on mittemetall.</p>
+  <button class="main" onclick="location.hash='labor'">Edasi laborisse →</button>
+</section>
+
+<section id="labor" class="band" hidden>
+  <h2>Labor: vali aine ja vaata, kuidas side tekib</h2>
+  <div class="pal" id="pal"></div>
+  <div class="stage">
+    <div class="res" id="res"></div>
+    <svg viewBox="0 0 800 400" id="sv" role="img" aria-label="Sideme tekkimise animatsioon"></svg>
+    <p class="cap" id="cap" aria-live="polite"></p>
+    <div class="okc" id="okc"></div>
+    <div class="ctrl">
+      <button id="back">◀ Tagasi</button>
+      <button class="main" id="next">Edasi ▶</button>
+      <button id="restart">↺ Algusest</button>
+      <button class="say" id="sayLab">🔊 Loe ette</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="mang" class="band" hidden>
+  <h2>Mäng: milline side?</h2>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<script>
+{
+const NAME={Na:'naatrium',K:'kaalium',Mg:'magneesium',Ca:'kaltsium',Al:'alumiinium',Fe:'raud',Cu:'vask',Zn:'tsink',H:'vesinik',C:'süsinik',N:'lämmastik',O:'hapnik',F:'fluor',S:'väävel',Cl:'kloor'};
+const METALS=['Na','K','Mg','Ca','Al','Fe','Cu','Zn'], NON=['H','C','N','O','F','S','Cl'];
+const isM=e=>METALS.includes(e);
+const kind=els=>{const m=els.filter(isM).length;return m===els.length?'met':m===0?'kov':'ioon'};
+const KN={kov:'Kovalentne side',ioon:'Iooniline side',met:'Metalliline side'};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='et-EE';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const parse=f=>[...f.matchAll(/([A-Z][a-z]?)(\d*)/g)].map(m=>({e:m[1],n:m[2]}));
+const fHTML=f=>parse(f).map(x=>`<span style="color:var(--${isM(x.e)?'metal':'non'})">${x.e}${x.n?`<sub>${x.n}</sub>`:''}</span>`).join('');
+const elN=n=>n===1?'1 elektron':n+' elektroni';
+
+/* ikoonid */
+const icon={
+ kov:`<circle cx="85" cy="55" r="40" fill="none" stroke="var(--non)" stroke-width="4"/><circle cx="135" cy="55" r="40" fill="none" stroke="var(--non)" stroke-width="4"/><text x="72" y="56" class="sym" style="font-size:28px">H</text><text x="148" y="56" class="sym" style="font-size:28px">H</text><circle cx="104" cy="55" r="6" fill="var(--ink)"/><circle cx="116" cy="55" r="6" fill="var(--e1)"/>`,
+ ioon:`<circle cx="62" cy="55" r="32" fill="var(--metal)"/><text x="62" y="56" class="symw" style="font-size:30px">+</text><circle cx="158" cy="55" r="44" fill="var(--non)"/><text x="158" y="56" class="symw" style="font-size:30px">−</text><path d="M100 55h14M104 49l-6 6 6 6M110 49l6 6-6 6" stroke="var(--ink)" stroke-width="3" fill="none"/>`,
+ met:[0,1,2].map(c=>[0,1].map(r=>`<circle cx="${50+c*60}" cy="${32+r*46}" r="18" fill="var(--metal)"/><text x="${50+c*60}" y="${33+r*46}" class="symw" style="font-size:22px">+</text>`).join('')).join('')+[[80,55],[140,55],[20,55],[200,55],[110,10],[110,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--el)" stroke="#000" stroke-width="1.5"/>`).join('')
+};
+document.getElementById('icKov').innerHTML=icon.kov;
+document.getElementById('icIoon').innerHTML=icon.ioon;
+document.getElementById('icMet').innerHTML=icon.met;
+document.getElementById('chips').innerHTML=METALS.map(e=>`<span class="chip m" title="${NAME[e]}">${e}</span>`).join('')+NON.map(e=>`<span class="chip n" title="${NAME[e]}">${e}</span>`).join('');
+
+/* sakid */
+const tabs=['reegel','labor','mang'];
+const route=()=>{const h=location.hash.slice(1);const t=tabs.includes(h)?h:'reegel';
+ tabs.forEach(x=>{document.getElementById(x).hidden=x!==t});
+ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.t===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ try{speechSynthesis.cancel()}catch(e){}};
+addEventListener('hashchange',route);route();
+
+/* ---------- LABOR ---------- */
+const sv=document.getElementById('sv'),capEl=document.getElementById('cap'),okc=document.getElementById('okc'),resEl=document.getElementById('res'),dotsEl=document.getElementById('dots');
+const T=(x,y,s)=>`translate(${x}px,${y}px)`+(s?` scale(${s})`:'');
+const ECOL=['var(--ink)','var(--e1)','var(--e2)'];
+const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
+const dirOf=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0);
+const sup={1:'',2:'²',3:'³'};
+
+/* kovalentsed: [element, väliskihi e, värv, x, y], sidemed [i,j,kordsus] */
+const MOL={
+ H2:{a:[['H',1,0,-42,0],['H',1,1,42,0]],b:[[0,1,1]]},
+ Cl2:{a:[['Cl',7,0,-42,0],['Cl',7,1,42,0]],b:[[0,1,1]]},
+ O2:{a:[['O',6,0,-42,0],['O',6,1,42,0]],b:[[0,1,2]]},
+ N2:{a:[['N',5,0,-42,0],['N',5,1,42,0]],b:[[0,1,3]]},
+ HCl:{a:[['H',1,2,-42,0],['Cl',7,0,42,0]],b:[[0,1,1]]},
+ H2O:{a:[['O',6,0,0,0],['H',1,2,84,0],['H',1,2,0,84]],b:[[0,1,1],[0,2,1]]},
+ NH3:{a:[['N',5,0,0,0],['H',1,2,-84,0],['H',1,2,84,0],['H',1,2,0,84]],b:[[0,1,1],[0,2,1],[0,3,1]]},
+ CH4:{a:[['C',4,0,0,0],['H',1,2,0,-84],['H',1,2,84,0],['H',1,2,0,84],['H',1,2,-84,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+ CO2:{a:[['O',6,1,-84,0],['C',4,0,0,0],['O',6,2,84,0]],b:[[0,1,2],[1,2,2]]}
+};
+const ION={NaCl:['Na','Cl'],KCl:['K','Cl'],NaF:['Na','F'],MgO:['Mg','O'],CaO:['Ca','O'],MgCl2:['Cl','Mg','Cl'],Na2O:['Na','O','Na'],CaCl2:['Cl','Ca','Cl']};
+const MET=['Na','Mg','Al','Fe','Cu'];
+const LAB=['H2','O2','N2','H2O','NaCl','Fe','CO2','MgO','NH3','Cu','HCl','CaO','CH4','MgCl2','Cl2','Na2O','Al','KCl','CaCl2','NaF'];
+
+function buildKov(m){
+ const CX=400,CY=200,R=24,SP=7;
+ const n=m.a.length,cx=m.a.reduce((s,a)=>s+a[3],0)/n,cy=m.a.reduce((s,a)=>s+a[4],0)/n;
+ const A=m.a.map(([e,v,c,x,y])=>({e,v,c,P:[CX+x-cx,CY+y-cy],S:[CX+(x-cx)*2.1,CY+(y-cy)*2.1],bonds:[]}));
+ m.b.forEach(([i,j,k],bi)=>{const d=dirOf(A[j].P[0]-A[i].P[0],A[j].P[1]-A[i].P[1]);A[i].bonds.push({d,k,bi,side:0});A[j].bonds.push({d:(d+2)%4,k,bi,side:1})});
+ const E=[];
+ A.forEach((a,ai)=>{
+  const taken=new Set(a.bonds.map(b=>b.d));
+  a.bonds.forEach(b=>{for(let t=0;t<b.k;t++){let d=b.d;if(t>0){d=[(b.d+1)%4,(b.d+3)%4,(b.d+2)%4].find(x=>!taken.has(x));taken.add(d)}E.push({ai,col:ECOL[a.c],id:d,bond:b.bi,t,side:b.side})}});
+  const pairs=(a.v-a.bonds.reduce((s,b)=>s+b.k,0))/2;
+  const freeI=[0,1,2,3].filter(d=>!taken.has(d));
+  const bd=a.bonds.map(b=>b.d);let freeF=[0,1,2,3].filter(d=>!bd.includes(d));
+  const opp=(bd[0]+2)%4;
+  if(pairs===2&&freeF.length===3)freeF=[(bd[0]+1)%4,(bd[0]+3)%4];
+  else freeF=[opp,...freeF.filter(d=>d!==opp)].filter(d=>freeF.includes(d));
+  for(let p=0;p<pairs;p++)for(let q=0;q<2;q++)E.push({ai,col:ECOL[a.c],id:freeI[p],fd:freeF[p],q});
+  a.oct=pairs*2+a.bonds.reduce((s,b)=>s+b.k*2,0);
+ });
+ const slot=(c,d,cnt,j)=>{const [ux,uy]=DIRS[d],off=cnt===2?(j?SP:-SP):0;return [c[0]+ux*R-uy*off,c[1]+uy*R+ux*off]};
+ const grp={};E.forEach((e,i)=>{const key=e.ai+'_'+e.id;(grp[key]=grp[key]||[]).push(i)});
+ E.forEach((e,i)=>{const g=grp[e.ai+'_'+e.id];e.p0=slot(A[e.ai].S,e.id,g.length,g.indexOf(i));
+  if(e.bond!==undefined){const [i0,j0,k]=m.b[e.bond],Pi=A[i0].P,Pj=A[j0].P,L=Math.hypot(Pj[0]-Pi[0],Pj[1]-Pi[1]),u=[(Pj[0]-Pi[0])/L,(Pj[1]-Pi[1])/L],v=[-u[1],u[0]],off=(e.t-(k-1)/2)*17,s=e.side?6:-6;
+   e.p1=[(Pi[0]+Pj[0])/2+u[0]*s+v[0]*off,(Pi[1]+Pj[1])/2+u[1]*s+v[1]*off]}
+  else e.p1=slot(A[e.ai].P,e.fd,2,e.q)});
+ let h='';
+ m.b.forEach(([i,j,k])=>{const a=A[i].S,b=A[j].S;h+=`<text class="pl fade kp" x="${(a[0]+b[0])/2}" y="${(a[1]+b[1])/2}">+</text>`});
+ A.forEach(a=>{h+=`<circle class="fade kr" cx="${a.P[0]}" cy="${a.P[1]}" r="56" fill="none" stroke="${ECOL[a.c]}" stroke-width="2.5" opacity="0"/>`});
+ m.b.forEach(([i,j,k])=>{const Pi=A[i].P,Pj=A[j].P,L=Math.hypot(Pj[0]-Pi[0],Pj[1]-Pi[1]),u=[(Pj[0]-Pi[0])/L,(Pj[1]-Pi[1])/L],v=[-u[1],u[0]];
+  for(let t=0;t<k;t++){const o=(t-(k-1)/2)*11;h+=`<line class="fade kl" x1="${Pi[0]+u[0]*24+v[0]*o}" y1="${Pi[1]+u[1]*24+v[1]*o}" x2="${Pj[0]-u[0]*24+v[0]*o}" y2="${Pj[1]-u[1]*24+v[1]*o}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity="0"/>`}});
+ A.forEach((a,i)=>{h+=`<text class="sym mv" id="ka${i}" x="0" y="0">${a.e}</text>`});
+ E.forEach((e,i)=>{h+=`<circle class="mv" id="ke${i}" r="6" fill="${e.col}"/>`});
+ sv.innerHTML=h;
+ const uniq=[...new Map(A.map(a=>[a.e,a])).values()];
+ const maxK=Math.max(...m.b.map(b=>b[2]));
+ const caps=[
+  'Aatomid tulevad oma väliskihi elektronidega: '+uniq.map(a=>`${a.e} – ${elN(a.v)}`).join(', ')+'. Üksikud (paarita) elektronid saavad sidet teha.',
+  'Üksikud elektronid lähevad aatomite vahele ja moodustavad ühiseid elektronipaare.',
+  maxK>1?`Kahe aatomi vahel on ${maxK} ühist elektronipaari → ${maxK===2?'kaksikside':'kolmikside'}. Ringid kattuvad: paarid kuuluvad mõlemale aatomile.`:'Ühine elektronipaar kuulub mõlemale aatomile – ringid kattuvad.',
+  'Loe kokku elektronid iga aatomi ringis: '+(uniq.some(a=>a.e==='H')?'H-l on 2, teistel 8.':'igaühel on 8.')+' Väliskiht on täis!',
+  'Struktuurivalem: iga ühine elektronipaar = üks kriips.'+(maxK>1?` ${maxK} paari = ${maxK} kriipsu.`:'')];
+ return {caps,apply(i){
+  A.forEach((a,k)=>{const p=i===0?a.S:a.P;sv.querySelector('#ka'+k).style.transform=T(p[0],p[1])});
+  E.forEach((e,k)=>{const c=sv.querySelector('#ke'+k),p=i===0?e.p0:e.p1;c.style.transform=T(p[0],p[1]);c.style.opacity=i===4?0:1});
+  sv.querySelectorAll('.kp').forEach(x=>x.style.opacity=i===0?1:0);
+  sv.querySelectorAll('.kr').forEach(x=>x.style.opacity=(i===2||i===3)?1:0);
+  sv.querySelectorAll('.kl').forEach(x=>x.style.opacity=i===4?1:0);
+  okc.innerHTML=i===3?uniq.map(a=>`<span>${a.e}: ${a.oct} ✓</span>`).join(''):'';
+ }};
+}
+
+const CONF={Na:[2,8,1],K:[2,8,8,1],Mg:[2,8,2],Ca:[2,8,8,2],O:[2,6],F:[2,7],Cl:[2,8,7],S:[2,8,6]};
+const ZN={Na:11,K:19,Mg:12,Ca:20,O:8,F:9,Cl:17,S:16};
+function buildIoon(list){
+ const shR=s=>34+17*s;
+ const ang=(s,idx)=>{let a;if(s===0)a=-90+(idx?14:-14);else{const p=idx%4;a=-90+90*p+(s%2?45:0)+(idx>=4?12:-12)}return a*Math.PI/180};
+ const A=list.map(e=>{const c=CONF[e],met=isM(e),out=c.length-1;return {e,met,c,out,v:met?c[out]:8-c[out],Ro:shR(out)+10,Rf:met?shR(out-1)+10:shR(out)+10,cnt:c[out]}});
+ const lay=(rk,gap)=>{const W=A.reduce((s,a)=>s+2*a[rk],0)+gap*(A.length-1);let x=400-W/2;return A.map(a=>{x+=a[rk];const p=[x,190];x+=a[rk]+gap;return p})};
+ const P0=lay('Ro',A.length>2?60:110),P1=lay('Rf',14);
+ const E=[];
+ A.forEach((a,ai)=>a.c.forEach((n,s)=>{for(let k=0;k<n;k++)E.push({o:ai,s,k,col:s===a.out?(a.met?'var(--metal)':'var(--non)'):'var(--soft)'})}));
+ const need=A.map(a=>a.met?0:a.v);
+ E.forEach(e=>{const a=A[e.o];if(a.met&&e.s===a.out){const t=need.findIndex(x=>x>0);need[t]--;const nm=A[t];e.to={o:t,s:nm.out,k:nm.cnt++}}});
+ let h='';
+ A.forEach((a,i)=>{h+=`<g class="mv" id="ia${i}">`+a.c.map((_,s)=>`<circle class="fade" ${a.met&&s===a.out?'id="io'+i+'"':''} r="${shR(s)}" fill="none" stroke="var(--line)" stroke-width="2.5"/>`).join('')+
+  `<circle r="20" fill="var(--${a.met?'metal':'non'})"/><text class="symw">+${ZN[a.e]}</text>`+
+  `<text class="lbl" id="il${i}" y="${a.Ro+30}"></text><text class="chg fade" id="ic${i}" x="${a.Ro*.78}" y="${-a.Ro*.82}" opacity="0">${a.v>1?a.v:''}${a.met?'+':'−'}</text></g>`});
+ h+=`<text class="lbl fade" id="itm" x="400" y="380" opacity="0">⟵ vastasmärgilised ioonid tõmbuvad ⟶</text>`;
+ E.forEach((e,i)=>{h+=`<circle class="mv" id="ie${i}" r="6" fill="${e.col}"/>`});
+ sv.innerHTML=h;
+ const M=A.find(a=>a.met),N=A.find(a=>!a.met);
+ const ionN=a=>a.e+sup[a.v]+(a.met?'⁺':'⁻');
+ const caps=[
+  `${M.e} väliskihis on ${elN(M.c[M.out])}, ${N.e} väliskihis on ${elN(N.c[N.out])}. ${N.e}-l puudub täis kihist ${elN(N.v)}.`,
+  `Metall ${M.e} annab väliskihi ${M.v===1?'elektroni':M.v+' elektroni'} ära. Mittemetall ${N.e} võtab ${N.v===1?'ühe elektroni':N.v+' elektroni'} juurde.`,
+  `Nüüd on mõlemal väliskihis 8 elektroni. ${M.e} → ${ionN(M)} (kaotas ${M.v===1?'ühe elektroni':M.v+' elektroni'}), ${N.e} → ${ionN(N)} (sai ${N.v===1?'ühe elektroni':N.v+' elektroni'}).`,
+  `Vastasmärgilised ioonid ${ionN(M)} ja ${ionN(N)} tõmbuvad. See on iooniline side.`];
+ return {caps,apply(i){
+  const P=i>=3?P1:P0;
+  A.forEach((a,k)=>{sv.querySelector('#ia'+k).style.transform=T(P[k][0],P[k][1]);
+   const c=i>=2&&a.met?a.c.slice(0,-1):(i>=1&&!a.met?[...a.c.slice(0,-1),8]:a.c);
+   sv.querySelector('#il'+k).textContent=(i>=2?ionN(a):a.e)+'   '+c.join(', ');
+   sv.querySelector('#ic'+k).style.opacity=i>=2?1:0;
+   const o=sv.querySelector('#io'+k);if(o)o.style.opacity=i>=2?0:1});
+  E.forEach((e,k)=>{const r=(i>=1&&e.to)?e.to:e,p=P[r.o],a=ang(r.s,r.k),R=shR(r.s);sv.querySelector('#ie'+k).style.transform=T(p[0]+R*Math.cos(a),p[1]+R*Math.sin(a))});
+  sv.querySelector('#itm').style.opacity=i>=3?1:0;
+  okc.innerHTML=i===2?[M,N].map(a=>`<span>${ionN(a)}: väliskihis 8 ✓</span>`).join(''):'';
+ }};
+}
+
+let raf=0;
+function buildMet(el){
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const rows=[0,1,2].map(r=>[0,1,2,3,4].map(c=>[200+c*100,120+r*90]));
+ const E=[[250,165],[450,165],[350,255],[550,255],[300,75],[600,75]].map(([x,y])=>({x,y,vx:(Math.random()<.5?-1:1)*(1+Math.random()*1.4),vy:(Math.random()<.5?-1:1)*(1+Math.random()*1.4)}));
+ let h=`<defs><linearGradient id="heat" x1="0" x2="1"><stop offset="0" stop-color="#ff3b1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b1f" stop-opacity="0"/></linearGradient>
+ <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--el)"/></marker></defs>
+ <rect class="fade mp" data-s="2" x="0" y="0" width="800" height="400" fill="url(#heat)" opacity="0"/>
+ <g class="fade mp" data-s="2" opacity="0"><text class="lbl" x="70" y="200" style="font-size:22px">kuum</text><text class="lbl" x="740" y="200" style="font-size:22px">külm</text></g>
+ <g class="fade mp" data-s="1" opacity="0"><line x1="120" y1="370" x2="680" y2="370" stroke="var(--ink)" stroke-width="3"/><circle cx="120" cy="370" r="20" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text class="chg" x="120" y="370">−</text><circle cx="680" cy="370" r="20" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text class="chg" x="680" y="370" style="font-size:26px">+</text><text class="lbl" x="400" y="358">elektronid liiguvad + poole ⟶</text></g>
+ <g class="fade mp" data-s="3" opacity="0" stroke="var(--el)" stroke-width="5" fill="none" marker-end="url(#ar)">${[230,400,570].map(x=>`<path d="M${x-60} 0L${x} 70"/><path d="M${x} 70L${x+60} 4"/>`).join('')}</g>
+ <text class="fade mp" data-s="4" x="120" y="45" opacity="0" style="font-size:44px">🔨</text>`;
+ h+=rows.map((row,r)=>`<g class="mv" id="mr${r}">`+row.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="34" fill="var(--metal)"/><text class="symw" x="${x}" y="${y-6}" style="font-size:22px">${el}</text><text class="symw" x="${x}" y="${y+16}" style="font-size:20px">+</text>`).join('')+`</g>`).join('');
+ h+=E.map((p,i)=>`<circle id="me${i}" r="9" fill="var(--el)" stroke="#000" stroke-width="2" cx="${p.x}" cy="${p.y}"/>`).join('');
+ sv.innerHTML=h;
+ const PROPS=['⚡ juhib elektrit','🔥 juhib soojust','✨ metalliline läige','🔨 plastiline – saab taguda ja venitada'];
+ const caps=[
+  `Metallis on positiivsed metalliioonid (+) ja nende vahel mõned vabad elektronid. Elektronid liiguvad vabalt ühe aatomi juurest teise juurde – nad on kõigile ühised. See ongi metalliline side.`,
+  'Ühendame metalli patareiga. Vabad elektronid hakkavad liikuma ühes suunas (+ poole) – see on elektrivool. Metall juhib elektrit.',
+  'Soojendame metalli ühest otsast. Vabad elektronid liiguvad kiiremini ja viivad soojuse kiiresti teise otsa. Metall juhib soojust.',
+  'Valgus langeb metallile. Vabad elektronid peegeldavad valguse tagasi – seepärast metall läigib (metalliline läige).',
+  'Lööme haamriga: ioonide kihid nihkuvad, aga vabad elektronid hoiavad neid ikka koos. Metall ei purune – seda saab taguda ja venitada (plastilisus).'];
+ return {caps,apply(i){
+  cancelAnimationFrame(raf);
+  sv.querySelectorAll('.mp').forEach(x=>x.style.opacity=+x.dataset.s===i?1:0);
+  sv.querySelector('#mr0').style.transform=i===4?T(50,0):T(0,0);
+  okc.innerHTML=i>0?PROPS.slice(0,i).map(p=>`<span>${p}</span>`).join(''):'';
+  const sp=i===2?2.2:1;
+  const move=()=>{E.forEach((p,k)=>{
+    if(i===1){p.x+=2.2;p.y+=p.vy*.5;if(p.x>660)p.x=140}else{p.x+=p.vx*sp;p.y+=p.vy*sp;if(p.x<150||p.x>700)p.vx*=-1}
+    if(p.y<70||p.y>310)p.vy*=-1;p.x=Math.max(140,Math.min(710,p.x));p.y=Math.max(68,Math.min(312,p.y));
+    const c=sv.querySelector('#me'+k);if(!c)return;c.setAttribute('cx',p.x);c.setAttribute('cy',p.y)})};
+  if(RM){move();return}
+  const loop=()=>{move();raf=requestAnimationFrame(loop)};loop();
+ }};
+}
+let cur=null,st=0,curF='';
+const pal=document.getElementById('pal');
+pal.innerHTML=LAB.map(f=>`<button data-f="${f}" aria-pressed="false">${fHTML(f)}</button>`).join('');
+function choose(f){
+ cancelAnimationFrame(raf);curF=f;st=0;
+ const els=parse(f).map(x=>x.e);const k=kind(els);
+ cur=k==='kov'?buildKov(MOL[f]):k==='ioon'?buildIoon(ION[f]):buildMet(f);
+ cur.kind=k;
+ pal.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ show();
+}
+function show(){
+ cur.apply(st);
+ capEl.textContent=cur.caps[st];
+ const last=st===cur.caps.length-1;
+ resEl.innerHTML=fHTML(curF)+(last?` → ${KN[cur.kind]}`:' <span style="font-weight:400;color:var(--soft)">– mõtle: mis side see on?</span>');
+ dotsEl.innerHTML=cur.caps.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('');
+ document.getElementById('back').disabled=st===0;
+ document.getElementById('next').disabled=last;
+}
+pal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(b.dataset.f)});
+document.getElementById('next').onclick=()=>{if(st<cur.caps.length-1){st++;show()}};
+document.getElementById('back').onclick=()=>{if(st>0){st--;show()}};
+document.getElementById('restart').onclick=()=>{st=0;show()};
+document.getElementById('sayLab').onclick=()=>say(capEl.textContent);
+choose('H2');
+
+/* ---------- MÄNG ---------- */
+const POOL=['H2','O2','N2','Cl2','H2O','CO2','CH4','NH3','HCl','NaCl','CaO','AlF3','NaOH','KCl','MgO','CaCl2','Na2O','Fe','Cu','Al','Mg','Zn','Na','K2S','SO2'];
+const qz=document.getElementById('quiz');
+let round=[],qi=0,score=0,tries=0,hint=true;
+const newRound=()=>{round=[...POOL].sort(()=>Math.random()-.5).slice(0,10);qi=0;score=0;showQ()};
+function showQ(){
+ tries=0;
+ if(qi>=round.length){qz.innerHTML=`<div class="end"><div class="big">${score} / ${round.length}</div><div class="stars">${'★'.repeat(score)}${'☆'.repeat(round.length-score)}</div><p style="margin:12px auto">${score>=8?'Suurepärane! Sa oskad sidet ära tunda.':score>=5?'Hästi! Veel üks ring ja oled meister.':'Hea algus! Vaata reeglit uuesti ja proovi veel.'}</p><button class="main" id="re">Mängi uuesti</button></div>`;qz.querySelector('#re').onclick=newRound;return}
+ const f=round[qi],t=parse(f);
+ qz.className='quiz'+(hint?'':' plain');
+ qz.innerHTML=`<div class="top"><span>Küsimus ${qi+1} / ${round.length} &nbsp;<span class="stars">${'★'.repeat(score)}</span></span><label class="tg"><input type="checkbox" id="hn" ${hint?'checked':''}> Värvivihje</label></div>
+ <div class="formula" aria-label="${f}">${fHTML(f)}</div>
+ <div class="opts">${['kov','ioon','met'].map(k=>`<button data-k="${k}"><svg viewBox="0 0 220 110">${icon[k]}</svg>${KN[k]}</button>`).join('')}</div>
+ <div class="fb" id="fb" aria-live="polite"></div>
+ <button class="say" id="sq">🔊 Loe ette</button>`;
+ qz.querySelector('#hn').onchange=e=>{hint=e.target.checked;qz.classList.toggle('plain',!hint)};
+ qz.querySelector('#sq').onclick=()=>say(qz.querySelector('#fb').textContent||'Milline side on aines '+t.map(x=>x.e+(x.n?' '+x.n:'')).join(' ')+'?');
+ qz.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(b,t));
+}
+function answer(b,t){
+ const right=kind(t.map(x=>x.e)),fb=qz.querySelector('#fb');tries++;
+ const uniq=[...new Set(t.map(x=>x.e))];
+ const why=uniq.map(e=>`<span class="${isM(e)?'m':'n'}">${e}</span> – ${isM(e)?'metall':'mittemetall'}`).join(', ');
+ if(b.dataset.k===right){
+  if(tries===1)score++;
+  b.classList.add('right');qz.querySelectorAll('.opts button').forEach(x=>x.disabled=x!==b);
+  const rule=right==='kov'?'ainult mittemetallid':right==='ioon'?'metall + mittemetall':'ainult metall';
+  fb.innerHTML=`<div class="t ok">Õige!</div>${why}<br>→ ${rule} → <b>${KN[right]}</b><br><button class="main" id="nx" style="margin-top:12px">Edasi →</button>`;
+  const nx=fb.querySelector('#nx');nx.onclick=()=>{qi++;showQ()};nx.focus();
+ } else {
+  b.classList.add('wrong');b.disabled=true;
+  fb.innerHTML=`<div class="t no">Proovi veel!</div>Vihje: ${why}. Küsi: kas on metalli? Kas on ka mittemetalli?`;
+ }
+}
+newRound();
+}
+</script>
+</body>
+</html>
